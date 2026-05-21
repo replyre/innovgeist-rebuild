@@ -5,6 +5,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { colors } from "@/lib/theme";
+import { PixelVillage } from "./PixelVillage";
 
 export function CaseStudiesHero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -59,55 +60,66 @@ export function CaseStudiesHero() {
       />
 
       <Container className="relative z-10 pt-16 md:pt-24">
-        <div className="max-w-3xl">
-          {/* Label */}
-          <div ref={labelRef} className="mb-7" style={{ opacity: 0 }}>
-            <span
-              className="font-mono text-xs tracking-[0.3em] uppercase"
-              style={{ color: colors.accent }}
-            >
-              Case Studies
-            </span>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-10 lg:gap-10 xl:gap-16 items-center">
+          {/* Left — text */}
+          <div className="w-full">
+            {/* Label */}
+            <div ref={labelRef} className="mb-7" style={{ opacity: 0 }}>
+              <span
+                className="font-mono text-xs tracking-[0.3em] uppercase"
+                style={{ color: colors.accent }}
+              >
+                Case Studies
+              </span>
+            </div>
 
-          {/* Headline */}
-          <div ref={headlineRef} className="mb-6">
-            <h1
-              className="font-display text-chalk"
+            {/* Headline */}
+            <div ref={headlineRef} className="mb-6">
+              <h1
+                className="font-display text-chalk"
+                style={{
+                  fontSize: "clamp(2rem, 5vw, 4rem)",
+                  lineHeight: 1.07,
+                  letterSpacing: "-0.01em",
+                }}
+              >
+                <span className="hero-line block" style={{ opacity: 0 }}>
+                  Systems Built in
+                </span>
+                <span
+                  className="hero-line block"
+                  style={{ opacity: 0, color: colors.accent }}
+                >
+                  Real-World Environments
+                </span>
+              </h1>
+            </div>
+
+            {/* Sub */}
+            <p
+              ref={subRef}
+              className="text-stone-400 leading-relaxed mb-9"
               style={{
-                fontSize: "clamp(2rem, 5vw, 4rem)",
-                lineHeight: 1.07,
-                letterSpacing: "-0.01em",
+                fontSize: "clamp(0.9375rem, 1.5vw, 1.0625rem)",
+                opacity: 0,
               }}
             >
-              <span className="hero-line block" style={{ opacity: 0 }}>
-                Systems Built in
-              </span>
-              <span
-                className="hero-line block"
-                style={{ opacity: 0, color: colors.accent }}
-              >
-                Real-World Environments
-              </span>
-            </h1>
+              A selection of engagements where we designed and deployed automation, internal platforms, and revenue systems that operate reliably in production.
+            </p>
+
+            {/* Optional CTA */}
+            <div ref={ctaRef} style={{ opacity: 0 }}>
+              <Button variant="secondary" href="/contact">
+                Discuss Automation
+              </Button>
+            </div>
           </div>
 
-          {/* Sub */}
-          <p
-            ref={subRef}
-            className="text-stone-400 max-w-xl leading-relaxed mb-9"
-            style={{ fontSize: "clamp(0.9375rem, 1.5vw, 1.0625rem)", opacity: 0 }}
-          >
-            A selection of engagements where we designed and deployed automation,
-            internal platforms, and revenue systems that operate reliably in
-            production.
-          </p>
-
-          {/* Optional CTA */}
-          <div ref={ctaRef} style={{ opacity: 0 }}>
-            <Button variant="secondary" href="/contact">
-              Discuss Automation
-            </Button>
+          {/* Right — small RPG-style pixel village: static world (house,
+              fence, trees, garden, pond) plus animated characters, dog,
+              bird, and chimney smoke. Fixed top-down-tilted camera. */}
+          <div className="flex items-center justify-center">
+            <PixelVillage width={900} height={620} />
           </div>
         </div>
       </Container>
