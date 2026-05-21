@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { colors } from "@/lib/theme";
+import { TetrisSignature } from "./TetrisSignature";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -24,16 +25,14 @@ const connectLinks = [
   { label: "Instagram", href: "https://instagram.com/innovgeist" },
 ];
 
-const tetrisColors = [colors.accent, colors.ember, colors.accentMuted, colors.accent, colors.ember];
-
 export function Footer() {
   return (
     <footer
       className="bg-surface border-t"
       style={{ borderColor: `${colors.stone[600]}30` }}
     >
-      <Container className="py-16 md:py-24">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 sm:gap-10 lg:gap-8">
+      <Container className="py-6 md:py-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.25fr] gap-12 sm:gap-10 lg:gap-10">
           {/* Col 1 — Brand */}
           <div>
             <a href="/" className="flex items-center gap-2.5 mb-5 opacity-90 hover:opacity-100 transition-opacity">
@@ -48,15 +47,11 @@ export function Footer() {
                 Innovgeist
               </span>
             </a>
-            <p className="font-mono text-xs text-stone-400 leading-relaxed mb-4 max-w-[200px]">
-              Systems that generate revenue.
-              <br />
-              Not just software.
+            <p className="font-mono text-xs text-stone-400 leading-relaxed mb-3 whitespace-nowrap">
+              Systems that generate revenue. Not just software.
             </p>
-            <p className="text-xs text-stone-600 leading-relaxed">
-              Lucknow / Kanpur
-              <br />
-              Uttar Pradesh, India
+            <p className="text-xs text-stone-600 leading-relaxed whitespace-nowrap">
+              Lucknow / Kanpur, Uttar Pradesh, India
             </p>
           </div>
 
@@ -134,22 +129,8 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Tetris signature — row of tiny outlined blocks */}
-          <div className="flex items-center gap-1.5 opacity-40">
-            {tetrisColors.map((color, i) => (
-              <svg key={i} width={7} height={7} viewBox="0 0 8 8">
-                <rect
-                  x={0.5}
-                  y={0.5}
-                  width={7}
-                  height={7}
-                  fill="none"
-                  stroke={color}
-                  strokeWidth={1}
-                />
-              </svg>
-            ))}
-          </div>
+          {/* Tetris signature — falling piece animation */}
+          <TetrisSignature />
         </Container>
       </div>
     </footer>

@@ -51,15 +51,17 @@ const TESTIMONIALS = [
   },
 ];
 
+// 4 game-like Tetris colors (mirrored from src/components/hero/TetrisGame.tsx)
+// Distributed so no two adjacent cells share a color in either 4-col or 2-col layout.
 const CLIENTS = [
-  { name: "SickSyx", logo: "/images/clients/SickSyx11.png", color: colors.accent, id: "LOG-01", span: "md:col-span-2 md:row-span-1" },
-  { name: "Space.Labs", logo: "/images/clients/client-2.png", color: colors.ember, id: "LOG-02", span: "md:col-span-1 md:row-span-2" },
-  { name: "Kull", logo: "/images/clients/Kull.png", color: colors.accent, id: "LOG-03", span: "md:col-span-1 md:row-span-1" },
-  { name: "Scholaraxis", logo: "/images/clients/Scholaraxis.png", color: colors.ember, id: "LOG-04", span: "md:col-span-1 md:row-span-1" },
-  { name: "GradeGuru", logo: "/images/clients/GradeGuru11.png", color: colors.accentMuted, id: "LOG-05", span: "md:col-span-1 md:row-span-1" },
-  { name: "House of Pehr", logo: "/images/clients/houseofpehr.webp", color: colors.accent, id: "LOG-06", span: "md:col-span-1 md:row-span-1" },
-  { name: "EntryBridge", logo: "/images/clients/EntryBridge.jpg", color: colors.ember, id: "LOG-07", span: "md:col-span-2 md:row-span-1" },
-  { name: "Client 1", logo: "/images/clients/client-1.png", color: colors.accentMuted, id: "LOG-08", span: "md:col-span-2 md:row-span-1" },
+  { name: "SickSyx", logo: "/images/clients/SickSyx11.png", bg: "#2DD4BF", id: "LOG-01" }, // teal
+  { name: "Space.Labs", logo: "/images/clients/client-2.png", bg: "#F59E0B", id: "LOG-02" }, // amber
+  { name: "Kull", logo: "/images/clients/Kull.png", bg: "#FF5F57", id: "LOG-03" }, // red
+  { name: "Scholaraxis", logo: "/images/clients/Scholaraxis.png", bg: "#28C840", id: "LOG-04" }, // green
+  { name: "GradeGuru", logo: "/images/clients/GradeGuru11.png", bg: "#28C840", id: "LOG-05" }, // green
+  { name: "House of Pehr", logo: "/images/clients/houseofpehr.webp", bg: "#FF5F57", id: "LOG-06" }, // red
+  { name: "EntryBridge", logo: "/images/clients/EntryBridge.png", bg: "#F59E0B", id: "LOG-07" }, // amber
+  { name: "Client 1", logo: "/images/clients/client-1.png", bg: "#2DD4BF", id: "LOG-08" }, // teal
 ];
 
 export function TestimonialsSection() {
@@ -246,7 +248,7 @@ export function TestimonialsSection() {
       <section
         id="testimonials"
         ref={sectionRef}
-        className="relative py-24 md:py-32 bg-void overflow-hidden"
+        className="relative pt-10 md:pt-14 pb-24 md:pb-32 bg-void overflow-hidden"
         style={{
           backgroundImage: `
             linear-gradient(to right, rgba(92,81,74,0.05) 1px, transparent 1px),
@@ -375,56 +377,82 @@ export function TestimonialsSection() {
             ))}
           </div>
 
-          {/* ── Client logos heading ── */}
-          <p className="text-center text-stone-400 text-sm md:text-base font-mono mb-8">&ldquo;Revenue isn&apos;t luck &mdash; it&apos;s systems stacked right, row after row.&rdquo;</p>
+          {/* ── Editorial pull-quote ── */}
+          <div className="mb-12 md:mb-16">
+            <div className="flex items-center gap-4 mb-6 md:mb-8">
+              <span
+                className="font-mono text-[11px] tracking-[0.25em] uppercase whitespace-nowrap"
+                style={{ color: colors.stone[400] }}
+              >
+                Trusted across categories
+              </span>
+              <div className="h-px flex-1 bg-stone-600/25" />
+            </div>
+            <p className="font-display text-2xl md:text-4xl lg:text-5xl text-chalk leading-[1.15] tracking-tight">
+              <span style={{ color: colors.ember }}>&ldquo;</span>
+              Revenue isn&apos;t luck &mdash; it&apos;s systems stacked right, row after row.
+              <span style={{ color: colors.ember }}>&rdquo;</span>
+            </p>
+          </div>
 
-          {/* ── Client logos — Technical HUD Grid ── */}
-          <div className="relative mb-8 overflow-hidden rounded-sm">
-            {/* Background Neural Glows */}
-            <div className="absolute top-1/4 -left-1/4 w-1/2 h-1/2 bg-accent/5 blur-[120px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-ember/5 blur-[120px] rounded-full pointer-events-none" />
+          {/* ── Client logos — uniform editorial grid ── */}
+          <div className="relative">
+            {/* Subtle ambient glows */}
+            <div className="absolute top-1/4 -left-1/4 w-1/2 h-1/2 bg-accent/[0.04] blur-[120px] rounded-full pointer-events-none" />
+            <div className="absolute bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-ember/[0.04] blur-[120px] rounded-full pointer-events-none" />
 
-            <div 
+            <div
               ref={logoGridRef}
-              className="grid grid-cols-2 md:grid-cols-4 grid-flow-dense gap-3 md:gap-4 relative z-10"
+              className="relative grid grid-cols-2 md:grid-cols-4 gap-px"
+              style={{
+                backgroundColor: `${colors.stone[600]}25`,
+                border: `1px solid ${colors.stone[600]}25`,
+              }}
             >
               {CLIENTS.map((client) => (
                 <div
                   key={client.id}
-                  className={`logo-cell relative group p-6 md:p-8 flex items-center justify-center overflow-hidden rounded-sm transition-all duration-300 hover:z-20 ${client.span}`}
+                  className="logo-cell group relative aspect-[4/3] md:aspect-[3/2] flex items-center justify-center p-6 md:p-10 transition-colors duration-300"
                   style={{
-                    backgroundColor: `${colors.surface}40`,
-                    backdropFilter: "blur(12px)",
-                    border: `1px solid ${colors.stone[600]}20`,
-                    minHeight: "160px",
-                    opacity: 0, // Animated via GSAP
+                    backgroundColor: client.bg,
+                    opacity: 0,
                   }}
                 >
-                  {/* Theme-integrated Spotlight */}
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06)_0%,transparent_70%)] group-hover:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1)_0%,transparent_70%)] transition-colors duration-500" />
-                  
-                  {/* HUD Corner Accents */}
-                  <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/5 group-hover:border-accent/60 transition-colors" />
-                  <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-white/5 group-hover:border-accent/60 transition-colors" />
-                  <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-white/5 group-hover:border-accent/60 transition-colors" />
-                  <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-white/5 group-hover:border-accent/60 transition-colors" />
-
-                  {/* Logo with original colors */}
-                  <div className="relative w-full h-full max-w-[85%] max-h-[85%] transition-all duration-700 group-hover:scale-105">
+                  {/* Logo — unoptimized bypasses Next's image cache so file replacements show up immediately */}
+                  <div className="relative w-full h-full max-w-[80%] max-h-[80%] transition-transform duration-500 group-hover:scale-[1.04]">
                     <Image
                       src={client.logo}
                       alt={client.name}
                       fill
-                      className="object-contain opacity-50 group-hover:opacity-100 transition-opacity duration-500"
+                      unoptimized
+                      className="object-contain"
                     />
                   </div>
 
-                  {/* Ambient glow on hover */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none"
-                       style={{ background: `radial-gradient(circle at center, ${client.color}, transparent 70%)` }} />
+                  {/* Hover: client name + ID strip at bottom (dark text for contrast on bright tetris bgs) */}
+                  <div className="absolute bottom-0 left-0 right-0 px-3 md:px-4 py-2 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                    <span
+                      className="font-mono text-[10px] tracking-[0.18em] uppercase"
+                      style={{ color: colors.void }}
+                    >
+                      {client.name}
+                    </span>
+                    <span
+                      className="font-mono text-[10px] tracking-[0.15em]"
+                      style={{ color: colors.void, opacity: 0.55 }}
+                    >
+                      {client.id}
+                    </span>
+                  </div>
 
-                  {/* Technical scan line */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent h-1/3 w-full -translate-y-full group-hover:animate-scan pointer-events-none" />
+                  {/* Hover: top-left accent corner — dark for contrast */}
+                  <div
+                    className="absolute top-0 left-0 w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                    style={{
+                      borderTop: `1px solid ${colors.void}`,
+                      borderLeft: `1px solid ${colors.void}`,
+                    }}
+                  />
                 </div>
               ))}
             </div>
@@ -433,7 +461,7 @@ export function TestimonialsSection() {
           {/* Bridge line */}
           <p
             ref={bridgeRef}
-            className="text-center text-stone-600 text-sm font-mono mt-12 md:mt-16"
+            className="text-stone-600 text-sm font-mono mt-12 md:mt-16 tracking-wider"
             style={{ opacity: 0 }}
           >
             Systems built. Revenue unlocked. Proof assembled.

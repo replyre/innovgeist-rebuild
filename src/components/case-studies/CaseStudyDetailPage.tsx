@@ -421,7 +421,7 @@ export function CaseStudyDetailPage({ data }: { data: CaseStudyDetailData }) {
             >
               System Tags
             </p>
-            <DetailTags tags={data.tags} color={data.color} />
+            <DetailTags tags={data.tags ?? []} color={data.color} />
           </div>
 
           {/* Divider */}

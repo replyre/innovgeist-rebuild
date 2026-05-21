@@ -159,7 +159,7 @@ export function CTASection() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative py-24 md:py-32 bg-void overflow-hidden"
+      className="relative pt-2 md:pt-4 pb-24 md:pb-32 bg-void overflow-hidden"
       style={{
         backgroundImage: `
           linear-gradient(to right, rgba(92,81,74,0.05) 1px, transparent 1px),

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ServicesPageHero } from "@/components/services/ServicesPageHero";
 import { ServicesPageQualifier } from "@/components/services/ServicesPageQualifier";
 import { ServicesPageCoreAreas } from "@/components/services/ServicesPageCoreAreas";
-import { ServicesPageDeepDives } from "@/components/services/ServicesPageDeepDives";
 import { ServicesPageProcess } from "@/components/services/ServicesPageProcess";
 import { ServicesPageCaseStudies } from "@/components/services/ServicesPageCaseStudies";
 import { ServicesPageFinalCTA } from "@/components/services/ServicesPageFinalCTA";
@@ -19,7 +18,6 @@ export default function ServicesPage() {
       <ServicesPageHero />
       <ServicesPageQualifier />
       <ServicesPageCoreAreas />
-      <ServicesPageDeepDives />
       <ServicesPageProcess />
       <ServicesPageCaseStudies />
       <ServicesPageFinalCTA />
