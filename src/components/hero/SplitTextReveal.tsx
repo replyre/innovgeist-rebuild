@@ -49,7 +49,10 @@ export function SplitTextReveal({
     <div ref={containerRef}>
       <Component className={cn("flex flex-wrap", className)}>
         {words.map((word, wi) => (
-          <span key={wi} className="inline-block overflow-hidden mr-[0.3em]">
+          <span
+            key={wi}
+            className="inline-block overflow-hidden mr-[0.3em] pb-[0.15em]"
+          >
             {word.split("").map((char, ci) => (
               <span
                 key={ci}

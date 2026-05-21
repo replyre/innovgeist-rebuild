@@ -19,9 +19,14 @@ const productDropdownItems = [
   {
     label: "GRADEguru",
     href: "/products",
-    description: "Academic Operating System for continuous accreditation readiness",
-    color: colors.ember,
     logo: "/images/clients/GradeGuru11.png",
+    external: false,
+  },
+  {
+    label: "DigiDukaan",
+    href: "https://digidukaan.innovgeist.com/",
+    logo: "/images/clients/digidukaan.png",
+    external: true,
   },
 ];
 
@@ -175,7 +180,7 @@ export function Navbar() {
                           ? "opacity-100 translate-y-0 pointer-events-auto"
                           : "opacity-0 -translate-y-1 pointer-events-none"
                       )}
-                      style={{ minWidth: 260 }}
+                      style={{ minWidth: 200 }}
                     >
                       <div
                         className="rounded-lg border overflow-hidden"
@@ -189,29 +194,24 @@ export function Navbar() {
                           <a
                             key={item.label}
                             href={item.href}
-                            className="group flex items-start gap-3 px-4 py-4 transition-colors duration-200 hover:bg-white/[0.04]"
+                            target={item.external ? "_blank" : undefined}
+                            rel={item.external ? "noopener noreferrer" : undefined}
+                            className="group flex items-center gap-3 px-4 py-3 transition-colors duration-200 hover:bg-white/[0.04]"
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={item.logo} alt={item.label} className="w-7 h-7 rounded-full object-cover shrink-0 mt-0.5" />
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span className="text-sm text-chalk font-medium group-hover:text-white transition-colors">
-                                  {item.label}
-                                </span>
-                                <svg
-                                  width={12}
-                                  height={12}
-                                  viewBox="0 0 14 14"
-                                  fill="none"
-                                  className="text-stone-600 group-hover:text-chalk group-hover:translate-x-0.5 transition-all duration-200 shrink-0"
-                                >
-                                  <path d="M4 7h7m0 0l-3-3m3 3l-3 3" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                              </div>
-                              <span className="text-xs text-stone-600 font-mono leading-snug mt-0.5 block">
-                                {item.description}
-                              </span>
-                            </div>
+                            <img src={item.logo} alt={item.label} className="w-7 h-7 rounded-full object-cover shrink-0" />
+                            <span className="text-sm text-chalk font-medium group-hover:text-white transition-colors flex-1">
+                              {item.label}
+                            </span>
+                            <svg
+                              width={12}
+                              height={12}
+                              viewBox="0 0 14 14"
+                              fill="none"
+                              className="text-stone-600 group-hover:text-chalk group-hover:translate-x-0.5 transition-all duration-200 shrink-0"
+                            >
+                              <path d="M4 7h7m0 0l-3-3m3 3l-3 3" stroke="currentColor" strokeWidth={1.2} strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
                           </a>
                         ))}
                       </div>
@@ -315,19 +315,16 @@ export function Navbar() {
                           <a
                             key={item.label}
                             href={item.href}
+                            target={item.external ? "_blank" : undefined}
+                            rel={item.external ? "noopener noreferrer" : undefined}
                             onClick={closeMenu}
                             className="flex items-center gap-3 group"
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={item.logo} alt={item.label} className="w-8 h-8 rounded-full object-cover shrink-0" />
-                            <div>
-                              <span className="type-subheading font-display text-stone-400 group-hover:text-chalk transition-colors block">
-                                {item.label}
-                              </span>
-                              <span className="text-xs text-stone-600 font-mono">
-                                {item.description}
-                              </span>
-                            </div>
+                            <span className="type-subheading font-display text-stone-400 group-hover:text-chalk transition-colors">
+                              {item.label}
+                            </span>
                           </a>
                         ))}
                       </div>

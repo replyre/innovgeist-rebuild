@@ -122,7 +122,7 @@ export function Footer() {
       >
         <Container className="py-6 flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-4 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row items-center gap-2.5 sm:gap-6 text-[11px] text-stone-600 tracking-wide">
-            <span className="opacity-80">&copy; 2026 Innovgeist Labs. All rights reserved.</span>
+            <span className="opacity-80">&copy; 2026 Innovgeist Technologies Private Limited. All rights reserved.</span>
             <div className="flex items-center gap-4">
               <a href="/privacy" className="hover:text-stone-400 transition-colors py-1">Privacy Policy</a>
               <a href="/terms" className="hover:text-stone-400 transition-colors py-1">Terms</a>
