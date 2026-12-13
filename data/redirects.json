@@ -1,0 +1,8 @@
+[
+  { "from": "/services", "to": "/automation" },
+  { "from": "/insights", "to": "/blog" },
+  { "from": "/insights/why-revenue-automations-fail-at-scale", "to": "/blog/why-revenue-automations-fail-at-scale" },
+  { "from": "/insights/where-ai-adds-value-in-sales-operations", "to": "/blog/where-ai-adds-value-in-sales-operations" },
+  { "from": "/insights/rethinking-the-lms-content-delivery-to-learning-systems", "to": "/blog/rethinking-the-lms-content-delivery-to-learning-systems" },
+  { "from": "/insights/designing-gradeguru-lessons-from-institutional-pilots", "to": "/blog/designing-acaera-lessons-from-institutional-pilots" }
+]

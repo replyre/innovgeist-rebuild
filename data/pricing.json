@@ -1,0 +1,36 @@
+{
+  "currencies": {
+    "ae": { "code": "AED", "symbol": "AED" },
+    "in": { "code": "INR", "symbol": "₹" },
+    "uk": { "code": "GBP", "symbol": "£" },
+    "ca": { "code": "CAD", "symbol": "CA$" },
+    "us": { "code": "USD", "symbol": "$" }
+  },
+  "defaultMarket": "us",
+  "plans": [
+    {
+      "id": "lead-leak-audit",
+      "name": "Lead-leak audit",
+      "summary": "Where leads leak today",
+      "free": true,
+      "setup": { "ae": 0, "in": 0, "uk": 0, "ca": 0, "us": 0 },
+      "monthly": null
+    },
+    {
+      "id": "follow-up-engine",
+      "name": "Follow-up Engine",
+      "summary": "Reply, qualify, book, follow up",
+      "free": false,
+      "setup": { "ae": null, "in": null, "uk": null, "ca": null, "us": null },
+      "monthly": { "ae": null, "in": null, "uk": null, "ca": null, "us": null }
+    },
+    {
+      "id": "custom-automation",
+      "name": "Custom automation",
+      "summary": "Several workflows, teams or systems",
+      "free": false,
+      "setup": { "ae": null, "in": null, "uk": null, "ca": null, "us": null },
+      "monthly": null
+    }
+  ]
+}

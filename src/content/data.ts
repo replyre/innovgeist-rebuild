@@ -1,0 +1,92 @@
+import fs from "node:fs";
+import path from "node:path";
+import { z } from "zod";
+import { MARKETS } from "./schema";
+
+const DATA_DIR = path.join(process.cwd(), "data");
+
+const market = z.enum(MARKETS);
+const priceByMarket = z.record(market, z.number().nonnegative().nullable());
+
+export const siteSchema = z
+  .object({
+    name: z.string().min(1),
+    legalName: z.string().min(1),
+    url: z.url(),
+    tagline: z.string().min(1),
+    shortDescription: z.string().max(160),
+    description: z.string().min(1),
+    email: z.email(),
+    whatsapp: z.string().regex(/^\+\d{8,15}$/),
+    foundingDate: z.string().regex(/^\d{4}$/),
+    address: z.object({ locality: z.string(), region: z.string(), country: z.string().length(2) }).strict(),
+    areaServed: z.array(z.string().length(2)),
+    logo: z.string().startsWith("/"),
+    sameAs: z.array(z.url()),
+  })
+  .strict();
+
+export const pricingSchema = z
+  .object({
+    currencies: z.record(market, z.object({ code: z.string().length(3), symbol: z.string().min(1) }).strict()),
+    defaultMarket: market,
+    plans: z.array(
+      z
+        .object({
+          id: z.string().regex(/^[a-z0-9-]+$/),
+          name: z.string().min(1),
+          summary: z.string().min(1),
+          free: z.boolean(),
+          setup: priceByMarket,
+          monthly: priceByMarket.nullable(),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+
+export const redirectsSchema = z.array(
+  z
+    .object({
+      from: z.string().regex(/^\/[a-z0-9/-]*$/, "from must be a lowercase path"),
+      to: z.string().regex(/^\/[a-z0-9/-]*$/, "to must be a lowercase path"),
+    })
+    .strict(),
+);
+
+export const glossarySchema = z.array(z.object({ term: z.string().min(1), avoid: z.array(z.string().min(1)) }).strict());
+export const bannedSchema = z.array(z.string().min(1));
+
+const files = {
+  site: ["site.json", siteSchema],
+  pricing: ["pricing.json", pricingSchema],
+  redirects: ["redirects.json", redirectsSchema],
+  glossary: ["glossary.json", glossarySchema],
+  banned: ["banned-phrases.json", bannedSchema],
+} as const;
+
+type DataName = keyof typeof files;
+export type DataOf<K extends DataName> = z.infer<(typeof files)[K][1]>;
+
+export function readData<K extends DataName>(name: K): { data?: DataOf<K>; errors: string[] } {
+  const [file, schema] = files[name];
+  const full = path.join(DATA_DIR, file);
+  if (!fs.existsSync(full)) return { errors: [`data/${file}: missing`] };
+  let raw: unknown;
+  try {
+    raw = JSON.parse(fs.readFileSync(full, "utf8"));
+  } catch (e) {
+    return { errors: [`data/${file}: invalid JSON (${(e as Error).message})`] };
+  }
+  const res = schema.safeParse(raw);
+  if (!res.success) return { errors: res.error.issues.map((i) => `data/${file} › ${i.path.join(".") || "(root)"}: ${i.message}`) };
+  return { data: res.data as DataOf<K>, errors: [] };
+}
+
+export function getData<K extends DataName>(name: K): DataOf<K> {
+  const { data, errors } = readData(name);
+  if (!data) throw new Error(errors.join("\n"));
+  return data;
+}
+
+export const DATA_NAMES = Object.keys(files) as DataName[];

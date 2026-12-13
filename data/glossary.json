@@ -1,0 +1,38 @@
+[
+  {
+    "term": "WhatsApp Business API",
+    "avoid": [
+      "WhatsApp API",
+      "WABA",
+      "WhatsApp Cloud"
+    ]
+  },
+  {
+    "term": "AI receptionist",
+    "avoid": [
+      "AI agent receptionist",
+      "virtual receptionist bot"
+    ]
+  },
+  {
+    "term": "lead follow-up",
+    "avoid": [
+      "lead nurturing",
+      "follow up automation"
+    ]
+  },
+  {
+    "term": "Follow-up Engine",
+    "avoid": [
+      "follow up engine",
+      "FollowUp Engine"
+    ]
+  },
+  {
+    "term": "lead-leak audit",
+    "avoid": [
+      "lead leak audit",
+      "free audit call"
+    ]
+  }
+]
