@@ -23,6 +23,7 @@ export const siteSchema = z
     areaServed: z.array(z.string().length(2)),
     logo: z.string().startsWith("/"),
     sameAs: z.array(z.url()),
+    indexNowKey: z.string().regex(/^[a-f0-9]{32}$/),
   })
   .strict();
 

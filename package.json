@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "content:selftest": "tsx scripts/content-selftest.ts"
+    "content:selftest": "tsx scripts/content-selftest.ts",
+    "indexnow": "tsx scripts/indexnow.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

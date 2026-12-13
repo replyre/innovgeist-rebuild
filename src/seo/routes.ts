@@ -1,0 +1,54 @@
+import { getCollection, type Entry } from "@/content/load";
+import type { CollectionName } from "@/content/collections";
+
+export type SitemapName = "pages" | "automation" | "use-cases" | "tools" | "blog";
+
+export type CodedPage = { path: string; name: string; sitemap: SitemapName; updated: string; live: boolean };
+
+export const CODED: CodedPage[] = [
+  { path: "/", name: "Home", sitemap: "pages", updated: "2026-12-13", live: true },
+  { path: "/automation", name: "Automation", sitemap: "automation", updated: "2026-12-13", live: false },
+  { path: "/use-cases", name: "Use cases", sitemap: "use-cases", updated: "2026-12-13", live: false },
+  { path: "/free-tools", name: "Free tools", sitemap: "tools", updated: "2026-12-13", live: false },
+  { path: "/blog", name: "Blog", sitemap: "blog", updated: "2026-12-13", live: false },
+  { path: "/pricing", name: "Pricing", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/audit", name: "Free lead-leak audit", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/case-studies", name: "Case studies", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/software", name: "Software", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/products", name: "Products", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/research", name: "Research", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/about", name: "About", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/contact", name: "Contact", sitemap: "pages", updated: "2026-12-13", live: false },
+];
+
+const SITEMAP_OF: Record<CollectionName, SitemapName> = {
+  industries: "automation",
+  locations: "automation",
+  "use-cases": "use-cases",
+  tools: "tools",
+  blog: "blog",
+  "case-studies": "pages",
+  software: "pages",
+  products: "pages",
+  research: "pages",
+  people: "pages",
+  legal: "pages",
+};
+
+export const SITEMAPS: SitemapName[] = ["pages", "automation", "use-cases", "tools", "blog"];
+
+export type IndexedUrl = { path: string; updated: string; entry?: Entry };
+
+export function publishedEntries(): Entry[] {
+  return (Object.keys(SITEMAP_OF) as CollectionName[])
+    .flatMap((c) => getCollection(c) as Entry[])
+    .filter((e) => (e.data as { status: string }).status === "published" && !(e.data as { noindex?: boolean }).noindex);
+}
+
+export function urlsFor(name: SitemapName): IndexedUrl[] {
+  const coded = CODED.filter((p) => p.live && p.sitemap === name).map((p) => ({ path: p.path, updated: p.updated }));
+  const content = publishedEntries()
+    .filter((e) => SITEMAP_OF[e.collection] === name)
+    .map((e) => ({ path: e.url, updated: (e.data as { updated: string }).updated, entry: e }));
+  return [...coded, ...content].sort((a, b) => a.path.localeCompare(b.path));
+}

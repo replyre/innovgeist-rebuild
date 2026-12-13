@@ -8,8 +8,23 @@
   "email": "hello@innovgeist.com",
   "whatsapp": "+919305602733",
   "foundingDate": "2024",
-  "address": { "locality": "Lucknow", "region": "Uttar Pradesh", "country": "IN" },
-  "areaServed": ["AE", "IN", "GB", "CA", "US"],
+  "address": {
+    "locality": "Lucknow",
+    "region": "Uttar Pradesh",
+    "country": "IN"
+  },
+  "areaServed": [
+    "AE",
+    "IN",
+    "GB",
+    "CA",
+    "US"
+  ],
   "logo": "/images/logo-mark.svg",
-  "sameAs": []
+  "sameAs": [
+    "https://www.linkedin.com/company/innovgeist",
+    "https://www.instagram.com/innovgeist",
+    "https://github.com/Innovgeist"
+  ],
+  "indexNowKey": "e7f652460ff16bf042f5ef18997b1ab7"
 }

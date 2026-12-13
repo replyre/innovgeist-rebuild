@@ -1,12 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { martianMono, monaSans } from "@/lib/fonts";
+import { rootMetadata } from "@/seo/metadata";
+import { JsonLd, organizationLd, websiteLd } from "@/seo/jsonld";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://innovgeist.com"),
-  title: "Innovgeist",
-  robots: { index: false, follow: false },
+  ...rootMetadata,
+  alternates: { types: { "application/rss+xml": "/rss.xml" } },
 };
+
+export const viewport: Viewport = { themeColor: "#FDFCFA", colorScheme: "light" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -19,6 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         {children}
+        <JsonLd data={[organizationLd(), websiteLd()]} />
       </body>
     </html>
   );

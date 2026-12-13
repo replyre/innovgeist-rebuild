@@ -1,4 +1,13 @@
 import { Logo } from "@/components/brand/Logo";
+import { pageMetadata } from "@/seo/metadata";
+import { site } from "@/seo/site";
+
+export const metadata = pageMetadata({
+  path: "/",
+  seoTitle: `${site.name}: ${site.tagline}`,
+  description: site.shortDescription,
+  absoluteTitle: true,
+});
 
 export default function Home() {
   return (

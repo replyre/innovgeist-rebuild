@@ -1,0 +1,1 @@
+Static instances of Mona Sans (GitHub) and Martian Mono (Evil Martians), both under the SIL Open Font License 1.1, downloaded from Google Fonts for Open Graph image rendering (next/og needs TTF/OTF/WOFF, not WOFF2).
