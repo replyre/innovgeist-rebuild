@@ -1,24 +1,24 @@
-import { getCollection, type Entry } from "@/content/load";
+import { getCollection, isVisible, type Entry } from "@/content/load";
 import type { CollectionName } from "@/content/collections";
 
 export type SitemapName = "pages" | "automation" | "use-cases" | "tools" | "blog";
 
-export type CodedPage = { path: string; name: string; sitemap: SitemapName; updated: string; live: boolean };
+export type CodedPage = { path: string; name: string; sitemap: SitemapName; updated: string; live: boolean; requires?: CollectionName };
 
 export const CODED: CodedPage[] = [
   { path: "/", name: "Home", sitemap: "pages", updated: "2026-12-13", live: true },
-  { path: "/automation", name: "Automation", sitemap: "automation", updated: "2026-12-13", live: false },
-  { path: "/use-cases", name: "Use cases", sitemap: "use-cases", updated: "2026-12-13", live: false },
-  { path: "/free-tools", name: "Free tools", sitemap: "tools", updated: "2026-12-13", live: false },
+  { path: "/automation", name: "Automation", sitemap: "automation", updated: "2026-12-13", live: true, requires: "industries" },
+  { path: "/use-cases", name: "Use cases", sitemap: "use-cases", updated: "2026-12-13", live: true, requires: "use-cases" },
+  { path: "/free-tools", name: "Free tools", sitemap: "tools", updated: "2026-12-13", live: true, requires: "tools" },
   { path: "/blog", name: "Blog", sitemap: "blog", updated: "2026-12-13", live: false },
   { path: "/pricing", name: "Pricing", sitemap: "pages", updated: "2026-12-13", live: false },
-  { path: "/audit", name: "Free lead-leak audit", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/audit", name: "Free lead-leak audit", sitemap: "pages", updated: "2026-12-13", live: true },
   { path: "/case-studies", name: "Case studies", sitemap: "pages", updated: "2026-12-13", live: false },
   { path: "/software", name: "Software", sitemap: "pages", updated: "2026-12-13", live: false },
   { path: "/products", name: "Products", sitemap: "pages", updated: "2026-12-13", live: false },
   { path: "/research", name: "Research", sitemap: "pages", updated: "2026-12-13", live: false },
   { path: "/about", name: "About", sitemap: "pages", updated: "2026-12-13", live: false },
-  { path: "/contact", name: "Contact", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/contact", name: "Contact", sitemap: "pages", updated: "2026-12-13", live: true },
 ];
 
 const SITEMAP_OF: Record<CollectionName, SitemapName> = {
@@ -35,6 +35,8 @@ const SITEMAP_OF: Record<CollectionName, SitemapName> = {
   legal: "pages",
 };
 
+export const isCodedLive = (p: CodedPage) => p.live && (!p.requires || (getCollection(p.requires) as Entry[]).some(isVisible));
+
 export const SITEMAPS: SitemapName[] = ["pages", "automation", "use-cases", "tools", "blog"];
 
 export type IndexedUrl = { path: string; updated: string; entry?: Entry };
@@ -46,7 +48,7 @@ export function publishedEntries(): Entry[] {
 }
 
 export function urlsFor(name: SitemapName): IndexedUrl[] {
-  const coded = CODED.filter((p) => p.live && p.sitemap === name).map((p) => ({ path: p.path, updated: p.updated }));
+  const coded = CODED.filter((p) => p.sitemap === name && p.live && (!p.requires || (getCollection(p.requires) as Entry[]).some((e) => (e.data as { status: string }).status === "published"))).map((p) => ({ path: p.path, updated: p.updated }));
   const content = publishedEntries()
     .filter((e) => SITEMAP_OF[e.collection] === name)
     .map((e) => ({ path: e.url, updated: (e.data as { updated: string }).updated, entry: e }));

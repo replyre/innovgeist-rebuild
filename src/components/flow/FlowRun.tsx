@@ -1,0 +1,58 @@
+"use client";
+
+import { StepIcon, iconFor } from "@/components/icons";
+import { cn } from "@/lib/cn";
+import { useRun } from "./useRun";
+import type { Step } from "./WorkflowLine";
+
+const textOf = (s: Step) => ("trigger" in s ? s.trigger : s.action);
+
+export function FlowRun({ title, steps, stack }: { title: string; steps: Step[]; stack?: string[] }) {
+  const { ref, active } = useRun(steps.length, { hold: 1500, rest: 3200 });
+  const finished = active >= steps.length;
+  return (
+    <div ref={ref} className="rounded-xl bg-surface p-5 shadow-lift md:p-6" aria-label={`Example run: ${title}`} role="figure">
+      <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
+        <div className="min-w-0">
+          <p className="text-label uppercase text-text-3 mono">Automation</p>
+          <p className="mt-1 truncate text-[15px] font-[600]">{title}</p>
+        </div>
+        <span className={cn("inline-flex h-7 items-center gap-2 rounded-full px-2.5 text-caption", finished ? "bg-ok-bg text-ok" : "bg-a-50 text-accent-text")}>
+          <span className={cn("h-1.5 w-1.5 rounded-full", finished ? "bg-ok" : "bg-accent motion-safe:animate-pulse")} />
+          {finished ? "Done" : "Running"}
+        </span>
+      </div>
+      <ol className="mt-2">
+        {steps.map((s, i) => {
+          const done = i < active;
+          const running = i === active && !finished;
+          return (
+            <li key={i} className={cn("flex items-center gap-3 py-2.5 transition-opacity duration-500", done || running ? "opacity-100" : "opacity-40")}>
+              <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-m transition-colors duration-500", done ? "bg-a-50 text-accent-text" : "bg-surface-2 text-text-3")}>
+                <StepIcon name={iconFor(textOf(s))} />
+              </span>
+              <span className="min-w-0 flex-1 text-small text-text">{textOf(s)}</span>
+              <span className="grid h-5 w-5 place-items-center" aria-hidden="true">
+                {done ? (
+                  <StepIcon name="check" size={16} className="text-ok" />
+                ) : running ? (
+                  <span className="h-3.5 w-3.5 rounded-full border-2 border-a-200 border-t-accent motion-safe:animate-spin" />
+                ) : (
+                  <span className="h-1.5 w-1.5 rounded-full bg-n-300" />
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      {stack?.length ? (
+        <p className="mt-3 border-t border-line pt-3 text-caption text-text-3">
+          Runs on <span className="text-text-2">{stack.slice(0, 4).join(" · ")}</span>
+        </p>
+      ) : null}
+      <p className="sr-only" aria-live="polite">
+        {finished ? "All steps done." : active > 0 ? `Step ${active} of ${steps.length} done: ${textOf(steps[active - 1])}` : ""}
+      </p>
+    </div>
+  );
+}

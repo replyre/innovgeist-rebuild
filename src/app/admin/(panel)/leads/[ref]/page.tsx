@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "@/components/icons";
 import { notFound } from "next/navigation";
 import { noteAction, statusAction } from "@/admin/actions";
 import { requireAdmin } from "@/admin/auth";
@@ -33,8 +34,8 @@ export default async function LeadDetail({ params }: { params: Promise<{ ref: st
   const ft = lead.context.firstTouch;
   return (
     <>
-      <Link href="/admin/leads" className="text-small text-text-3 hover:text-text">
-        ← Leads
+      <Link href="/admin/leads" className="inline-flex items-center gap-1.5 text-small text-text-3 hover:text-text">
+        <ArrowLeft /> Leads
       </Link>
       <div className="mt-3 mb-7 flex flex-wrap items-center gap-3">
         <h1 className="text-h2 font-[640]">{lead.name}</h1>

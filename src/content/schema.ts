@@ -60,6 +60,7 @@ export const page = z.object({
   ogImage: z.string().startsWith("/content/").optional(),
   video: video.optional(),
   noindex: z.boolean().default(false),
+  featured: z.boolean().default(false),
   draftedBy: z.literal("engine").optional(),
 });
 

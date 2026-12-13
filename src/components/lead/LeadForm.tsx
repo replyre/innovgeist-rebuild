@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { cn } from "@/lib/cn";
 import { CONSENT_TEXT, COUNTRY_CODES, INDUSTRIES, SOURCES } from "@/leads/options";
@@ -313,9 +314,9 @@ export function LeadForm({
           <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 accent-accent" {...a11y("consent")} />
           <span>
             {CONSENT_TEXT}{" "}
-            <a href="/privacy" className="text-accent-text underline underline-offset-2">
+            <Link href="/privacy" className="text-accent-text underline underline-offset-2">
               Privacy policy
-            </a>
+            </Link>
           </span>
         </label>
         {err("consent")}

@@ -1,55 +1,125 @@
+import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { getData } from "@/content/data";
 import type { Entry } from "@/content/load";
 import type { Page } from "@/content/schema";
+import { btnPrimary } from "@/components/blocks";
+import { CurrencySwitch } from "@/components/site/CurrencySwitch";
+import { Price } from "@/components/site/Price";
+import { TOOL_COMPONENTS } from "@/components/tools/registry";
+import { WorkflowLine } from "@/components/flow/WorkflowLine";
+import { VideoEmbed } from "./VideoEmbed";
 
 type Kids = { children?: ReactNode };
+type Step = { trigger: string } | { action: string };
+
+export { WorkflowLine };
 
 export function mdxComponents(entry: Entry) {
-  const d = entry.data as Partial<Page> & { workflow?: ({ trigger: string } | { action: string })[] };
+  const d = entry.data as Partial<Page> & { workflow?: Step[] };
   const sources = d.sources ?? [];
 
   return {
     a: ({ href = "", ...rest }: ComponentProps<"a">) => {
       const external = /^https?:\/\//.test(href) && !href.startsWith("https://innovgeist.com");
+      if (!external && href.startsWith("/")) return <Link href={href} {...rest} />;
       return <a href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})} {...rest} />;
     },
-    Answer: () => (d.answer ? <p>{d.answer}</p> : null),
-    Workflow: () => (
-      <ol>
-        {(d.workflow ?? []).map((s, i) => (
-          <li key={i}>{"trigger" in s ? s.trigger : s.action}</li>
-        ))}
-      </ol>
-    ),
-    Steps: ({ children }: Kids) => <div data-steps="">{children}</div>,
-    Video: () => (d.video ? <p>Video: {d.video.title}</p> : null),
-    PriceTable: ({ plan }: { plan: string }) => <div data-price-plan={plan} />,
-    Compare: ({ children }: Kids) => <div data-compare="">{children}</div>,
+    Answer: () => (d.answer ? <p className="border-s-[3px] border-accent ps-4 text-lead text-n-800">{d.answer}</p> : null),
+    Workflow: () => (d.workflow?.length ? <WorkflowLine steps={d.workflow} /> : null),
+    Steps: ({ children }: Kids) => <div className="steps">{children}</div>,
+    Video: () => (d.video ? <VideoEmbed id={d.video.youtubeId} title={d.video.title} transcript={d.video.transcript} duration={d.video.durationSec} /> : null),
+    PriceTable: ({ plan }: { plan: string }) => {
+      const p = getData("pricing").plans.find((x) => x.id === plan);
+      if (!p) return null;
+      return (
+        <div className="not-prose my-8 rounded-l bg-surface p-6 shadow-edge">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-label uppercase text-text-3 mono">{p.name}</p>
+            {p.free ? null : <CurrencySwitch />}
+          </div>
+          <p className="mt-2 text-h3 font-[620]">{p.free ? "Free" : <Price amounts={p.setup} />}</p>
+          {p.monthly ? (
+            <p className="mt-1 text-small text-text-2">
+              then <Price amounts={p.monthly} suffix="/month" />
+            </p>
+          ) : null}
+          <p className="mt-3 text-small text-text-2">{p.summary}</p>
+        </div>
+      );
+    },
+    Compare: ({ children }: Kids) => <div className="compare not-prose my-8 overflow-x-auto rounded-l bg-surface shadow-edge">{children}</div>,
     Callout: ({ type, children }: Kids & { type: "note" | "warning" }) => (
-      <aside data-callout={type} role="note">
+      <aside role="note" className={`not-prose my-7 rounded-m px-5 py-4 text-small [&_p]:my-0 ${type === "warning" ? "bg-warn-bg text-n-800" : "bg-accent-soft text-n-800"}`}>
+        <p className="mb-1 text-label uppercase mono">{type === "warning" ? "Watch out" : "Note"}</p>
         {children}
       </aside>
     ),
     Source: ({ id }: { id: string }) => {
       const s = sources[Number(id) - 1];
       return s ? (
-        <sup>
-          <a href={`#source-${id}`} aria-label={`Source: ${s.title}`}>
-            {id}
+        <sup className="ms-0.5">
+          <a href={`#source-${id}`} aria-label={`Source ${id}: ${s.title}`} className="text-[0.75em] text-accent-text no-underline mono">
+            [{id}]
           </a>
         </sup>
       ) : null;
     },
     Stat: ({ value, unit, source }: { value: string; unit?: string; source: string }) => (
-      <span data-stat="">
-        {value}
-        {unit ? <span>{unit}</span> : null}
-        <sup>
-          <a href={`#source-${source}`}>{source}</a>
+      <span className="whitespace-nowrap font-[560]">
+        <span className="mono">{value}</span>
+        {unit ? <span className="ms-0.5 text-text-2">{unit}</span> : null}
+        <sup className="ms-0.5">
+          <a href={`#source-${source}`} aria-label={`Source ${source}`} className="text-[0.75em] font-normal text-accent-text no-underline mono">
+            [{source}]
+          </a>
         </sup>
       </span>
     ),
-    CTA: ({ to }: { to: "audit" | "pricing" | "tool" }) => <a href={to === "audit" ? "/audit" : to === "pricing" ? "/pricing" : "/free-tools"}>{to}</a>,
-    ToolEmbed: ({ name }: { name: string }) => <div data-tool={name} />,
+    CTA: ({ to }: { to: "audit" | "pricing" | "tool" }) => {
+      const map = { audit: ["/audit", "Get a free lead-leak audit"], pricing: ["/pricing", "See pricing"], tool: ["/free-tools", "Try our free tools"] } as const;
+      const [href, label] = map[to];
+      return (
+        <p className="not-prose my-8">
+          <Link href={href} className={btnPrimary}>
+            {label}
+          </Link>
+        </p>
+      );
+    },
+    ToolEmbed: ({ name }: { name: string }) => {
+      if (entry.collection === "tools" && (entry.data as { component?: string }).component === name) return null;
+      const Tool = TOOL_COMPONENTS[name];
+      return Tool ? (
+        <div className="not-prose my-8">
+          <Tool />
+        </div>
+      ) : null;
+    },
   };
+}
+
+export function SourcesList({ sources }: { sources: { title: string; url: string; publisher: string; date: string }[] }) {
+  if (!sources.length) return null;
+  return (
+    <section aria-labelledby="sources-h" className="mt-12 border-t border-line pt-6">
+      <h2 id="sources-h" className="text-label uppercase text-text-3 mono">
+        Sources
+      </h2>
+      <ol className="mt-3 grid gap-2 text-small text-text-2">
+        {sources.map((s, i) => (
+          <li key={s.url} id={`source-${i + 1}`} className="scroll-mt-24">
+            <span className="mono text-text-3">[{i + 1}]</span>{" "}
+            <a href={s.url} target="_blank" rel="noopener" className="text-accent-text hover:underline">
+              {s.title}
+            </a>
+            <span className="text-text-3">
+              {" "}
+              · {s.publisher} · {s.date}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
 }
