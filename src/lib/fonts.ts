@@ -1,21 +1,15 @@
-import { DM_Serif_Display, Inter, JetBrains_Mono } from "next/font/google";
+import { Martian_Mono, Mona_Sans } from "next/font/google";
 
-export const dmSerifDisplay = DM_Serif_Display({
-  weight: "400",
+export const monaSans = Mona_Sans({
   subsets: ["latin"],
-  variable: "--font-display",
+  axes: ["wdth"],
+  variable: "--font-mona-sans",
   display: "swap",
 });
 
-export const inter = Inter({
+export const martianMono = Martian_Mono({
   subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-export const jetbrainsMono = JetBrains_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-mono",
+  axes: ["wdth"],
+  variable: "--font-martian-mono",
   display: "swap",
 });

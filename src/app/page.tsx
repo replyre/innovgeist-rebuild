@@ -1,21 +1,16 @@
-import { HeroSection } from "@/components/hero/HeroSection";
-import { ProblemSection } from "@/components/problem/ProblemSection";
-import { WhatWeDoSection } from "@/components/whatwedo/WhatWeDoSection";
-import { EngagementSection } from "@/components/engagement/EngagementSection";
-import { ServicesSection } from "@/components/services/ServicesSection";
-import { TestimonialsSection } from "@/components/testimonials/TestimonialsSection";
-import { CTASection } from "@/components/cta/CTASection";
+import { Logo } from "@/components/brand/Logo";
 
 export default function Home() {
   return (
-    <main>
-      <HeroSection />
-      <ProblemSection />
-      <WhatWeDoSection />
-      <EngagementSection />
-      <ServicesSection />
-      <TestimonialsSection />
-      <CTASection />
+    <main id="main" className="mx-auto max-w-site px-7 py-24">
+      <Logo />
+      <p className="mt-10 text-label uppercase text-text-3 mono">Redesign in progress</p>
+      <h1 className="mt-4 max-w-[14em] text-display font-[640] [font-stretch:85%] text-balance">
+        Every enquiry answered. <span className="text-n-500">Every follow-up done.</span>
+      </h1>
+      <p className="mt-6 max-w-[30em] text-lead text-text-2">
+        Base layout for the new innovgeist.com. Tokens, fonts and logo are wired in; pages come in T4.5.
+      </p>
     </main>
   );
 }
