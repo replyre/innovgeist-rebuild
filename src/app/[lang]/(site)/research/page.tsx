@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { CtaBand, FeaturedList, PageOpening, Section } from "@/components/blocks";
-import { JsonLd, breadcrumbLd } from "@/seo/jsonld";
+import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { hubOgPath } from "@/seo/og";
 import { cardsFor } from "@/site/cards";
 
 export const metadata = pageMetadata({
   path: "/research",
+  ogImage: hubOgPath("/research"),
   seoTitle: "Research on lead response and follow-up",
   description: "Original studies from Innovgeist on how fast businesses reply to enquiries and follow up, with the method, sample, limits and the raw data you can download.",
 });
@@ -28,7 +30,7 @@ export default function ResearchHub() {
         <FeaturedList items={items} similarLabel="More studies" />
       </Section>
       <CtaBand />
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research", path: "/research" }])]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Research", path: "/research" }]), collectionLd("/research", "Research", String(metadata.description), items)]} />
     </main>
   );
 }

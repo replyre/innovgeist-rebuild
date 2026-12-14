@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { CtaBand, FeaturedList, PageOpening, Section } from "@/components/blocks";
-import { JsonLd, breadcrumbLd } from "@/seo/jsonld";
+import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { hubOgPath } from "@/seo/og";
 import { cardsFor } from "@/site/cards";
 
 export const metadata = pageMetadata({
   path: "/use-cases",
+  ogImage: hubOgPath("/use-cases"),
   seoTitle: "What we automate: use cases",
   description: "Lead follow-up, WhatsApp replies, appointment and payment reminders, lead routing and more. Each use case shows the workflow, what you get and what we measure.",
 });
@@ -27,7 +29,7 @@ export default function UseCasesHub() {
         <FeaturedList items={useCases} similarLabel="More use cases" />
       </Section>
       <CtaBand />
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Use cases", path: "/use-cases" }])]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Use cases", path: "/use-cases" }]), collectionLd("/use-cases", "Use cases", String(metadata.description), useCases)]} />
     </main>
   );
 }

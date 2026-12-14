@@ -4,6 +4,7 @@ import { Avatar } from "@/components/blog";
 import { MdxBody } from "@/content/mdx";
 import { JsonLd, entryJsonLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { ogPath } from "@/seo/og";
 import { POST_TYPE_LABEL, posts } from "@/site/blog";
 import { card, crumbsFor, entryOr404, slugParams } from "@/site/entry";
 
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
   const e = entryOr404("people", (await params).slug);
   if (!e) return {};
   const p = e.data;
-  return pageMetadata({ path: e.url, seoTitle: `${p.name}, ${p.role}`, description: p.description ?? `${p.name} is ${p.role} at Innovgeist and works on ${p.expertise.slice(0, 3).join(", ")}.`, type: "profile" });
+  return pageMetadata({ path: e.url, seoTitle: `${p.name}, ${p.role}`, description: p.description ?? `${p.name} is ${p.role} at Innovgeist and works on ${p.expertise.slice(0, 3).join(", ")}.`, type: "profile", ogImage: ogPath(e) });
 }
 
 export default async function PersonPage({ params }: Props) {

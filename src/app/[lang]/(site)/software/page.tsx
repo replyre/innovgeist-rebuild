@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { CtaBand, FeaturedList, PageOpening, Section } from "@/components/blocks";
-import { JsonLd, breadcrumbLd } from "@/seo/jsonld";
+import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { hubOgPath } from "@/seo/og";
 import { cardsFor } from "@/site/cards";
 
 export const metadata = pageMetadata({
   path: "/software",
+  ogImage: hubOgPath("/software"),
   seoTitle: "Custom software for training, education and operations",
   description: "Software Innovgeist builds and runs for organisations: StayLearn for hotel staff training, Acaera for colleges and universities, and custom systems built to order.",
 });
@@ -29,7 +31,7 @@ export default function SoftwareHub() {
         <FeaturedList items={items} similarLabel="More software" />
       </Section>
       <CtaBand title="Need software built?" text="Tell us what your team does today and where it breaks. We will come back with a plan and a fixed quote." href="/contact" label="Talk to us" />
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Software", path: "/software" }])]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Software", path: "/software" }]), collectionLd("/software", "Software", String(metadata.description), items)]} />
     </main>
   );
 }

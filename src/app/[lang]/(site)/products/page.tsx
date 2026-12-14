@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { CtaBand, FeaturedList, PageOpening, Section } from "@/components/blocks";
-import { JsonLd, breadcrumbLd } from "@/seo/jsonld";
+import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { hubOgPath } from "@/seo/og";
 import { cardsFor } from "@/site/cards";
 
 export const metadata = pageMetadata({
   path: "/products",
+  ogImage: hubOgPath("/products"),
   seoTitle: "Products you can use today",
   description: "Ready-made apps from Innovgeist that small businesses and teams can use straight away, such as Invoice Studio for invoices and TeamVault for project management.",
 });
@@ -28,7 +30,7 @@ export default function ProductsHub() {
         <FeaturedList items={items} similarLabel="More products" />
       </Section>
       <CtaBand />
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }])]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Products", path: "/products" }]), collectionLd("/products", "Products", String(metadata.description), items)]} />
     </main>
   );
 }

@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { CtaBand, FeaturedList, PageOpening, Section } from "@/components/blocks";
-import { JsonLd, breadcrumbLd } from "@/seo/jsonld";
+import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { hubOgPath } from "@/seo/og";
 import { cardsFor } from "@/site/cards";
 
 export const metadata = pageMetadata({
   path: "/automation",
+  ogImage: hubOgPath("/automation"),
   seoTitle: "Business automation by industry",
   description: "Done-for-you WhatsApp, CRM and follow-up automation for real estate, clinics, salons, schools and more. See what we automate for your industry and how it works.",
 });
@@ -39,7 +41,7 @@ export default function AutomationHub() {
         </Section>
       ) : null}
       <CtaBand />
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Automation", path: "/automation" }])]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Automation", path: "/automation" }]), collectionLd("/automation", "Automation", String(metadata.description), industries)]} />
     </main>
   );
 }

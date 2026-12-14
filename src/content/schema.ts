@@ -62,6 +62,7 @@ export const page = z.object({
   noindex: z.boolean().default(false),
   featured: z.boolean().default(false),
   draftedBy: z.literal("engine").optional(),
+  ogHeadline: text.refine((v) => words(v) <= 8, "ogHeadline must be 8 words or fewer").optional(),
 });
 
 const needsFaqs = <T extends { faqs: unknown[] }>(d: T, ctx: z.RefinementCtx) => {
@@ -81,6 +82,7 @@ export const industry = page
     softwareWorksWith: z.array(text).default([]),
     compliance: z.array(z.object({ market: z.enum(MARKETS), note: text, sourceUrl: z.url() }).strict()).default([]),
     workflow,
+    ogThread: z.object({ message: text.max(70), reply: text.max(90), log: z.array(text.max(40)).length(2) }).strict().optional(),
   })
   .strict()
   .superRefine(needsFaqs);
@@ -88,6 +90,7 @@ export const industry = page
 export const useCase = page
   .extend({
     problem: text,
+    ogBefore: text.max(40).optional(),
     industries: z.array(slug).min(2, "a use case needs at least 2 industries"),
     relatedUseCases: z.array(slug).min(1).max(3),
     tool: slug.optional(),
@@ -170,6 +173,7 @@ export const blog = page
     moneyPage: slug,
     tool: slug.optional(),
     cover: z.object({ src: z.string().startsWith("/content/"), alt: text }).strict().optional(),
+    ogDiagram: z.array(text.max(24)).min(2).max(4).optional(),
     tags: z
       .object({
         industry: z.array(slug).default([]),
@@ -194,6 +198,8 @@ export const research = page
     dataset: z.string().startsWith("/content/"),
     keyFindings: z.array(text).min(3).max(7),
     limitations: text,
+    ogStat: z.object({ value: text.max(8), label: text.max(40) }).strict().optional(),
+    ogChart: z.array(z.object({ label: text.max(14), value: z.number().nonnegative() }).strict()).min(2).max(5).optional(),
   })
   .strict();
 

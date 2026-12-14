@@ -2,13 +2,15 @@ import { notFound } from "next/navigation";
 import { CtaBand, PageOpening, Section } from "@/components/blocks";
 import { FilterHub } from "@/components/site/FilterHub";
 import { getEntry, type Entry } from "@/content/load";
-import { JsonLd, breadcrumbLd } from "@/seo/jsonld";
+import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { hubOgPath } from "@/seo/og";
 import { sortForList, visibleEntries } from "@/site/cards";
 import { MARKET_LABEL, fmtValue } from "@/site/labels";
 
 export const metadata = pageMetadata({
   path: "/case-studies",
+  ogImage: hubOgPath("/case-studies"),
   seoTitle: "Case studies: automation results for real clients",
   description: "Automations Innovgeist has delivered for real businesses, with reply times, bookings and follow-ups measured before and after. Clients are named only with their permission.",
 });
@@ -44,7 +46,7 @@ export default function CaseStudiesHub() {
         <FilterHub items={items} labels={labels} ariaLabel="Filter by industry" similarLabel="More results" />
       </Section>
       <CtaBand title="Want results like these?" text="Start with a free audit of how you reply, follow up and book today. You get the three fixes worth doing first and a fixed quote." />
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Case studies", path: "/case-studies" }])]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Case studies", path: "/case-studies" }]), collectionLd("/case-studies", "Case studies", String(metadata.description), items)]} />
     </main>
   );
 }

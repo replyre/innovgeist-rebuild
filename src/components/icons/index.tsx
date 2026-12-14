@@ -27,7 +27,7 @@ export function ArrowUpRight({ className, size = 16 }: P) {
   );
 }
 
-const PATHS: Record<string, string> = {
+export const PATHS: Record<string, string> = {
   message: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z",
   calendar: "M4 6h16v14H4zM4 10h16M9 3v4M15 3v4",
   bell: "M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16ZM10 20.5a2 2 0 0 0 4 0",

@@ -5,6 +5,7 @@ import type { CollectionName } from "@/content/collections";
 import { getCollection, getEntry, type Entry } from "@/content/load";
 import { breadcrumbsFor } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { ogPath } from "@/seo/og";
 
 type D = { title: string; seoTitle: string; description: string; ogImage?: string; author?: string; reviewedBy?: string; noindex?: boolean; industryName?: string; name?: string };
 
@@ -16,7 +17,7 @@ export function entryOr404<C extends CollectionName>(c: C, slug: string) {
 
 export function entryMetadata(e: Entry): Metadata {
   const d = e.data as D;
-  const meta = pageMetadata({ path: e.url, seoTitle: d.seoTitle, description: d.description, ogImage: d.ogImage });
+  const meta = pageMetadata({ path: e.url, seoTitle: d.seoTitle, description: d.description, ogImage: d.ogImage ?? (e.collection === "legal" ? undefined : ogPath(e)) });
   return d.noindex ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 

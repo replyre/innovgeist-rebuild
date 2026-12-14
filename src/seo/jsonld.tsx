@@ -3,6 +3,11 @@ import type { Entry } from "@/content/load";
 import { getEntry } from "@/content/load";
 import type { Blog, CaseStudy, Industry, Location, Page, Person, Product, Research, Tool, UseCase } from "@/content/schema";
 import { absoluteUrl, ORG_ID, site, SITE_URL, WEBSITE_ID } from "./site";
+import fs from "node:fs";
+import path from "node:path";
+import { ogPath } from "./og";
+
+const photoExists = (src: string) => fs.existsSync(path.join(process.cwd(), "public", src));
 
 type Thing = Record<string, unknown>;
 
@@ -86,7 +91,7 @@ export function entryJsonLd(e: Entry): Thing[] {
 
   if (e.collection === "people") {
     const p = e.data as Person;
-    const person: Thing = { "@type": "Person", "@id": personId(e.slug), name: p.name, jobTitle: p.role, description: p.bio, image: absoluteUrl(p.photo), url, sameAs: p.sameAs, knowsAbout: p.expertise, worksFor: { "@id": ORG_ID } };
+    const person: Thing = { "@type": "Person", "@id": personId(e.slug), name: p.name, jobTitle: p.role, description: p.bio, ...(photoExists(p.photo) ? { image: absoluteUrl(p.photo) } : {}), url, sameAs: p.sameAs, knowsAbout: p.expertise, worksFor: { "@id": ORG_ID } };
     return [{ "@type": "ProfilePage", "@id": pageId(e.url), url, name: p.name, mainEntity: { "@id": personId(e.slug) }, dateModified: p.updated, breadcrumb: { "@id": crumbs["@id"] }, isPartOf: { "@id": WEBSITE_ID } }, person, crumbs];
   }
   if (e.collection === "legal") {
@@ -109,7 +114,7 @@ export function entryJsonLd(e: Entry): Thing[] {
     isPartOf: { "@id": WEBSITE_ID },
     breadcrumb: { "@id": crumbs["@id"] },
     ...(p.reviewedBy ? { reviewedBy: { "@id": personId(p.reviewedBy) } } : {}),
-    ...(p.ogImage ? { primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(p.ogImage) } } : {}),
+    primaryImageOfPage: { "@type": "ImageObject", url: absoluteUrl(p.ogImage ?? ogPath(e)), width: 1200, height: 630 },
   };
   const faq = faqLd(e.url, p.faqs);
   const video = p.video
@@ -171,7 +176,7 @@ export function entryJsonLd(e: Entry): Thing[] {
         mainEntityOfPage: { "@id": pageId(e.url) },
         keywords: [p.primaryKeyword, ...p.secondaryKeywords].join(", "),
         articleSection: d.postType,
-        ...(p.ogImage ? { image: absoluteUrl(p.ogImage) } : {}),
+        image: absoluteUrl(p.ogImage ?? ogPath(e)),
         ...(p.sources.length ? { citation: p.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url, publisher: s.publisher })) } : {}),
       });
       out.push(faq, video);
@@ -190,6 +195,19 @@ export function entryJsonLd(e: Entry): Thing[] {
     }
   }
   return out.filter((x): x is Thing => x !== null);
+}
+
+export function collectionLd(path: string, name: string, description: string, items: { href: string; title: string }[]): Thing {
+  const url = absoluteUrl(path);
+  return {
+    "@type": "CollectionPage",
+    "@id": pageId(path),
+    url,
+    name,
+    description,
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@type": "ItemList", numberOfItems: items.length, itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(it.href), name: it.title })) },
+  };
 }
 
 export function JsonLd({ data }: { data: Thing[] }) {

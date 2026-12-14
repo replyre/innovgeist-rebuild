@@ -1,13 +1,15 @@
 import { notFound } from "next/navigation";
 import { CtaBand, FeaturedList, PageOpening, Section } from "@/components/blocks";
 import { TagChips } from "@/components/blog";
-import { JsonLd, breadcrumbLd } from "@/seo/jsonld";
+import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { hubOgPath } from "@/seo/og";
 import { POST_TYPE_LABEL, TAG_LABEL, posts, usedTags } from "@/site/blog";
 import { card } from "@/site/entry";
 
 export const metadata = pageMetadata({
   path: "/blog",
+  ogImage: hubOgPath("/blog"),
   seoTitle: "Blog: WhatsApp, CRM and follow-up automation",
   description: "Plain guides on WhatsApp Business API costs, CRM choices, n8n and follow-up automation for small businesses in the UAE, India and beyond, written from real builds.",
 });
@@ -39,7 +41,7 @@ export default function BlogHub() {
         <FeaturedList items={ordered.map((p) => card(p, POST_TYPE_LABEL[p.data.postType]))} similarLabel="Latest" />
       </Section>
       <CtaBand />
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }])]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }]), collectionLd("/blog", "Blog", String(metadata.description), ordered.map((p) => ({ href: p.url, title: p.data.title })))]} />
     </main>
   );
 }

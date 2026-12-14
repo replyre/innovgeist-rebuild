@@ -1,12 +1,14 @@
 import { notFound } from "next/navigation";
 import { CtaBand, PageOpening, Section } from "@/components/blocks";
 import { ToolsHub } from "@/components/tools/ToolsHub";
-import { JsonLd, breadcrumbLd } from "@/seo/jsonld";
+import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { hubOgPath } from "@/seo/og";
 import { sortForList, toCard, visibleEntries } from "@/site/cards";
 
 export const metadata = pageMetadata({
   path: "/free-tools",
+  ogImage: hubOgPath("/free-tools"),
   seoTitle: "Free tools for small businesses",
   description: "Free WhatsApp link and QR generator, message templates and business calculators. No sign-up. Use them as they are, or ask us to automate the job for you.",
 });
@@ -29,7 +31,7 @@ export default function ToolsHubPage() {
         <ToolsHub items={tools} />
       </Section>
       <CtaBand />
-      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Free tools", path: "/free-tools" }])]} />
+      <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Free tools", path: "/free-tools" }]), collectionLd("/free-tools", "Free tools", String(metadata.description), tools)]} />
     </main>
   );
 }

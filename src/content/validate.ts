@@ -166,6 +166,9 @@ export function validate(opts: { write?: boolean } = {}): { issues: Issue[]; ent
         const n = words(f.a);
         if (n < 30 || n > 80) warn(e.file, `faqs.${i} answer is ${n} words (aim for 30–80)`);
       });
+      if (!p.ogHeadline && p.title.trim().split(/\s+/).length > 8 && !["industries", "software", "products"].includes(e.collection)) warn(e.file, "title is over 8 words: add ogHeadline for the share image");
+      if (e.collection === "industries" && !(p as { ogThread?: unknown }).ogThread) warn(e.file, "no ogThread: the share image uses a generic WhatsApp exchange");
+      if (e.collection === "use-cases" && !(p as { ogBefore?: unknown }).ogBefore) warn(e.file, "no ogBefore: the share image uses the first sentence of problem");
       if ((e.collection === "industries" || e.collection === "use-cases") && !p.video) warn(e.file, "no video (recommended on industry and use-case pages)");
       if (pub && addDays(p.updated, DAYS[p.reviewEvery]) < t) warn(e.file, `review overdue (updated ${p.updated}, reviewEvery ${p.reviewEvery})`);
       if (typeof d.offer === "string" && !planIds.has(d.offer)) err(e.file, `offer "${d.offer}" is not a plan id in data/pricing.json`);

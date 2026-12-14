@@ -5,6 +5,7 @@ import { SourcesList } from "@/components/mdx";
 import { MdxBody } from "@/content/mdx";
 import { JsonLd, entryJsonLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
+import { ogPath } from "@/seo/og";
 import { crumbsFor, entryOr404, slugParams } from "@/site/entry";
 import { headingsOf, readingMinutes } from "@/site/headings";
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   const e = entryOr404("research", (await params).slug);
   if (!e) return {};
   const d = e.data;
-  return pageMetadata({ path: e.url, seoTitle: d.seoTitle, description: d.description, ogImage: d.ogImage, type: "article", published: d.published, updated: d.updated, noindex: d.noindex });
+  return pageMetadata({ path: e.url, seoTitle: d.seoTitle, description: d.description, ogImage: d.ogImage ?? ogPath(e), type: "article", published: d.published, updated: d.updated, noindex: d.noindex });
 }
 
 export default async function ResearchPage({ params }: Props) {
