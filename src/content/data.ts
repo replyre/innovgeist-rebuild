@@ -40,9 +40,22 @@ export const pricingSchema = z
           free: z.boolean(),
           setup: priceByMarket,
           monthly: priceByMarket.nullable(),
+          setupFrom: z.boolean().default(false),
+          featured: z.boolean().default(false),
+          note: z.string().min(1).optional(),
+          features: z.array(z.string().min(1)).default([]),
+          cta: z.object({ label: z.string().min(1), href: z.string().startsWith("/") }).strict().optional(),
         })
         .strict(),
     ),
+    guarantee: z
+      .object({ title: z.string().min(1), steps: z.array(z.object({ title: z.string().min(1), detail: z.string().min(1), day: z.string().min(1) }).strict()).min(2) })
+      .strict()
+      .nullable()
+      .default(null),
+    compare: z.array(z.object({ feature: z.string().min(1), values: z.record(z.string(), z.union([z.boolean(), z.string().min(1)])) }).strict()).default([]),
+    paidToOthers: z.array(z.object({ item: z.string().min(1), detail: z.string().min(1) }).strict()).default([]),
+    faqs: z.array(z.object({ q: z.string().min(1), a: z.string().min(1) }).strict()).default([]),
   })
   .strict();
 

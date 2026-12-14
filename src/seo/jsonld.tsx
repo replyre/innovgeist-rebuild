@@ -16,6 +16,7 @@ const SECTION: Partial<Record<Entry["collection"], [string, string]>> = {
   products: ["Products", "/products"],
   blog: ["Blog", "/blog"],
   research: ["Research", "/research"],
+  people: ["Team", "/about"],
 };
 
 const personId = (slug: string) => `${absoluteUrl(`/team/${slug}`)}#person`;
@@ -60,7 +61,7 @@ export function faqLd(path: string, faqs: { q: string; a: string }[]): Thing | n
   };
 }
 
-function offersFor(planId: string | undefined, markets: string[]): Thing[] {
+export function offersFor(planId: string | undefined, markets: string[]): Thing[] {
   if (!planId) return [];
   const pricing = getData("pricing");
   const plan = pricing.plans.find((p) => p.id === planId);

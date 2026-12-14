@@ -1,10 +1,25 @@
 {
   "currencies": {
-    "ae": { "code": "AED", "symbol": "AED" },
-    "in": { "code": "INR", "symbol": "₹" },
-    "uk": { "code": "GBP", "symbol": "£" },
-    "ca": { "code": "CAD", "symbol": "CA$" },
-    "us": { "code": "USD", "symbol": "$" }
+    "ae": {
+      "code": "AED",
+      "symbol": "AED"
+    },
+    "in": {
+      "code": "INR",
+      "symbol": "₹"
+    },
+    "uk": {
+      "code": "GBP",
+      "symbol": "£"
+    },
+    "ca": {
+      "code": "CAD",
+      "symbol": "CA$"
+    },
+    "us": {
+      "code": "USD",
+      "symbol": "$"
+    }
   },
   "defaultMarket": "us",
   "plans": [
@@ -13,24 +28,171 @@
       "name": "Lead-leak audit",
       "summary": "Where leads leak today",
       "free": true,
-      "setup": { "ae": 0, "in": 0, "uk": 0, "ca": 0, "us": 0 },
-      "monthly": null
+      "setup": {
+        "ae": 0,
+        "in": 0,
+        "uk": 0,
+        "ca": 0,
+        "us": 0
+      },
+      "monthly": null,
+      "features": [
+        "Test enquiries on every channel",
+        "Reply-time and follow-up report",
+        "Fixed quote for the fix"
+      ],
+      "cta": {
+        "label": "Book the audit",
+        "href": "/audit"
+      }
     },
     {
       "id": "follow-up-engine",
       "name": "Follow-up Engine",
       "summary": "Reply, qualify, book, follow up",
       "free": false,
-      "setup": { "ae": null, "in": null, "uk": null, "ca": null, "us": null },
-      "monthly": { "ae": null, "in": null, "uk": null, "ca": null, "us": null }
+      "setup": {
+        "ae": null,
+        "in": null,
+        "uk": null,
+        "ca": null,
+        "us": null
+      },
+      "monthly": {
+        "ae": null,
+        "in": null,
+        "uk": null,
+        "ca": null,
+        "us": null
+      },
+      "featured": true,
+      "note": "Live in 14 days",
+      "features": [
+        "Every lead source connected",
+        "Instant WhatsApp reply",
+        "Reminders and follow-ups",
+        "30-day before/after report"
+      ],
+      "cta": {
+        "label": "Start with an audit",
+        "href": "/audit"
+      }
     },
     {
       "id": "custom-automation",
       "name": "Custom automation",
       "summary": "Several workflows, teams or systems",
       "free": false,
-      "setup": { "ae": null, "in": null, "uk": null, "ca": null, "us": null },
-      "monthly": null
+      "setup": {
+        "ae": null,
+        "in": null,
+        "uk": null,
+        "ca": null,
+        "us": null
+      },
+      "monthly": null,
+      "setupFrom": true,
+      "note": "Scoped after the audit",
+      "features": [
+        "Several workflows or teams",
+        "CRM setup or migration",
+        "AI receptionist and reports"
+      ],
+      "cta": {
+        "label": "Talk to us",
+        "href": "/contact"
+      }
+    }
+  ],
+  "guarantee": null,
+  "compare": [
+    {
+      "feature": "Reply-time test",
+      "values": {
+        "lead-leak-audit": true,
+        "follow-up-engine": true,
+        "custom-automation": true
+      }
+    },
+    {
+      "feature": "Instant WhatsApp reply",
+      "values": {
+        "lead-leak-audit": false,
+        "follow-up-engine": true,
+        "custom-automation": true
+      }
+    },
+    {
+      "feature": "Follow-up sequences",
+      "values": {
+        "lead-leak-audit": false,
+        "follow-up-engine": true,
+        "custom-automation": true
+      }
+    },
+    {
+      "feature": "Booking and reminders",
+      "values": {
+        "lead-leak-audit": false,
+        "follow-up-engine": true,
+        "custom-automation": true
+      }
+    },
+    {
+      "feature": "CRM setup or migration",
+      "values": {
+        "lead-leak-audit": false,
+        "follow-up-engine": "Basic",
+        "custom-automation": true
+      }
+    },
+    {
+      "feature": "AI receptionist",
+      "values": {
+        "lead-leak-audit": false,
+        "follow-up-engine": false,
+        "custom-automation": true
+      }
+    },
+    {
+      "feature": "30-day report",
+      "values": {
+        "lead-leak-audit": false,
+        "follow-up-engine": true,
+        "custom-automation": true
+      }
+    }
+  ],
+  "paidToOthers": [
+    {
+      "item": "WhatsApp messages",
+      "detail": "Per message, set by Meta. Replies within 24 hours of a customer's message are free."
+    },
+    {
+      "item": "CRM",
+      "detail": "Your existing plan, or a free tier to start."
+    },
+    {
+      "item": "AI usage",
+      "detail": "Billed by the AI provider on your own account, based on how much you use."
+    },
+    {
+      "item": "Hosting",
+      "detail": "Included in the monthly fee, or on your own server."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Why do prices differ by country?",
+      "a": "The setup work is similar, but message volumes, languages and integrations differ by market. Each currency is a fixed price list, not a live conversion."
+    },
+    {
+      "q": "Is there a contract?",
+      "a": "Setup is a one-time project. The monthly fee is month to month and you can cancel at any time."
+    },
+    {
+      "q": "What if I stop working with you?",
+      "a": "Everything runs on accounts you own, so the workflows and the data stay with you."
     }
   ]
 }

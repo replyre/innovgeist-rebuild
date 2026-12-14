@@ -5,7 +5,7 @@ import { MdxBody } from "@/content/mdx";
 import { JsonLd, entryJsonLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
 import { POST_TYPE_LABEL, posts } from "@/site/blog";
-import { card, entryOr404, slugParams } from "@/site/entry";
+import { card, crumbsFor, entryOr404, slugParams } from "@/site/entry";
 
 export const dynamicParams = false;
 export const generateStaticParams = slugParams("people");
@@ -30,7 +30,7 @@ export default async function PersonPage({ params }: Props) {
   return (
     <main id="main">
       <Container className="pt-10 md:pt-14">
-        <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: e.url, label: p.name }]} />
+        <Breadcrumbs items={crumbsFor(e)} />
         <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-center">
           <Avatar person={e} size={96} />
           <div>
