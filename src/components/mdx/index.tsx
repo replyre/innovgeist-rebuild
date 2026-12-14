@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import { Children, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { getData } from "@/content/data";
 import type { Entry } from "@/content/load";
 import type { Page } from "@/content/schema";
@@ -8,6 +8,7 @@ import { CurrencySwitch } from "@/components/site/CurrencySwitch";
 import { Price } from "@/components/site/Price";
 import { TOOL_COMPONENTS } from "@/components/tools/registry";
 import { WorkflowLine } from "@/components/flow/WorkflowLine";
+import { StepsViewer } from "./StepsViewer";
 import { VideoEmbed } from "./VideoEmbed";
 import { headingId, textOf } from "@/site/headings";
 
@@ -48,7 +49,12 @@ export function mdxComponents(entry: Entry) {
     ),
     Answer: () => (d.answer ? <p className="border-s-[3px] border-accent ps-4 text-lead text-n-800">{d.answer}</p> : null),
     Workflow: () => (d.workflow?.length ? <WorkflowLine steps={d.workflow} /> : null),
-    Steps: ({ children }: Kids) => <div className="steps">{children}</div>,
+    Steps: ({ children }: Kids) => {
+      const items = Children.toArray(children).filter(isValidElement) as ReactElement<{ title?: string; children?: ReactNode }>[];
+      const steps = items.filter((c) => typeof c.props.title === "string").map((c) => ({ title: c.props.title as string, body: c.props.children }));
+      return steps.length ? <StepsViewer steps={steps} /> : <div className="steps">{children}</div>;
+    },
+    Step: ({ children }: Kids & { title: string }) => <>{children}</>,
     Video: () => (d.video ? <VideoEmbed id={d.video.youtubeId} title={d.video.title} transcript={d.video.transcript} duration={d.video.durationSec} /> : null),
     PriceTable: ({ plan }: { plan: string }) => {
       const p = getData("pricing").plans.find((x) => x.id === plan);

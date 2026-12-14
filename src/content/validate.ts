@@ -14,6 +14,7 @@ export const ALLOWED_COMPONENTS: Record<string, { attrs: string[]; required?: st
   Answer: { attrs: [] },
   Workflow: { attrs: [] },
   Steps: { attrs: [] },
+  Step: { attrs: ["title"], required: ["title"] },
   Video: { attrs: [] },
   PriceTable: { attrs: ["plan"], required: ["plan"] },
   Compare: { attrs: [] },
@@ -192,7 +193,7 @@ export function validate(opts: { write?: boolean } = {}): { issues: Issue[]; ent
     for (const r of refsOf(e)) {
       const target = r.collection.map((c) => byKey.get(`${c}/${r.slug}`)).find(Boolean);
       if (!target) {
-        err(e.file, `${r.field}: "${r.slug}" does not exist in ${r.collection.join(" or ")}`);
+        (pub ? err : warn)(e.file, `${r.field}: "${r.slug}" does not exist in ${r.collection.join(" or ")}${pub ? "" : " yet (fine for a draft; must exist before publishing)"}`);
         continue;
       }
       if (pub && status(target) !== "published") err(e.file, `${r.field}: "${r.slug}" is not published yet, so this published page would link to a missing page`);

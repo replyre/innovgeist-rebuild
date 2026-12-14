@@ -82,4 +82,8 @@ html[data-cur="us"] [data-c="us"] { display: inline; }
 
 .rise { animation: rise 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) both; animation-delay: calc(var(--i, 0) * 200ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); filter: blur(8px); } }
+@keyframes step-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes flow-dash { to { stroke-dashoffset: -22; } }
+.flow-dash { animation: flow-dash 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .rise { animation: none; } }

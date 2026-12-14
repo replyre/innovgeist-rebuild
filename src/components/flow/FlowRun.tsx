@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { StepIcon, iconFor } from "@/components/icons";
 import { cn } from "@/lib/cn";
 import { useRun } from "./useRun";
@@ -53,9 +54,15 @@ export function FlowRun({ title, steps, stack }: { title: string; steps: Step[];
         })}
       </ol>
       {stack?.length ? (
-        <p className="mt-3 border-t border-line pt-3 text-caption text-text-3">
-          Runs on <span className="text-text-2">{stack.slice(0, 4).join(" · ")}</span>
-        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-line pt-3 text-caption text-text-3">
+          <span>Runs on</span>
+          {stack.slice(0, 4).map((s) => (
+            <span key={s} className="inline-flex items-center gap-1.5 text-text-2">
+              <BrandLogo name={s} size={14} fallback="bolt" />
+              {s}
+            </span>
+          ))}
+        </div>
       ) : null}
       <p className="sr-only" aria-live="polite">
         {finished ? "All steps done." : active > 0 ? `Step ${active} of ${steps.length} done: ${textOf(steps[active - 1])}` : ""}

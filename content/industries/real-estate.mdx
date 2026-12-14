@@ -1,0 +1,143 @@
+---
+title: "Property Finder, Bayut and ad leads in one WhatsApp follow-up flow"
+seoTitle: "Real Estate WhatsApp Automation for Portal & Ad Leads"
+description: "Property Finder, Bayut, Meta ad and website leads in one sheet, a WhatsApp alert to your agent in seconds, an instant reply and a follow-up after two days."
+primaryKeyword: "whatsapp automation for real estate"
+secondaryKeywords: ["real estate lead follow up", "real estate lead management dubai", "property finder leads integration", "bayut leads to whatsapp"]
+answer: "Real estate WhatsApp automation pulls every enquiry from Property Finder, Bayut, Meta lead ads, Google Ads and your website into one Google Sheet, alerts the right agent on WhatsApp within seconds, sends the buyer an instant reply, follows up after two days if nobody answered, and reminds buyers before viewings. Your agents keep the real conversation."
+markets: [ae, in, uk, ca]
+author: rahul-gupta
+published: 2026-12-14
+updated: 2026-12-14
+reviewEvery: 90d
+status: review
+ogHeadline: "Every portal lead, one WhatsApp flow"
+industryName: "Real estate agencies & brokers"
+painPoints:
+  - { title: "Enquiries wait for a free agent", detail: "A form comes in while every agent is at a viewing. By the time someone calls back, the buyer has spoken to another agency." }
+  - { title: "Leads live in five places", detail: "Property Finder, Bayut, Meta ads, the website and personal WhatsApp chats. Nobody can say how many enquiries came in last week, or who answered them." }
+  - { title: "Follow-up depends on memory", detail: "A buyer doesn't reply to the first message and nobody tries again. Many buyers need a second message before they answer, and it's the first thing a busy team drops." }
+  - { title: "Viewings are missed", detail: "The time was agreed three days ago, nobody reminded the buyer, and the agent waits at the building alone." }
+useCases: [lead-follow-up-automation, whatsapp-automation, appointment-reminders, google-sheets-automation]
+tools: [whatsapp-link-generator]
+locations: [dubai]
+caseStudies: []
+softwareWorksWith: ["WhatsApp Business API", "Google Sheets", "n8n", "Zapier", "Make", "Property Finder", "Bayut"]
+leadSources:
+  - { name: "Property Finder", via: "Portal lead API, or the lead email it sends", markets: [ae] }
+  - { name: "Bayut", via: "Portal lead API, or the lead email it sends", markets: [ae] }
+  - { name: "Facebook & Instagram lead ads", via: "Meta's lead ads API" }
+  - { name: "Google Ads lead forms", via: "Webhook from your Google Ads account" }
+  - { name: "Website forms", via: "Your site or landing page form" }
+  - { name: "99acres", via: "Lead webhook from your account manager", markets: [in] }
+  - { name: "MagicBricks", via: "Lead link from your account manager", markets: [in] }
+  - { name: "Zoopla", via: "Zoopla's leads API", markets: [uk] }
+compliance:
+  - { market: ae, note: "Outside a 24-hour window after the buyer's last message, WhatsApp only allows pre-approved template messages. Our follow-ups and reminders use approved templates with a Stop button.", sourceUrl: "https://developers.facebook.com/docs/whatsapp/pricing" }
+  - { market: in, note: "The same WhatsApp 24-hour rule applies in India. Messages outside the window are approved templates, sent only to people who enquired.", sourceUrl: "https://developers.facebook.com/docs/whatsapp/pricing" }
+workflow:
+  - trigger: "Buyer enquires on a portal, an ad or your website"
+  - action: "Lead logged in your Google Sheet"
+  - action: "Agent alerted on WhatsApp"
+  - action: "Instant reply to the buyer"
+  - action: "Follow-up after 2 days if no reply"
+  - action: "Reminders before the viewing"
+ogThread:
+  message: "Hi, is the 2-bed in JVC still available?"
+  reply: "Thanks Sara, we've got your enquiry. Omar from our team will message you shortly."
+  log: ["Lead added to sheet", "Agent Omar alerted"]
+  buyer: "Sara"
+  agent: "Omar"
+  interest: "2-bed, JVC"
+faqs:
+  - q: "Does the automation chat with buyers on its own?"
+    a: "No. It sends one instant reply so the buyer knows the enquiry arrived and who will contact them, then your agent takes over the conversation in person on WhatsApp. The automation handles the parts people forget: logging the lead, alerting the agent, the follow-up when nobody answered, and reminders before the viewing."
+  - q: "Can it take leads from Property Finder and Bayut?"
+    a: "Yes, in one of two ways. Both portals email you every new lead, so we start by reading those emails and turning each one into a sheet row and a WhatsApp alert. That needs nothing from the portal and works from day one. If your plan includes the portal's lead API, a paid feature your account manager switches on, we connect to it directly instead. 99acres and MagicBricks in India and Zoopla in the UK work the same way."
+  - q: "What about Facebook, Instagram and Google ad leads?"
+    a: "Facebook and Instagram lead ads connect through Meta's lead ads API, and Google Ads lead forms send each lead to a webhook we set up in your account. Both land in the same sheet and trigger the same alert as portal leads, so you can see which source brings buyers who actually reply."
+  - q: "Can the automation message people who haven't contacted us?"
+    a: "No, and we don't build that. Every flow starts when a buyer fills in a form or messages you. Dubai's real estate regulator has said unsolicited telemarketing by SMS, calls and WhatsApp breaks the law, with fines of up to AED 50,000, so cold blasts are risky as well as against WhatsApp's own rules."
+  - q: "Which languages do the messages use?"
+    a: "English. The instant reply, the follow-up and the viewing reminders are written in English with you, in your agency's tone, and approved by WhatsApp as templates where needed. Conversations after the first reply are your agents' own, in whatever language they speak with the buyer."
+  - q: "Do we need a CRM?"
+    a: "Not to start. Every lead goes into a Google Sheet with the date, source, what they asked for, the agent assigned and whether they were followed up. Most small agencies can run on that for months. If you already use a CRM, tell us in the audit and we'll check whether the same flow can write to it."
+  - q: "How much does WhatsApp automation for real estate cost?"
+    a: "There are two parts: what you pay Meta per WhatsApp template message, which depends on the country, and our setup and monthly running fee, which depends on your lead sources and number of agents. We give a fixed quote after the free lead-leak audit, so you know the full monthly cost before anything is built."
+sources:
+  - { title: "Dubai real estate agents can be fined Dh50,000 over telesales", url: "https://www.khaleejtimes.com/uae/crime/dubai-real-estate-agents-can-be-fined-dh50000-over-telesales", publisher: "Khaleej Times", date: "2018-07-08" }
+  - { title: "Pricing on the WhatsApp Business Platform", url: "https://developers.facebook.com/docs/whatsapp/pricing", publisher: "Meta", date: "2026-12-14" }
+---
+
+## How it works
+
+Most agencies get leads from four or five places: Property Finder, Bayut, Facebook and Instagram ads, Google Ads and their own website. We connect all of them to one workflow, on n8n, Zapier or Make, and the WhatsApp Business API, so every enquiry gets the same treatment wherever it started.
+
+**Every source comes in the same way.** Portals send each lead by email, and many plans also offer a lead API. We start with the emails, which works on day one, and move to the API if your plan includes it. Meta and Google ad leads arrive through their own APIs and webhooks.
+
+<Steps>
+
+<Step title="The moment a lead comes in">
+
+It is written to a row in your Google Sheet: name, number, the property or area they asked about, where they came from, and the time. Nobody copies anything.
+
+</Step>
+
+<Step title="The agent knows within seconds">
+
+The assigned agent (or the whole team, if you prefer) gets a WhatsApp message with the buyer's details and what they asked for, so they can reply from their own phone while they're between viewings.
+
+</Step>
+
+<Step title="The buyer hears back straight away">
+
+An instant WhatsApp reply confirms the enquiry arrived and tells them who will contact them. It doesn't pretend to be a person and doesn't try to sell. It just stops the buyer from moving on to the next listing while your agent is busy.
+
+</Step>
+
+<Step title="Nobody is forgotten">
+
+If the sheet shows no reply after two days, a follow-up message goes out automatically, using a WhatsApp-approved template. The agent is alerted again, so a lead never goes quiet without someone noticing.
+
+</Step>
+
+<Step title="Viewings happen">
+
+Once a viewing is agreed and marked in the sheet, the buyer gets WhatsApp reminders the day before and on the day, each with a button to stop reminders. These are the same approved template reminders we already run for our own events.
+
+</Step>
+
+</Steps>
+
+## What we measure
+
+We don't promise more sales: that depends on your listings, prices and agents. We measure what the automation controls, before and after, and report it every week:
+
+- **Time to first reply**, from the form to the first WhatsApp message the buyer receives.
+- **Enquiries answered**: the share of leads that got a reply at all, including evenings and weekends.
+- **Follow-ups sent** to buyers who didn't answer, and how many replied after the follow-up.
+- **Viewings reminded**, and how many went ahead.
+- **Leads by source**, so you can see which page or campaign brings buyers who reply.
+
+The first report compares your current numbers with the first weeks after launch, so you can judge the difference yourself.
+
+## Staying within the rules
+
+Two rules shape every real estate flow we build.
+
+**Only message people who asked.** Dubai's real estate regulator, RERA, has said that direct telemarketing through SMS, calls and WhatsApp is a violation, and that brokers can be fined up to AED 50,000 <Source id="1"/>. Our flows start only when someone fills in your form or messages you. There is no cold-message feature to misuse.
+
+**Respect WhatsApp's 24-hour window.** Once a buyer messages you, a business can send normal messages for 24 hours. After that, WhatsApp only allows pre-approved template messages <Source id="2"/>. Follow-ups and reminders use templates approved by Meta, and every one includes a Stop button.
+
+<Callout type="note">Planning a campaign to past buyers who haven't enquired recently? Check the current rules with RERA and your legal adviser first. We build opt-in and opt-out handling, not cold outreach.</Callout>
+
+## Getting started
+
+1. **Free lead-leak audit.** We look at a week of your real enquiries: where they come from, how long replies take, and where leads drop. You get a short written report whether or not you work with us.
+2. **Connect and write.** We connect your forms, WhatsApp number and Google Sheet, and write the reply, follow-up and reminder messages with you, in your tone.
+3. **Test on real enquiries.** Your team watches the first live leads come through, and we adjust the timings.
+4. **Run and report.** We run and maintain it, and send the weekly report described above.
+
+Start with the audit: it shows what you're losing today before you spend anything.
+
+<CTA to="audit" />

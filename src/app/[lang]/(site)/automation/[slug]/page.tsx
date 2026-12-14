@@ -1,13 +1,25 @@
 import { notFound } from "next/navigation";
+import { LeadSources } from "@/components/flow/LeadSources";
 import { CtaBand, Faq, FeaturedList, PageMeta, PageOpening, RelatedLinks, Section } from "@/components/blocks";
 import { FlowRun } from "@/components/flow/FlowRun";
-import { WorkflowLine } from "@/components/flow/WorkflowLine";
+import { LeadDemo } from "@/components/flow/LeadDemo";
+import { LogoCollage } from "@/components/flow/LogoCollage";
+import { logoFor } from "@/site/logos";
+import { WorkflowCards } from "@/components/flow/WorkflowCards";
 import { PricingTeaser, hasPrices } from "@/components/site/PricingTeaser";
 import { SourcesList } from "@/components/mdx";
 import { MdxBody } from "@/content/mdx";
 import { POST_TYPE_LABEL, postsFor } from "@/site/blog";
 import { JsonLd, entryJsonLd } from "@/seo/jsonld";
 import { card, crumbsFor, entryMetadata, entryOr404, label, linked, reviewerOf, slugParams } from "@/site/entry";
+
+const ROLE: Record<string, string> = {
+  "WhatsApp Business API": "Alerts, instant replies and reminders",
+  "Google Sheets": "Your lead tracker",
+  n8n: "Runs the workflow",
+  Zapier: "Runs the workflow",
+  Make: "Runs the workflow",
+};
 
 export const dynamicParams = false;
 export const generateStaticParams = slugParams("industries");
@@ -28,10 +40,14 @@ export default async function IndustryPage({ params }: Props) {
   const tools = linked("tools", d.tools);
   const cases = linked("case-studies", d.caseStudies);
   const locations = linked("locations", d.locations);
+  const works = d.softwareWorksWith
+    .filter((n) => logoFor(n))
+    .map((n) => ({ name: n, role: ROLE[n] ?? d.leadSources.find((s) => s.name === n)?.via ?? "Connected to your workflow" }))
+    .slice(0, 9);
 
   return (
     <main id="main">
-      <PageOpening crumbs={crumbsFor(e)} kicker={d.industryName} title={d.title} answer={d.answer} visual={<FlowRun title={`${d.industryName}: enquiry to booking`} steps={d.workflow} stack={d.softwareWorksWith} />} />
+      <PageOpening crumbs={crumbsFor(e)} kicker={d.industryName} title={d.title} answer={d.answer} visual={d.ogThread && d.leadSources.length ? <LeadDemo thread={d.ogThread} source={d.leadSources[0].name} /> : <FlowRun title={`${d.industryName}: enquiry to booking`} steps={d.workflow} stack={d.softwareWorksWith} />} />
 
       <Section id="problems" title={`Where ${d.industryName.toLowerCase()} lose enquiries`}>
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -44,29 +60,31 @@ export default async function IndustryPage({ params }: Props) {
         </ul>
       </Section>
 
+      {d.leadSources.length ? (
+        <Section id="sources" title="Every lead source, one flow" intro="Wherever a buyer enquires, the lead lands in the same sheet and the same WhatsApp alert, within seconds.">
+          <LeadSources sources={d.leadSources} steps={d.workflow} />
+        </Section>
+      ) : null}
+
       <Section id="workflow" title="What we automate" intro="One enquiry, start to finish, without anyone copying it between apps.">
-        <WorkflowLine steps={d.workflow} />
+        <WorkflowCards steps={d.workflow} ctx={{ buyer: d.ogThread?.buyer ?? "Sara", agent: d.ogThread?.agent ?? "your team", interest: d.ogThread?.interest ?? "your enquiry", sources: d.leadSources.length ? d.leadSources.map((s) => s.name) : d.softwareWorksWith }} />
       </Section>
 
-      <Section id="use-cases" title="Automations for your business">
-        <FeaturedList items={useCases.map((u) => card(u, "Use case"))} similarLabel="More automations" />
-      </Section>
+      {useCases.length ? (
+        <Section id="use-cases" title="Automations for your business">
+          <FeaturedList items={useCases.map((u) => card(u, "Use case"))} similarLabel="More automations" />
+        </Section>
+      ) : null}
 
       <Section>
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-16">
           <article className="prose">
             <MdxBody entry={e} />
           </article>
-          {d.softwareWorksWith.length ? (
+          {works.length ? (
             <aside className="lg:sticky lg:top-24 lg:self-start">
               <h2 className="mb-3 text-label uppercase text-text-3 mono">Works with</h2>
-              <ul className="flex flex-wrap gap-2">
-                {d.softwareWorksWith.map((s) => (
-                  <li key={s} className="inline-flex h-8 items-center rounded-m bg-surface px-3 text-small shadow-edge">
-                    {s}
-                  </li>
-                ))}
-              </ul>
+              <LogoCollage items={works} />
             </aside>
           ) : null}
         </div>

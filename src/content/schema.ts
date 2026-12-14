@@ -80,9 +80,10 @@ export const industry = page
     locations: z.array(slug).default([]),
     caseStudies: z.array(slug).default([]),
     softwareWorksWith: z.array(text).default([]),
+    leadSources: z.array(z.object({ name: text, via: text.max(70), markets: z.array(z.enum(MARKETS)).optional() }).strict()).max(9).default([]),
     compliance: z.array(z.object({ market: z.enum(MARKETS), note: text, sourceUrl: z.url() }).strict()).default([]),
     workflow,
-    ogThread: z.object({ message: text.max(70), reply: text.max(90), log: z.array(text.max(40)).length(2) }).strict().optional(),
+    ogThread: z.object({ message: text.max(70), reply: text.max(90), log: z.array(text.max(40)).length(2), buyer: text.max(24).optional(), agent: text.max(24).optional(), interest: text.max(40).optional() }).strict().optional(),
   })
   .strict()
   .superRefine(needsFaqs);
