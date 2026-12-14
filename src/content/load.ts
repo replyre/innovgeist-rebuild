@@ -5,6 +5,8 @@ import { collections, COLLECTION_NAMES, type CollectionName, type EntryData } fr
 
 export const contentDir = () => path.resolve(process.cwd(), process.env.CONTENT_ROOT ?? "content");
 
+export const publicDir = () => (process.env.CONTENT_ROOT ? path.join(contentDir(), "_public") : path.resolve(process.cwd(), "public"));
+
 export type Entry<C extends CollectionName = CollectionName> = {
   collection: C;
   slug: string;

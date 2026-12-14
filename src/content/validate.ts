@@ -5,7 +5,7 @@ import remarkGfm from "remark-gfm";
 import type { Root, RootContent, Parent } from "mdast";
 import { collections, type CollectionName } from "./collections";
 import { readData, DATA_NAMES, type DataOf } from "./data";
-import { contentDir, loadAll, type Entry } from "./load";
+import { contentDir, loadAll, publicDir, type Entry } from "./load";
 import { words, type Page } from "./schema";
 
 export type Issue = { level: "error" | "warning"; file: string; message: string };
@@ -114,6 +114,13 @@ export function validate(opts: { write?: boolean } = {}): { issues: Issue[]; ent
   const err = (file: string, message: string) => issues.push({ level: "error", file, message });
   const warn = (file: string, message: string) => issues.push({ level: "warning", file, message });
 
+  const HUB_NEEDS: Record<string, CollectionName> = { "/automation": "industries", "/use-cases": "use-cases", "/case-studies": "case-studies", "/free-tools": "tools", "/software": "software", "/products": "products", "/blog": "blog", "/research": "research" };
+  const hiddenCoded = (p: string): string | null => {
+    if (p === "/pricing") return data.pricing?.plans.some((pl) => !pl.free && Object.values(pl.setup).some((v) => typeof v === "number")) ? null : "no prices set in data/pricing.json";
+    const c = HUB_NEEDS[p];
+    if (c && !entries.some((x) => x.collection === c && status(x) === "published")) return `no published ${c} yet`;
+    return null;
+  };
   const data: Partial<{ [K in (typeof DATA_NAMES)[number]]: DataOf<K> }> = {};
   for (const n of DATA_NAMES) {
     const r = readData(n);
@@ -167,6 +174,10 @@ export function validate(opts: { write?: boolean } = {}): { issues: Issue[]; ent
         if (n < 30 || n > 80) warn(e.file, `faqs.${i} answer is ${n} words (aim for 30–80)`);
       });
       if (!p.ogHeadline && p.title.trim().split(/\s+/).length > 8 && !["industries", "software", "products"].includes(e.collection)) warn(e.file, "title is over 8 words: add ogHeadline for the share image");
+      if (e.collection === "research") {
+        const ds = (p as unknown as { dataset: string }).dataset;
+        if (!fs.existsSync(path.join(publicDir(), ds))) err(e.file, `dataset file not found: public${ds}`);
+      }
       if (e.collection === "industries" && !(p as { ogThread?: unknown }).ogThread) warn(e.file, "no ogThread: the share image uses a generic WhatsApp exchange");
       if (e.collection === "use-cases" && !(p as { ogBefore?: unknown }).ogBefore) warn(e.file, "no ogBefore: the share image uses the first sentence of problem");
       if ((e.collection === "industries" || e.collection === "use-cases") && !p.video) warn(e.file, "no video (recommended on industry and use-case pages)");
@@ -228,6 +239,7 @@ export function validate(opts: { write?: boolean } = {}): { issues: Issue[]; ent
           const target = urlMap.get(clean);
           const tagOk = /^\/blog\/tag\/(whatsapp|n8n|zoho|google-sheets|ai)$/.test(clean);
           if (!target && !CODED_PAGES.includes(clean) && !tagOk) err(e.file, `broken internal link ${n.url}`);
+          else if (!target && pub && hiddenCoded(clean)) err(e.file, `link ${n.url} points to a page that is hidden right now (${hiddenCoded(clean)})`);
           else if (target && pub && status(target) !== "published") err(e.file, `link ${n.url} points to an unpublished page`);
           if (target && pub && target !== e) addInbound(target.url, e.url);
         }

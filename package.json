@@ -8,7 +8,7 @@
     "content:check": "tsx scripts/content-check.ts",
     "prebuild": "tsx scripts/content-check.ts",
     "build": "next build",
-    "postbuild": "tsx scripts/og-size-check.ts",
+    "postbuild": "tsx scripts/og-size-check.ts && tsx scripts/link-check.ts",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

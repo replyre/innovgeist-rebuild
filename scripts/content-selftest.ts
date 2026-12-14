@@ -7,7 +7,7 @@ const FIXTURES = path.resolve("test/content-fixtures");
 type Case = { name: string; expect: string; edit: (dir: string) => void };
 
 const file = (dir: string, rel: string) => path.join(dir, rel);
-const read = (dir: string, rel: string) => fs.readFileSync(file(dir, rel), "utf8");
+const read = (dir: string, rel: string) => fs.readFileSync(file(dir, rel), "utf8").replace(/\r\n/g, "\n");
 const write = (dir: string, rel: string, s: string) => {
   fs.mkdirSync(path.dirname(file(dir, rel)), { recursive: true });
   fs.writeFileSync(file(dir, rel), s);
@@ -65,6 +65,7 @@ const cases: Case[] = [
         d,
         "case-studies/acme.mdx",
         read(d, UC)
+          .replace(/^og[A-Za-z]+:.*\n/gm, "")
           .replace(/problem:[\s\S]*?offer: follow-up-engine\n/, 'client: "Acme"\nclientPermission: named\nindustry: real-estate\nuseCases: [lead-follow-up-automation]\nmarket: ae\nperiod: "Jan 2027"\n')
           .replace(/primaryKeyword: ".*"/, 'primaryKeyword: "acme fixture"')
           .replace(/faqs:[\s\S]*?(?=\n---)/, "faqs: []"),
