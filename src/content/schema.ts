@@ -169,6 +169,7 @@ export const blog = page
     postType: z.enum(["guide", "comparison", "pricing", "news", "opinion"]),
     moneyPage: slug,
     tool: slug.optional(),
+    cover: z.object({ src: z.string().startsWith("/content/"), alt: text }).strict().optional(),
     tags: z
       .object({
         industry: z.array(slug).default([]),

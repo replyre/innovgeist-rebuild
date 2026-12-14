@@ -6,7 +6,9 @@ import { ArrowRight } from "@/components/icons";
 import { WorkflowLine } from "@/components/flow/WorkflowLine";
 import { VideoEmbed } from "@/components/mdx/VideoEmbed";
 import { PricingTeaser, hasPrices } from "@/components/site/PricingTeaser";
+import { SourcesList } from "@/components/mdx";
 import { MdxBody } from "@/content/mdx";
+import { POST_TYPE_LABEL, postsFor } from "@/site/blog";
 import { JsonLd, entryJsonLd } from "@/seo/jsonld";
 import { card, crumbsFor, entryMetadata, entryOr404, label, linked, reviewerOf, slugParams } from "@/site/entry";
 
@@ -30,6 +32,7 @@ export default async function UseCasePage({ params }: Props) {
   const e = entryOr404("use-cases", (await params).slug);
   if (!e) notFound();
   const d = e.data;
+  const guides = postsFor("useCase", e.slug).slice(0, 4);
   const industries = linked("industries", d.industries);
   const related = linked("use-cases", d.relatedUseCases);
   const tool = d.tool ? linked("tools", [d.tool])[0] : undefined;
@@ -125,8 +128,17 @@ export default async function UseCasePage({ params }: Props) {
         </Section>
       ) : null}
 
+      {guides.length ? (
+        <Section id="guides" title={"Guides"} link={{ href: "/blog", label: "All guides" }}>
+          <FeaturedList items={guides.map((g) => card(g, POST_TYPE_LABEL[g.data.postType]))} similarLabel="More guides" />
+        </Section>
+      ) : null}
+
       <Section id="faq" title="Questions">
         <Faq items={d.faqs} />
+        <div className="max-w-[68ch]">
+          <SourcesList sources={d.sources} />
+        </div>
       </Section>
 
       <CtaBand />

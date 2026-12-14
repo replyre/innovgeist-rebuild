@@ -61,7 +61,7 @@ html[data-cur="us"] [data-c="us"] { display: inline; }
   .prose > h3 { margin-top: 1.8em; font-size: var(--text-h4); line-height: var(--text-h4--line-height); font-weight: 600; scroll-margin-top: 96px; }
   .prose > h2 + *, .prose > h3 + * { margin-top: 0.6em; }
   .prose > p, .prose > ul, .prose > ol { color: var(--color-n-800); text-wrap: pretty; }
-  .prose > ul, .prose > ol, .prose .steps > ol { padding-left: 1.3em; }
+  .prose > ul, .prose > ol, .prose .steps > ol { padding-inline-start: 1.3em; }
   .prose > ul { list-style: disc; }
   .prose > ol { list-style: decimal; }
   .prose li + li { margin-top: 0.4em; }

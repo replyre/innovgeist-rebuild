@@ -10,13 +10,13 @@ export const CODED: CodedPage[] = [
   { path: "/automation", name: "Automation", sitemap: "automation", updated: "2026-12-13", live: true, requires: "industries" },
   { path: "/use-cases", name: "Use cases", sitemap: "use-cases", updated: "2026-12-13", live: true, requires: "use-cases" },
   { path: "/free-tools", name: "Free tools", sitemap: "tools", updated: "2026-12-13", live: true, requires: "tools" },
-  { path: "/blog", name: "Blog", sitemap: "blog", updated: "2026-12-13", live: false },
+  { path: "/blog", name: "Blog", sitemap: "blog", updated: "2026-12-14", live: true, requires: "blog" },
   { path: "/pricing", name: "Pricing", sitemap: "pages", updated: "2026-12-13", live: false },
   { path: "/audit", name: "Free lead-leak audit", sitemap: "pages", updated: "2026-12-13", live: true },
   { path: "/case-studies", name: "Case studies", sitemap: "pages", updated: "2026-12-13", live: false },
   { path: "/software", name: "Software", sitemap: "pages", updated: "2026-12-13", live: false },
   { path: "/products", name: "Products", sitemap: "pages", updated: "2026-12-13", live: false },
-  { path: "/research", name: "Research", sitemap: "pages", updated: "2026-12-13", live: false },
+  { path: "/research", name: "Research", sitemap: "pages", updated: "2026-12-14", live: true, requires: "research" },
   { path: "/about", name: "About", sitemap: "pages", updated: "2026-12-13", live: false },
   { path: "/contact", name: "Contact", sitemap: "pages", updated: "2026-12-13", live: true },
 ];
@@ -52,5 +52,15 @@ export function urlsFor(name: SitemapName): IndexedUrl[] {
   const content = publishedEntries()
     .filter((e) => SITEMAP_OF[e.collection] === name)
     .map((e) => ({ path: e.url, updated: (e.data as { updated: string }).updated, entry: e }));
-  return [...coded, ...content].sort((a, b) => a.path.localeCompare(b.path));
+  const tags = name === "blog" ? tagUrls(content.map((c) => c.entry)) : [];
+  return [...coded, ...content, ...tags].sort((a, b) => a.path.localeCompare(b.path));
+}
+
+function tagUrls(entries: Entry[]): IndexedUrl[] {
+  const byTag = new Map<string, string[]>();
+  for (const e of entries) {
+    const d = e.data as { tags?: { tool?: string[] }; updated: string };
+    for (const t of d.tags?.tool ?? []) byTag.set(t, [...(byTag.get(t) ?? []), d.updated]);
+  }
+  return [...byTag].filter(([, dates]) => dates.length >= 3).map(([t, dates]) => ({ path: `/blog/tag/${t}`, updated: dates.sort().at(-1)! }));
 }

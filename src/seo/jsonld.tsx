@@ -16,7 +16,6 @@ const SECTION: Partial<Record<Entry["collection"], [string, string]>> = {
   products: ["Products", "/products"],
   blog: ["Blog", "/blog"],
   research: ["Research", "/research"],
-  people: ["Team", "/about"],
 };
 
 const personId = (slug: string) => `${absoluteUrl(`/team/${slug}`)}#person`;

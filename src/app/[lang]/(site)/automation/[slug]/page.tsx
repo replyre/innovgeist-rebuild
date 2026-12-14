@@ -3,7 +3,9 @@ import { CtaBand, Faq, FeaturedList, PageMeta, PageOpening, RelatedLinks, Sectio
 import { FlowRun } from "@/components/flow/FlowRun";
 import { WorkflowLine } from "@/components/flow/WorkflowLine";
 import { PricingTeaser, hasPrices } from "@/components/site/PricingTeaser";
+import { SourcesList } from "@/components/mdx";
 import { MdxBody } from "@/content/mdx";
+import { POST_TYPE_LABEL, postsFor } from "@/site/blog";
 import { JsonLd, entryJsonLd } from "@/seo/jsonld";
 import { card, crumbsFor, entryMetadata, entryOr404, label, linked, reviewerOf, slugParams } from "@/site/entry";
 
@@ -21,6 +23,7 @@ export default async function IndustryPage({ params }: Props) {
   const e = entryOr404("industries", (await params).slug);
   if (!e) notFound();
   const d = e.data;
+  const guides = postsFor("industry", e.slug).slice(0, 4);
   const useCases = linked("use-cases", d.useCases);
   const tools = linked("tools", d.tools);
   const cases = linked("case-studies", d.caseStudies);
@@ -103,8 +106,17 @@ export default async function IndustryPage({ params }: Props) {
         </Section>
       ) : null}
 
+      {guides.length ? (
+        <Section id="guides" title={`Guides for ${d.industryName.toLowerCase()}`} link={{ href: "/blog", label: "All guides" }}>
+          <FeaturedList items={guides.map((g) => card(g, POST_TYPE_LABEL[g.data.postType]))} similarLabel="More guides" />
+        </Section>
+      ) : null}
+
       <Section id="faq" title="Questions">
         <Faq items={d.faqs} />
+        <div className="max-w-[68ch]">
+          <SourcesList sources={d.sources} />
+        </div>
       </Section>
 
       <CtaBand />

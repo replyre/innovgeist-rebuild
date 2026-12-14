@@ -9,6 +9,7 @@ import { Price } from "@/components/site/Price";
 import { TOOL_COMPONENTS } from "@/components/tools/registry";
 import { WorkflowLine } from "@/components/flow/WorkflowLine";
 import { VideoEmbed } from "./VideoEmbed";
+import { headingId, textOf } from "@/site/headings";
 
 type Kids = { children?: ReactNode };
 type Step = { trigger: string } | { action: string };
@@ -25,6 +26,16 @@ export function mdxComponents(entry: Entry) {
       if (!external && href.startsWith("/")) return <Link href={href} {...rest} />;
       return <a href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})} {...rest} />;
     },
+    h2: ({ children, ...rest }: ComponentProps<"h2">) => (
+      <h2 id={headingId(textOf(children))} className="scroll-mt-24" {...rest}>
+        {children}
+      </h2>
+    ),
+    h3: ({ children, ...rest }: ComponentProps<"h3">) => (
+      <h3 id={headingId(textOf(children))} className="scroll-mt-24" {...rest}>
+        {children}
+      </h3>
+    ),
     Answer: () => (d.answer ? <p className="border-s-[3px] border-accent ps-4 text-lead text-n-800">{d.answer}</p> : null),
     Workflow: () => (d.workflow?.length ? <WorkflowLine steps={d.workflow} /> : null),
     Steps: ({ children }: Kids) => <div className="steps">{children}</div>,
