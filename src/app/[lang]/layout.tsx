@@ -5,6 +5,9 @@ import { martianMono, monaSans } from "@/lib/fonts";
 import { rootMetadata } from "@/seo/metadata";
 import { JsonLd, organizationLd, websiteLd } from "@/seo/jsonld";
 import "../globals.css";
+import { Analytics } from "@/components/analytics/Analytics";
+import { ConsentBanner } from "@/components/analytics/ConsentBanner";
+import { gaId, privacyHref } from "@/site/analytics";
 
 export const metadata: Metadata = {
   ...rootMetadata,
@@ -35,6 +38,12 @@ export default async function LangLayout({ children, params }: { children: React
         </a>
         {children}
         <JsonLd data={[organizationLd(), websiteLd()]} />
+        {gaId() ? (
+          <>
+            <Analytics gaId={gaId()} />
+            <ConsentBanner privacyHref={privacyHref()} />
+          </>
+        ) : null}
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { track } from "@/lib/analytics";
 
 const CODES = ["+971", "+91", "+44", "+1", "+966", "+974", "+968", "+973", "+965"];
 const field =
@@ -31,6 +32,7 @@ export function WhatsAppLinkGenerator() {
 
   const copy = async () => {
     await navigator.clipboard.writeText(link);
+    track("tool_use", { tool: "whatsapp-link-generator", action: "copy" });
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
@@ -74,6 +76,8 @@ export function WhatsAppLinkGenerator() {
             <a
               href={link || undefined}
               aria-disabled={!link}
+              data-analytics="tool"
+              onClick={() => track("tool_use", { tool: "whatsapp-link-generator", action: "test" })}
               target="_blank"
               rel="noopener"
               className="inline-flex h-10 items-center rounded-m bg-surface px-4 text-small font-[560] shadow-edge aria-disabled:pointer-events-none aria-disabled:opacity-50"
@@ -93,7 +97,7 @@ export function WhatsAppLinkGenerator() {
           )}
         </div>
         {link && qr ? (
-          <a href={qr} download="whatsapp-qr.png" className="text-small font-[560] text-accent-text hover:underline">
+          <a href={qr} download="whatsapp-qr.png" onClick={() => track("tool_use", { tool: "whatsapp-link-generator", action: "download_qr" })} className="text-small font-[560] text-accent-text hover:underline">
             Download QR (PNG)
           </a>
         ) : null}

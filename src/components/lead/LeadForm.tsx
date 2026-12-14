@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { cn } from "@/lib/cn";
 import { CONSENT_TEXT, COUNTRY_CODES, INDUSTRIES, SOURCES } from "@/leads/options";
 import type { LeadResponse } from "@/leads/schema";
+import { track } from "@/lib/analytics";
 
 type Turnstile = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
@@ -14,7 +15,6 @@ type Turnstile = {
 declare global {
   interface Window {
     turnstile?: Turnstile;
-    dataLayer?: Record<string, unknown>[];
   }
 }
 
@@ -170,7 +170,7 @@ export function LeadForm({
       const res = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const data = (await res.json()) as LeadResponse;
       if (data.ok) {
-        window.dataLayer?.push({ event: "generate_lead", form, lead_ref: data.ref, industry: body.industry });
+        track("generate_lead", { form, lead_ref: data.ref, industry: body.industry });
         setState({ kind: "done", ref: data.ref, name: body.name.split(/\s+/)[0] });
         return;
       }

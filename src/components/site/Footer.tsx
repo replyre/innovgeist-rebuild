@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { localePath, type Locale } from "@/i18n/config";
+import { CookieSettings } from "@/components/analytics/ConsentBanner";
+import { gaId } from "@/site/analytics";
 import { footerNav, legalLinks, siteFacts } from "@/site/nav";
 
 const SOCIAL: Record<string, string> = { "linkedin.com": "LinkedIn", "instagram.com": "Instagram", "github.com": "GitHub", "youtube.com": "YouTube", "x.com": "X" };
@@ -47,6 +49,7 @@ export function Footer({ lang }: { lang: Locale }) {
               {l.label}
             </Link>
           ))}
+          {gaId() ? <CookieSettings /> : null}
           {site.sameAs.map((u) => (
             <a key={u} href={u} rel="me noopener" className="hover:text-text">
               {socialName(u)}
