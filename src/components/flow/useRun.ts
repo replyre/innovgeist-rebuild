@@ -6,6 +6,9 @@ export function useRun(steps: number, { hold = 1400, rest = 2600, loops = 3 } = 
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const resumeRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const el = ref.current;
@@ -23,7 +26,7 @@ export function useRun(steps: number, { hold = 1400, rest = 2600, loops = 3 } = 
     let timer: ReturnType<typeof setTimeout> | undefined;
     let visible = false;
     const tick = () => {
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || pausedRef.current) return;
       if (i < steps) {
         i += 1;
         setActive(i);
@@ -37,8 +40,9 @@ export function useRun(steps: number, { hold = 1400, rest = 2600, loops = 3 } = 
     };
     const resume = () => {
       clearTimeout(timer);
-      if (visible && !document.hidden) timer = setTimeout(tick, i === 0 ? 500 : hold);
+      if (visible && !document.hidden && !pausedRef.current) timer = setTimeout(tick, i === 0 ? 500 : hold);
     };
+    resumeRef.current = resume;
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible) resume();
@@ -53,5 +57,11 @@ export function useRun(steps: number, { hold = 1400, rest = 2600, loops = 3 } = 
     };
   }, [steps, hold, rest, loops]);
 
-  return { ref, active, reduced };
+  const toggle = () => {
+    pausedRef.current = !pausedRef.current;
+    setPaused(pausedRef.current);
+    resumeRef.current();
+  };
+
+  return { ref, active, reduced, paused, toggle };
 }

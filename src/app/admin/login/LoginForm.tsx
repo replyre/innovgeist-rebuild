@@ -11,7 +11,7 @@ export function LoginForm() {
       <label htmlFor="pw" className="text-small font-[560]">
         Password
       </label>
-      <input id="pw" name="password" type="password" autoComplete="current-password" required autoFocus className={`${input} h-11 text-[16px]`} />
+      <input id="pw" name="password" type="password" autoComplete="current-password" required className={`${input} h-11 text-[16px]`} />
       <p aria-live="polite" className="min-h-5 text-small text-bad">
         {state.error ?? ""}
       </p>

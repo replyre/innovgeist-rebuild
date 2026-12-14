@@ -21,10 +21,20 @@ export function mdxComponents(entry: Entry) {
   const sources = d.sources ?? [];
 
   return {
-    a: ({ href = "", ...rest }: ComponentProps<"a">) => {
+    a: ({ href = "", children, ...rest }: ComponentProps<"a">) => {
       const external = /^https?:\/\//.test(href) && !href.startsWith("https://innovgeist.com");
-      if (!external && href.startsWith("/")) return <Link href={href} {...rest} />;
-      return <a href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})} {...rest} />;
+      if (!external && href.startsWith("/"))
+        return (
+          <Link href={href} {...rest}>
+            {children}
+          </Link>
+        );
+      return (
+        <a href={href} {...(external ? { target: "_blank", rel: "noopener" } : {})} {...rest}>
+          {children}
+          {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+        </a>
+      );
     },
     h2: ({ children, ...rest }: ComponentProps<"h2">) => (
       <h2 id={headingId(textOf(children))} className="scroll-mt-24" {...rest}>

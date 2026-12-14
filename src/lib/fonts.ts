@@ -12,4 +12,5 @@ export const martianMono = Martian_Mono({
   axes: ["wdth"],
   variable: "--font-martian-mono",
   display: "swap",
+  preload: false,
 });
