@@ -1,0 +1,121 @@
+---
+title: "WhatsApp Business API pricing 2026: cost per message in the UAE, India, UK and US"
+seoTitle: "WhatsApp Business API Pricing: UAE, India, UK (Dec 2026)"
+description: "Meta's per-message WhatsApp Business API rates for the UAE, India, the UK and North America, what is free, and what a small business really pays a month."
+primaryKeyword: "whatsapp business api pricing"
+secondaryKeywords: ["whatsapp business api pricing uae", "whatsapp business api pricing india", "whatsapp business api cost", "whatsapp api price per message", "does it cost money to use whatsapp business"]
+answer: "Meta charges for the WhatsApp Business API per delivered message, by message category and the recipient's country. From 1 October 2026, a utility message such as a reminder costs AED 0.0576 to a UAE number, ₹0.115 to an Indian number and £0.0159 to a UK number. Marketing messages cost several times more. Messages customers send you are always free."
+markets: [ae, in, uk, ca, us]
+published: 2026-12-16
+updated: 2026-12-16
+reviewEvery: 30d
+status: published
+postType: pricing
+moneyPage: whatsapp-business-api-setup
+ogHeadline: "What WhatsApp messages really cost"
+ogDiagram: ["Marketing", "Utility", "Service"]
+tags: { industry: [], useCase: [whatsapp-business-api-setup, whatsapp-automation], tool: [whatsapp] }
+hero:
+  type: bars
+  title: "One marketing message, by recipient's country"
+  note: "Meta's price per delivered marketing message in US dollars, from 1 October 2026."
+  sources: [1]
+  rows:
+    - { label: "United Kingdom", value: 0.0635, display: "$0.0635" }
+    - { label: "United Arab Emirates", value: 0.0576, display: "$0.0576" }
+    - { label: "US and Canada", value: 0.025, display: "$0.025" }
+    - { label: "India", value: 0.0118, display: "$0.0118" }
+comparisons:
+  - id: rates
+    note: "Service messages are charged after the first 1,000 free each month."
+    sources: [1]
+    columns: [{ name: "Marketing" }, { name: "Utility" }, { name: "Authentication" }, { name: "Service" }]
+    rows:
+      - { label: "United Arab Emirates", cells: ["AED 0.2115", "AED 0.0576", "AED 0.0576", "AED 0.0576"] }
+      - { label: "India", cells: ["₹0.8631", "₹0.115", "₹0.115", "₹0.115"] }
+      - { label: "United Kingdom", cells: ["£0.0458", "£0.0159", "£0.0159", "£0.0159"] }
+      - { label: "United States and Canada", cells: ["$0.025", "$0.0034", "$0.0034", "$0.0034"] }
+charts:
+  - id: usd
+    title: "The same rates in US dollars"
+    note: "Utility, authentication and service messages cost the same in each country."
+    sources: [1]
+    series: [{ label: "Marketing" }, { label: "Utility and others" }]
+    groups:
+      - { label: "United Arab Emirates", values: [0.0576, 0.0157], display: ["$0.0576", "$0.0157"] }
+      - { label: "India", values: [0.0118, 0.0014], display: ["$0.0118", "$0.0014"] }
+      - { label: "United Kingdom", values: [0.0635, 0.022], display: ["$0.0635", "$0.022"] }
+      - { label: "United States and Canada", values: [0.025, 0.0034], display: ["$0.025", "$0.0034"] }
+faqs:
+  - q: "Does it cost money to use WhatsApp Business?"
+    a: "The WhatsApp Business app on your phone is free. The WhatsApp Business API, which automation needs, is charged per message you send: template messages are charged by category and country, and normal replies are free only for the first 1,000 each month per number. Messages customers send you are never charged."
+  - q: "How much does one WhatsApp API message cost in the UAE?"
+    a: "On Meta's rate card effective 1 October 2026, a message to a UAE number costs AED 0.2115 for marketing and AED 0.0576 for utility, authentication or a paid service reply. In US dollars that is $0.0576 and $0.0157."
+  - q: "How much does one WhatsApp API message cost in India?"
+    a: "On the INR rate card effective 1 October 2026, a message to an Indian number costs ₹0.8631 for marketing and ₹0.115 for utility, authentication or a paid service reply. India is one of the cheapest markets on Meta's rate card."
+  - q: "Are replies within 24 hours free?"
+    a: "Not always, since October 2026. Each business number gets 1,000 free service replies a month; after that each one is charged. Utility messages sent inside the 24-hour window are also charged now. The one fully free case is the window opened by a click-to-WhatsApp ad, which can last up to seven days."
+  - q: "Who decides whether a message is marketing or utility?"
+    a: "Meta does, when it reviews the template. A reminder about an appointment someone booked is utility; anything that promotes an offer is marketing, and costs several times more. Writing templates that stay in the utility category is one of the simplest ways to keep costs down."
+  - q: "Do we pay Meta directly or through a provider?"
+    a: "On Meta's Cloud API you pay Meta directly, at the rates on its rate card, with a card or payment method in your own Meta account. Resellers usually bill you instead and may add a margin per message or a monthly fee."
+sources:
+  - { title: "Pricing on the WhatsApp Business Platform (rate cards effective 1 October 2026)", url: "https://developers.facebook.com/docs/whatsapp/pricing", publisher: "Meta", date: "2026-12-16" }
+  - { title: "Updates to pricing", url: "https://developers.facebook.com/docs/whatsapp/pricing/updates-to-pricing", publisher: "Meta", date: "2026-12-16" }
+---
+
+## How Meta charges for WhatsApp messages
+
+Since July 2025, Meta has charged per message, and only when the message is delivered. The price depends on two things: the category of the message and the country code of the person receiving it <Source id="1"/>. Messages from customers to your business are never charged.
+
+There are four categories that matter for a small business:
+
+- **Marketing:** offers, announcements, anything that promotes. The most expensive.
+- **Utility:** reminders, confirmations and updates about something the customer started, such as a booking or an enquiry.
+- **Authentication:** one-time passwords.
+- **Service:** normal replies you type, or your automation sends, inside the 24-hour window after the customer's last message.
+
+Outside the 24-hour window you can only send approved templates, and Meta decides each template's category when it reviews it.
+
+## Rates for the UAE, India, the UK and North America
+
+These are Meta's rates per delivered message, effective 1 October 2026, in the currency most businesses in each market are billed in <Source id="1"/>. The price follows the recipient's country, not yours: a Dubai business messaging an Indian number pays the India rate.
+
+<Comparison id="rates" />
+
+<Chart id="usd" />
+
+Utility and authentication rates drop further at higher monthly volumes, through tiers that reset each month <Source id="1"/>. Most small businesses never reach the first tier.
+
+## What is free, and what changed in October 2026
+
+From 1 October 2026 Meta started charging again for two kinds of message that had been free <Source id="2"/>:
+
+- **Service replies.** Each business number gets 1,000 free service messages a month, which don't roll over. From the 1,001st, each one is charged at the service rate above.
+- **Utility messages inside the 24-hour window.** These were free from July 2025 and are now charged at the normal utility rate.
+
+Two things stay free. Messages customers send you are never charged. And when someone messages you from a click-to-WhatsApp ad on Facebook or Instagram, your reply opens a free window of up to seven days in which none of your messages are charged <Source id="1"/>.
+
+Meta also now requires a payment method on every account. Without one, service messages stop once the free 1,000 are used.
+
+## What a small business actually pays
+
+Two worked examples, using the rates above and the flows we build. They are estimates to show the scale, not quotes.
+
+**A Dubai real estate agency with 300 enquiries a month.** Each enquiry gets an instant reply and an alert to an agent; about half need a follow-up and a third book a viewing with a reminder. That's roughly 850 utility messages, about AED 49 a month to Meta <Source id="1"/>.
+
+**An Indian clinic with 500 enquiries a month.** The same flow, with more appointment reminders, comes to about 1,650 utility messages, about ₹190 a month to Meta <Source id="1"/>.
+
+The message cost is rarely the expensive part. What costs money is building and running the workflow, and sending marketing messages that Meta charges at roughly three to seven times the utility rate, depending on the country.
+
+## How to keep WhatsApp costs low
+
+1. **Keep templates in the utility category.** Reminders, confirmations and follow-ups about the customer's own enquiry are utility. Don't add offers to them.
+2. **Reply inside the window when you can.** A reply while the conversation is open uses the service allowance instead of a template.
+3. **Use click-to-WhatsApp ads for campaigns.** Conversations that start from those ads get the free window.
+4. **Only message people who opted in.** Blocks and reports lower your sending limits and waste paid messages.
+5. **Pay Meta directly.** On the Cloud API there's no reseller margin on each message.
+
+## Upcoming changes
+
+Meta changes rates only on 1 January, 1 April, 1 July or 1 October, with at least a month's notice <Source id="2"/>. For 1 January 2027 Meta has announced lower US-dollar rates for messages to India and no change to INR rates for India, and eligible Indian accounts must switch to INR billing by 31 December 2026. We check the rate card every month and update this page when it changes.

@@ -1,0 +1,95 @@
+---
+title: "n8n vs Zapier vs Make: which automation platform for a small business?"
+seoTitle: "n8n vs Zapier vs Make (2026): Pricing and Which to Pick"
+description: "n8n, Zapier and Make compared for small businesses: how each one bills, what a real lead follow-up flow costs on each, self-hosting, and which to choose."
+primaryKeyword: "n8n vs zapier vs make"
+secondaryKeywords: ["n8n vs zapier", "n8n vs make", "zapier vs make", "is n8n free", "best automation tool for small business"]
+answer: "Zapier is the easiest and has the most apps, but bills per action, so busy workflows get expensive. Make is cheaper per step and good for visual, branching flows. n8n bills per whole workflow run, or nothing beyond hosting when you run it yourself, which makes it the cheapest as volume grows. For a small business starting out, any of the three works; cost and ownership decide."
+markets: [ae, in, uk, ca, us]
+published: 2026-12-16
+updated: 2026-12-16
+reviewEvery: 90d
+status: published
+postType: comparison
+moneyPage: lead-follow-up-automation
+ogHeadline: "n8n, Zapier or Make?"
+ogDiagram: ["n8n", "Zapier", "Make"]
+tags: { industry: [], useCase: [lead-follow-up-automation, google-sheets-automation], tool: [n8n, google-sheets] }
+hero:
+  type: bars
+  title: "What 300 leads a month uses on each"
+  note: "One lead flow: a row in Google Sheets, a WhatsApp alert to the team and an instant reply. Each platform counts usage differently."
+  sources: [1, 2, 3]
+  rows:
+    - { label: "n8n", logo: "n8n", value: 300, display: "300 runs" }
+    - { label: "Zapier", logo: "Zapier", value: 900, display: "about 900 tasks" }
+    - { label: "Make", logo: "Make", value: 1200, display: "900 to 1,200 credits" }
+comparisons:
+  - id: billing
+    note: "Prices from each company's pricing page, checked 16 Dec 2026. Zapier doesn't count triggers, filters or delays as tasks, and Make doesn't count routers or error handlers."
+    sources: [1, 2, 3]
+    columns: [{ name: "n8n", logo: "n8n" }, { name: "Zapier", logo: "Zapier" }, { name: "Make", logo: "Make" }]
+    rows:
+      - { label: "What's counted", cells: ["One whole workflow run", "Each successful action", "Each module action"], best: 0, bestLabel: "Counts least" }
+      - { label: "Free option", cells: ["Self-hosted, free", "100 tasks a month", "1,000 credits a month"], best: 0, bestLabel: "Most free use" }
+      - { label: "Entry paid plan", cells: ["€20/mo (annual), 2,500 runs", "$19.99/mo (annual), 750 tasks", "$9/mo, 5,000 credits"], best: 2, bestLabel: "Lowest price" }
+      - { label: "Apps claimed", cells: ["All integrations included", "10,000+", "3,500+"], best: 1, bestLabel: "Most apps" }
+charts:
+  - id: usage
+    title: "Usage billed each month for the same lead flow"
+    note: "Per lead, n8n counts 1 run, Zapier about 3 tasks and Make 3 to 4 credits. Entry plans include 2,500 runs on n8n, 750 tasks on Zapier and 5,000 credits on Make."
+    sources: [1, 2, 3]
+    series: [{ label: "n8n", logo: "n8n" }, { label: "Zapier", logo: "Zapier" }, { label: "Make", logo: "Make" }]
+    groups:
+      - { label: "300 leads a month", values: [300, 900, 1200], display: ["300 runs", "900 tasks", "1,200 credits"] }
+      - { label: "1,000 leads a month", values: [1000, 3000, 4000], display: ["1,000 runs", "3,000 tasks", "4,000 credits"] }
+      - { label: "3,000 leads a month", values: [3000, 9000, 12000], display: ["3,000 runs", "9,000 tasks", "12,000 credits"] }
+faqs:
+  - q: "Is n8n free?"
+    a: "The self-hosted version of n8n is free to use for your own business under its Sustainable Use License; you pay only for the server it runs on. n8n's cloud plans are paid, starting at €20 a month billed annually for 2,500 workflow executions."
+  - q: "Is Zapier or Make cheaper?"
+    a: "Usually Make. Make bills per credit, with each module action using one, and its entry plan starts at $9 a month for 5,000 credits. Zapier's entry Professional tier is $19.99 a month billed annually for 750 tasks. For the same workflow, Make is typically cheaper; Zapier is quicker to set up."
+  - q: "Which is best for WhatsApp automation?"
+    a: "All three can call the WhatsApp Business API. n8n has a built-in WhatsApp Business Cloud node and makes it easy to handle incoming webhooks, such as Stop replies, in the same workflow, which is why we usually build WhatsApp flows on it."
+  - q: "Can we switch platforms later?"
+    a: "Yes, but workflows don't move automatically between them; each has to be rebuilt. That's why we write down every workflow's steps when we build it, so a move is a rebuild from a clear spec rather than guesswork."
+  - q: "Do we need a developer to use them?"
+    a: "For simple two-step automations, no: Zapier in particular is built for non-technical users. For workflows with conditions, retries, webhooks and WhatsApp templates, it helps to have someone who has built them before, which is the work we do."
+sources:
+  - { title: "n8n pricing", url: "https://n8n.io/pricing", publisher: "n8n", date: "2026-12-16" }
+  - { title: "Zapier pricing", url: "https://zapier.com/pricing", publisher: "Zapier", date: "2026-12-16" }
+  - { title: "Make pricing", url: "https://www.make.com/en/pricing", publisher: "Make", date: "2026-12-16" }
+  - { title: "Sustainable Use License", url: "https://docs.n8n.io/sustainable-use-license/", publisher: "n8n Docs", date: "2026-12-16" }
+---
+
+## The short answer
+
+- **Pick Zapier** if you want to set up simple automations yourself, today, and your volume is low.
+- **Pick Make** if your flows have branches and many steps and you want a lower bill than Zapier.
+- **Pick n8n** if volume will grow, you want to own the setup, or you need webhooks and custom logic. It's what we build most client workflows on.
+
+## How each one bills
+
+This is the difference that matters most, because it decides what a busy workflow costs.
+
+<Comparison id="billing" />
+
+## What a real lead flow costs on each
+
+Take the lead follow-up flow we build: a new enquiry is added to a Google Sheet, an agent gets a WhatsApp alert, and the lead gets an instant WhatsApp reply. That's one trigger and three actions per lead. For 300 leads a month:
+
+- **n8n:** 300 workflow runs, inside the 2,500 on the cloud Starter plan, or free beyond the server if self-hosted <Source id="1"/>.
+- **Zapier:** about 900 tasks, past the 750-task entry tier <Source id="2"/>.
+- **Make:** about 900 to 1,200 credits, depending on whether the trigger module counts, around the free plan's 1,000 and well inside the entry plan's 5,000 <Source id="3"/>.
+
+<Chart id="usage" />
+
+These are estimates for one flow. Add follow-ups, reminders and a daily check of the sheet and the gap widens, because Zapier and Make count every step while n8n counts each run once. WhatsApp message charges from Meta are the same whichever platform sends them.
+
+## Self-hosting n8n
+
+n8n can run on your own server for free under its Sustainable Use License, which allows using it for your own business's internal automation <Source id="4"/>. You pay for the server instead, and someone has to keep it updated and backed up. For clients who want this without managing a server, we set n8n up on a server in their own account and look after updates and backups as part of the monthly fee.
+
+## Which we use, and why
+
+We build on whichever platform you already use. When a client has none, we usually recommend n8n: the cost stays flat as lead volume grows, WhatsApp webhooks such as Stop replies fit naturally into the same workflow, and the client owns everything. For a team that wants to tweak simple automations themselves, Zapier's ease is worth its price.
