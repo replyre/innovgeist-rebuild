@@ -6,6 +6,7 @@ import { getCollection, getEntry, type Entry } from "@/content/load";
 import { breadcrumbsFor } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
 import { ogPath } from "@/seo/og";
+import { photoFor } from "./cards";
 
 type D = { title: string; seoTitle: string; description: string; ogImage?: string; author?: string; reviewedBy?: string; noindex?: boolean; industryName?: string; name?: string };
 
@@ -28,7 +29,7 @@ export function crumbsFor(e: Entry): Crumb[] {
 export function reviewerOf(e: Entry) {
   const d = e.data as D;
   const p = getEntry("people", d.reviewedBy ?? d.author ?? "");
-  return p ? { name: p.data.name, href: p.url } : undefined;
+  return p ? { name: p.data.name, href: p.url } : { name: "the Innovgeist team", href: "/about" };
 }
 
 export function linked<C extends CollectionName>(c: C, slugs: string[]): Entry<C>[] {
@@ -37,7 +38,7 @@ export function linked<C extends CollectionName>(c: C, slugs: string[]): Entry<C
 
 export function card(e: Entry, kicker?: string): CardItem {
   const d = e.data as D;
-  return { href: e.url, title: d.industryName ?? d.name ?? d.title, text: d.description, kicker };
+  return { href: e.url, title: d.industryName ?? d.name ?? d.title, text: d.description, kicker, image: photoFor(e.collection, e) };
 }
 
 export const label = (e: Entry) => {

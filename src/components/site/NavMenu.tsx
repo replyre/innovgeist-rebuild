@@ -41,11 +41,11 @@ export function NavMenu({ label, groups, hub, lang }: { label: string; groups: N
       <div
         id={id}
         hidden={!open}
-        className="absolute top-full left-1/2 mt-3 w-max max-w-[min(680px,90vw)] -translate-x-1/2 rounded-l bg-surface p-5 shadow-lift"
+        className="absolute top-full -left-5 mt-3 w-max max-w-[min(640px,calc(100vw-40px))] rounded-l bg-surface p-5 shadow-lift"
       >
         <div className="flex gap-8">
           {groups.map((g) => (
-            <div key={g.title} className="min-w-[160px]">
+            <div key={g.title} className="min-w-[180px] max-w-[260px]">
               <p className="mb-2.5 text-label uppercase text-text-3 mono">{g.title}</p>
               <ul className="grid gap-1.5">
                 {g.links.map((l) => (
@@ -60,9 +60,14 @@ export function NavMenu({ label, groups, hub, lang }: { label: string; groups: N
           ))}
         </div>
         {hub ? (
-          <Link href={lp(hub)} onClick={() => setOpen(false)} className="group mt-4 flex items-center gap-1.5 border-t border-line pt-3 text-small font-[560] text-accent-text">
-            See everything we automate <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-3">
+            <Link href={lp(`${hub}#templates`)} onClick={() => setOpen(false)} className="group flex items-center gap-1.5 text-small font-[560] text-accent-text">
+              Free templates <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+            <Link href={lp(hub)} onClick={() => setOpen(false)} className="group flex items-center gap-1.5 text-small font-[560] text-accent-text">
+              See everything we automate <ArrowRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
         ) : null}
       </div>
     </div>

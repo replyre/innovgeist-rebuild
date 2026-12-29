@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
-import { CtaBand, FeaturedList, PageOpening, Section } from "@/components/blocks";
+import { CtaBand, PageOpening, Section } from "@/components/blocks";
+import { SmartList } from "@/components/blocks/SmartList";
+import { getCollection } from "@/content/load";
 import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
 import { hubOgPath } from "@/seo/og";
-import { cardsFor } from "@/site/cards";
+import { cardsFor, sortForList } from "@/site/cards";
 
 export const metadata = pageMetadata({
   path: "/use-cases",
@@ -13,7 +15,9 @@ export const metadata = pageMetadata({
 });
 
 export default function UseCasesHub() {
-  const useCases = cardsFor("use-cases", "Use case", 50);
+  const entries = sortForList(getCollection("use-cases"));
+  const useCases = cardsFor("use-cases", undefined, 500).map((c) => ({ ...c, tags: (entries.find((e) => e.url === c.href)?.data as { industries: string[] } | undefined)?.industries ?? [] }));
+  const filters = getCollection("industries").map((i) => ({ value: i.slug, label: i.data.industryName.split(/[:,]/)[0] }));
   if (!useCases.length) notFound();
   return (
     <main id="main">
@@ -26,7 +30,7 @@ export default function UseCasesHub() {
         answer="Each use case is one job we take off your team: replying to new enquiries, following up, booking, reminding and reporting. Every page shows the workflow step by step, what you get when it's live, and the numbers we report before and after."
       />
       <Section id="all">
-        <FeaturedList items={useCases} similarLabel="More use cases" />
+        <SmartList items={useCases} similarLabel="More use cases" filters={filters} filterLabel="Filter by industry" eager />
       </Section>
       <CtaBand />
       <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Use cases", path: "/use-cases" }]), collectionLd("/use-cases", "Use cases", String(metadata.description), useCases)]} />

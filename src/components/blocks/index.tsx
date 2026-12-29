@@ -1,10 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { ArrowRight } from "@/components/icons";
 import { cn } from "@/lib/cn";
 
 export type Crumb = { href: string; label: string };
-export type CardItem = { href: string; title: string; text?: string; kicker?: string; kpis?: { value: string; label: string }[] };
+export type CardItem = { href: string; title: string; text?: string; kicker?: string; image?: string; kpis?: { value: string; label: string }[] };
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("mx-auto w-full max-w-site px-5 sm:px-8 xl:px-12", className)}>{children}</div>;
@@ -51,8 +53,14 @@ export function PageOpening({
   audit = "/audit",
   secondary,
   visual,
+  align = "center",
+  actions,
+  below,
   children,
 }: {
+  actions?: ReactNode;
+  below?: ReactNode;
+  align?: "center" | "start" | "stretch";
   crumbs?: Crumb[];
   kicker?: string;
   title: string;
@@ -69,11 +77,12 @@ export function PageOpening({
       {answer ? (
         <p className="mt-5 max-w-[65ch] border-s-[3px] border-accent ps-4 text-lead text-n-800 text-pretty">{answer}</p>
       ) : null}
-      {audit || secondary ? (
+      {actions ? <div className="mt-7 flex flex-wrap gap-3">{actions}</div> : null}
+      {!actions && (audit || secondary) ? (
         <div className="mt-7 flex flex-wrap gap-3">
           {audit ? (
             <Link href={audit} className={btnPrimary}>
-              Get a free lead-leak audit
+              Get a free audit
             </Link>
           ) : null}
           {secondary ? (
@@ -83,15 +92,16 @@ export function PageOpening({
           ) : null}
         </div>
       ) : null}
+      {below}
     </>
   );
   return (
     <Container className="pt-10 md:pt-14">
       {crumbs ? <Breadcrumbs items={crumbs} /> : null}
       {visual ? (
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-16">
+        <div className={cn("grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-16", align === "start" ? "items-start" : align === "stretch" ? "items-stretch" : "items-center")}>
           <div>{text}</div>
-          <div className="lg:mt-8">{visual}</div>
+          <div className={cn("lg:mt-8", align === "stretch" && "flex flex-col")}>{visual}</div>
         </div>
       ) : (
         text
@@ -141,7 +151,23 @@ export function Section({
   );
 }
 
-export function Card({ item, className }: { item: CardItem; className?: string }) {
+function PhotoCard({ item, className, eager }: { item: CardItem & { image: string }; className?: string; eager?: boolean }) {
+  return (
+    <Link href={item.href} className={cn("group relative isolate flex min-h-[260px] flex-col justify-end overflow-hidden rounded-l p-[22px] text-white shadow-edge", className)}>
+      <Image src={item.image} alt="" fill loading={eager ? "eager" : undefined} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+      <span className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,oklch(0.18_0.02_228/0.92)_0%,oklch(0.18_0.02_228/0.62)_45%,oklch(0.18_0.02_228/0.05)_100%)]" aria-hidden="true" />
+      {item.kicker ? <p className="text-label uppercase text-white/75 mono">{item.kicker}</p> : null}
+      <h3 className="mt-2.5 text-h4 font-[600] [font-stretch:92%]">{item.title}</h3>
+      {item.text ? <p className="mt-1.5 line-clamp-3 text-[15px] text-white/85">{item.text}</p> : null}
+      <span className="mt-3 flex items-center gap-1.5 text-[14px] font-[560] text-white">
+        Read more <ArrowRight className={cn(arrowIcon, "transition-transform group-hover:translate-x-0.5")} />
+      </span>
+    </Link>
+  );
+}
+
+export function Card({ item, className, eager }: { item: CardItem; className?: string; eager?: boolean }) {
+  if (item.image) return <PhotoCard item={{ ...item, image: item.image }} className={className} eager={eager} />;
   return (
     <Link
       href={item.href}
@@ -157,7 +183,7 @@ export function Card({ item, className }: { item: CardItem; className?: string }
   );
 }
 
-export function FeaturedList({ items, similarLabel = "Similar" }: { items: CardItem[]; similarLabel?: string }) {
+export function FeaturedList({ items, similarLabel = "Similar", eager }: { items: CardItem[]; similarLabel?: string; eager?: boolean }) {
   if (!items.length) return null;
   const [first, ...rest] = items;
   return (
@@ -166,10 +192,19 @@ export function FeaturedList({ items, similarLabel = "Similar" }: { items: CardI
         href={first.href}
         className="group grid overflow-hidden rounded-xl bg-surface shadow-edge transition-shadow hover:shadow-edge-hover md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
       >
-        <div className="flex min-h-[220px] flex-col justify-end bg-surface-2 p-8 md:min-h-[280px]">
-          {first.kicker ? <p className="text-label uppercase text-accent-text mono">{first.kicker}</p> : null}
-          <h3 className="mt-3 max-w-[16em] text-[26px] leading-[1.15] font-[620] tracking-[-0.02em] [font-stretch:88%]">{first.title}</h3>
-        </div>
+        {first.image ? (
+          <div className="relative isolate flex min-h-[260px] flex-col justify-end overflow-hidden p-8 text-white md:min-h-[340px]">
+            <Image src={first.image} alt="" fill loading={eager ? "eager" : undefined} sizes="(min-width: 768px) 55vw, 100vw" className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+            <span className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,oklch(0.18_0.02_228/0.9)_0%,oklch(0.18_0.02_228/0.45)_50%,oklch(0.18_0.02_228/0)_100%)]" aria-hidden="true" />
+            {first.kicker ? <p className="text-label uppercase text-white/75 mono">{first.kicker}</p> : null}
+            <h3 className="mt-3 max-w-[16em] text-[30px] leading-[1.1] font-[620] tracking-[-0.02em] [font-stretch:88%]">{first.title}</h3>
+          </div>
+        ) : (
+          <div className="flex min-h-[220px] flex-col justify-end bg-surface-2 p-8 md:min-h-[280px]">
+            {first.kicker ? <p className="text-label uppercase text-accent-text mono">{first.kicker}</p> : null}
+            <h3 className="mt-3 max-w-[16em] text-[26px] leading-[1.15] font-[620] tracking-[-0.02em] [font-stretch:88%]">{first.title}</h3>
+          </div>
+        )}
         <div className="flex flex-col gap-3 p-8">
           {first.text ? <p className="text-body text-text-2">{first.text}</p> : null}
           {first.kpis?.length ? (
@@ -189,9 +224,9 @@ export function FeaturedList({ items, similarLabel = "Similar" }: { items: CardI
       {rest.length ? (
         <>
           <p className="mt-7 mb-3.5 flex items-center gap-3 text-label uppercase text-text-3 mono after:h-px after:flex-1 after:bg-line">{similarLabel}</p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={cn("grid gap-4 sm:grid-cols-2", rest.length % 2 === 0 && rest.length < 6 ? "" : "lg:grid-cols-3")}>
             {rest.map((it) => (
-              <Card key={it.href} item={it} />
+              <Card key={it.href} item={it.image ? { ...it, text: undefined, kicker: undefined } : it} />
             ))}
           </div>
         </>
@@ -223,7 +258,7 @@ export function CtaBand({
   title = "Find out where your enquiries leak.",
   text = "A free 20-minute audit of how you reply, follow up and book today, with the three fixes worth doing first.",
   href = "/audit",
-  label = "Get a free lead-leak audit",
+  label = "Get a free audit",
 }: {
   title?: string;
   text?: string;
@@ -310,7 +345,7 @@ export function WorksWith({ groups, allHref }: { groups: { title: string; items:
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={it.logo} alt="" width={22} height={22} className="h-[22px] w-[22px] shrink-0 object-contain" />
                   ) : (
-                    <span aria-hidden="true" className="h-[22px] w-[22px] shrink-0 rounded-[6px] bg-surface-3 shadow-[inset_0_0_0_1px_var(--color-line-strong)]" />
+                    <BrandLogo name={it.name} size={22} className="shrink-0" />
                   )}
                   {it.name}
                 </li>

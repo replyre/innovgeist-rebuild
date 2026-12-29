@@ -38,7 +38,7 @@ export default async function ToolPage({ params }: Props) {
           {d.toolType === "templates" && d.templates ? <TemplateList items={d.templates} /> : null}
           {d.toolType === "external" && d.externalUrl ? (
             <a href={d.externalUrl} className={btnPrimary}>
-              Open {d.title} <ArrowUpRight />
+              {d.openLabel ?? `Open ${d.title}`} <ArrowUpRight />
             </a>
           ) : null}
         </div>

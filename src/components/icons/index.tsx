@@ -29,6 +29,8 @@ export function ArrowUpRight({ className, size = 16 }: P) {
 
 export const PATHS: Record<string, string> = {
   message: "M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z",
+  pin: "M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  mail: "M3.5 5.5h17a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1ZM3 6.5l9 6.5 9-6.5",
   calendar: "M4 6h16v14H4zM4 10h16M9 3v4M15 3v4",
   bell: "M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16ZM10 20.5a2 2 0 0 0 4 0",
   clock: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2",
@@ -41,6 +43,8 @@ export const PATHS: Record<string, string> = {
   star: "m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9L12 3Z",
   bolt: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z",
   check: "M5 12.5 10 17 19 7",
+  flow: "M3.5 4.5h6v6h-6zM14.5 13.5h6v6h-6zM6.5 10.5v3a3 3 0 0 0 3 3h5",
+  sparkle: "M10 3.5c.7 4.4 2.4 6.1 6.8 6.8-4.4.7-6.1 2.4-6.8 6.8-.7-4.4-2.4-6.1-6.8-6.8 4.4-.7 6.1-2.4 6.8-6.8ZM18.5 14.5c.3 1.9 1 2.6 2.9 2.9-1.9.3-2.6 1-2.9 2.9-.3-1.9-1-2.6-2.9-2.9 1.9-.3 2.6-1 2.9-2.9Z",
 };
 
 export function StepIcon({ name, className, size = 16 }: P & { name: string }) {

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { CtaBand, Faq, FeaturedList, PageMeta, PageOpening, Section } from "@/components/blocks";
+import { CtaBand, Faq, PageMeta, PageOpening, Section } from "@/components/blocks";
 import { SourcesList } from "@/components/mdx";
-import { ResultsCard, ResultsTable } from "@/components/site/Results";
+import { CaseCard, CaseCover, CaseFacts, ResultStats } from "@/components/site/Cases";
 import { MdxBody } from "@/content/mdx";
 import { JsonLd, entryJsonLd } from "@/seo/jsonld";
-import { card, crumbsFor, entryMetadata, entryOr404, label, linked, reviewerOf, slugParams } from "@/site/entry";
+import { caseItem, caseList, sectorOf } from "@/site/cases";
+import { crumbsFor, entryMetadata, entryOr404, label, linked, reviewerOf, slugParams } from "@/site/entry";
 import { MARKET_LABEL } from "@/site/labels";
 
 export const dynamicParams = false;
@@ -23,48 +24,43 @@ export default async function CaseStudyPage({ params }: Props) {
   const e = entryOr404("case-studies", (await params).slug);
   if (!e) notFound();
   const d = e.data;
-  const industry = linked("industries", [d.industry])[0];
+  const industry = d.industry ? linked("industries", [d.industry])[0] : undefined;
+  const sector = sectorOf(e);
   const useCases = linked("use-cases", d.useCases);
-  const client = d.clientPermission === "named" ? d.client : `${industry ? label(industry) : "A"} business, ${MARKET_LABEL[d.market]}`;
+  const named = d.clientPermission === "named";
+  const client = named ? d.client : `${sector || "A"} business, ${MARKET_LABEL[d.market]}`;
   const facts: [string, ReactNode][] = [
     ["Client", client],
-    ["Industry", industry ? <Link href={industry.url} className="text-accent-text hover:underline">{label(industry)}</Link> : d.industry],
+    ["Industry", industry ? <Link href={industry.url} className="text-accent-text hover:underline">{label(industry)}</Link> : sector],
     ["Market", MARKET_LABEL[d.market]],
-    ["Period", d.period],
+    ...(d.period ? [["Period", d.period] as [string, ReactNode]] : []),
   ];
+  const others = caseList().filter((x) => x.slug !== e.slug).slice(0, 2).map(caseItem);
 
   return (
     <main id="main">
       <PageOpening
         crumbs={crumbsFor(e)}
-        kicker={`Case study · ${industry ? label(industry) : d.industry} · ${MARKET_LABEL[d.market]}`}
+        kicker={`Case study · ${sector} · ${MARKET_LABEL[d.market]}`}
         title={d.title}
         answer={d.answer}
-        visual={<ResultsCard results={d.results} label="Before and after" />}
+        visual={<CaseCover logo={named ? d.logo : undefined} logoMark={d.logoMark} shot={d.shot} name={client} eager />}
       />
 
-      <Section id="glance">
-        <dl className="grid gap-6 rounded-l bg-surface-2 p-6 sm:grid-cols-2 lg:grid-cols-4">
-          {facts.map(([k, v]) => (
-            <div key={k}>
-              <dt className="text-label uppercase text-text-3 mono">{k}</dt>
-              <dd className="mt-1 text-body font-[560]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
-
-      <Section>
-        <article className="prose">
-          <MdxBody entry={e} />
-        </article>
-      </Section>
-
       {d.results.length ? (
-        <Section id="results" title="Results">
-          <ResultsTable results={d.results} />
+        <Section id="results" title="The results">
+          <ResultStats results={d.results} />
         </Section>
       ) : null}
+
+      <Section id="story" title="The story">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+          <article className="prose min-w-0 [&>:first-child]:mt-0">
+            <MdxBody entry={e} />
+          </article>
+          <CaseFacts rows={facts} stack={named ? d.stack : []} website={named ? d.website : undefined} built={useCases.map((u) => ({ href: u.url, label: label(u) }))} />
+        </div>
+      </Section>
 
       {d.testimonial ? (
         <Section>
@@ -77,9 +73,15 @@ export default async function CaseStudyPage({ params }: Props) {
         </Section>
       ) : null}
 
-      <Section id="built" title="What we built">
-        <FeaturedList items={useCases.map((u) => card(u, "Use case"))} similarLabel="Also built" />
-      </Section>
+      {others.length ? (
+        <Section id="more" title="More case studies" link={{ href: "/case-studies", label: "All case studies" }}>
+          <div className="grid gap-4 md:grid-cols-2">
+            {others.map((o) => (
+              <CaseCard key={o.href} item={o} />
+            ))}
+          </div>
+        </Section>
+      ) : null}
 
       {d.faqs.length ? (
         <Section id="faq" title="Questions">

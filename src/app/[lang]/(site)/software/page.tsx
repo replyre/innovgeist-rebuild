@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
-import { CtaBand, FeaturedList, PageOpening, Section } from "@/components/blocks";
+import { CtaBand, PageOpening, Section } from "@/components/blocks";
+import { SmartList } from "@/components/blocks/SmartList";
+import { getCollection } from "@/content/load";
 import { JsonLd, breadcrumbLd, collectionLd } from "@/seo/jsonld";
 import { pageMetadata } from "@/seo/metadata";
 import { hubOgPath } from "@/seo/og";
@@ -13,7 +15,13 @@ export const metadata = pageMetadata({
 });
 
 export default function SoftwareHub() {
-  const items = cardsFor("software", "Software", 50);
+  const status = new Map(getCollection("software").map((e) => [e.url, e.data.productStatus]));
+  const items = cardsFor("software", "Software", 500).map((c) => ({ ...c, tags: [status.get(c.href) ?? "live"] }));
+  const filters = [
+    { value: "live", label: "Live" },
+    { value: "pilot", label: "In pilot" },
+    { value: "prototype", label: "Prototype" },
+  ];
   if (!items.length) notFound();
   return (
     <main id="main">
@@ -28,7 +36,7 @@ export default function SoftwareHub() {
         secondary={{ href: "/contact", label: "Talk to us" }}
       />
       <Section id="software">
-        <FeaturedList items={items} similarLabel="More software" />
+        <SmartList items={items} similarLabel="More software" filters={filters} filterLabel="Filter software" eager />
       </Section>
       <CtaBand title="Need software built?" text="Tell us what your team does today and where it breaks. We will come back with a plan and a fixed quote." href="/contact" label="Talk to us" />
       <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Software", path: "/software" }]), collectionLd("/software", "Software", String(metadata.description), items)]} />

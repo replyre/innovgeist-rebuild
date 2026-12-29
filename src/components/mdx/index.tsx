@@ -11,6 +11,8 @@ import { WorkflowLine } from "@/components/flow/WorkflowLine";
 import { StepsViewer } from "./StepsViewer";
 import { VideoEmbed } from "./VideoEmbed";
 import { headingId, textOf } from "@/site/headings";
+import { ChartBlock, ComparisonBlock } from "@/components/blog/visuals";
+import type { Blog } from "@/content/schema";
 
 type Kids = { children?: ReactNode };
 type Step = { trigger: string } | { action: string };
@@ -37,6 +39,19 @@ export function mdxComponents(entry: Entry) {
         </a>
       );
     },
+    table: (props: ComponentProps<"table">) => (
+      <div className="table-wrap">
+        <table {...props} />
+      </div>
+    ),
+    Chart: ({ id }: { id: string }) => {
+      const c = ((d as Partial<Blog>).charts ?? []).find((x) => x.id === id);
+      return c ? <ChartBlock chart={c} sources={sources} /> : null;
+    },
+    Comparison: ({ id }: { id: string }) => {
+      const c = ((d as Partial<Blog>).comparisons ?? []).find((x) => x.id === id);
+      return c ? <ComparisonBlock table={c} sources={sources} /> : null;
+    },
     h2: ({ children, ...rest }: ComponentProps<"h2">) => (
       <h2 id={headingId(textOf(children))} className="scroll-mt-24" {...rest}>
         {children}
@@ -55,7 +70,7 @@ export function mdxComponents(entry: Entry) {
       return steps.length ? <StepsViewer steps={steps} /> : <div className="steps">{children}</div>;
     },
     Step: ({ children }: Kids & { title: string }) => <>{children}</>,
-    Video: () => (d.video ? <VideoEmbed id={d.video.youtubeId} title={d.video.title} transcript={d.video.transcript} duration={d.video.durationSec} /> : null),
+    Video: () => (d.video ? <VideoEmbed video={d.video} /> : null),
     PriceTable: ({ plan }: { plan: string }) => {
       const p = getData("pricing").plans.find((x) => x.id === plan);
       if (!p) return null;
@@ -86,7 +101,7 @@ export function mdxComponents(entry: Entry) {
       const s = sources[Number(id) - 1];
       return s ? (
         <sup className="ms-0.5">
-          <a href={`#source-${id}`} aria-label={`Source ${id}: ${s.title}`} className="text-[0.75em] text-accent-text no-underline mono">
+          <a href={`#source-${id}`} aria-label={`Source ${id}: ${s.title}`} className="relative text-[0.75em] text-accent-text no-underline mono after:absolute after:-inset-x-1.5 after:-inset-y-2.5 after:content-['']">
             [{id}]
           </a>
         </sup>
@@ -97,14 +112,14 @@ export function mdxComponents(entry: Entry) {
         <span className="mono">{value}</span>
         {unit ? <span className="ms-0.5 text-text-2">{unit}</span> : null}
         <sup className="ms-0.5">
-          <a href={`#source-${source}`} aria-label={`Source ${source}`} className="text-[0.75em] font-normal text-accent-text no-underline mono">
+          <a href={`#source-${source}`} aria-label={`Source ${source}`} className="relative text-[0.75em] font-normal text-accent-text no-underline mono after:absolute after:-inset-x-1.5 after:-inset-y-2.5 after:content-['']">
             [{source}]
           </a>
         </sup>
       </span>
     ),
     CTA: ({ to }: { to: "audit" | "pricing" | "tool" }) => {
-      const map = { audit: ["/audit", "Get a free lead-leak audit"], pricing: ["/pricing", "See pricing"], tool: ["/free-tools", "Try our free tools"] } as const;
+      const map = { audit: ["/audit", "Get a free audit"], pricing: ["/pricing", "See pricing"], tool: ["/free-tools", "Try our free tools"] } as const;
       const [href, label] = map[to];
       return (
         <p className="not-prose my-8">
@@ -126,13 +141,15 @@ export function mdxComponents(entry: Entry) {
   };
 }
 
-export function SourcesList({ sources }: { sources: { title: string; url: string; publisher: string; date: string }[] }) {
+export function SourcesList({ sources, bare = false }: { sources: { title: string; url: string; publisher: string; date: string }[]; bare?: boolean }) {
   if (!sources.length) return null;
   return (
-    <section aria-labelledby="sources-h" className="mt-12 border-t border-line pt-6">
-      <h2 id="sources-h" className="text-label uppercase text-text-3 mono">
-        Sources
-      </h2>
+    <section aria-labelledby={bare ? undefined : "sources-h"} aria-label={bare ? "Sources" : undefined} className={bare ? "" : "mt-12 border-t border-line pt-6"}>
+      {bare ? null : (
+        <h2 id="sources-h" className="text-label uppercase text-text-3 mono">
+          Sources
+        </h2>
+      )}
       <ol className="mt-3 grid gap-2 text-small text-text-2">
         {sources.map((s, i) => (
           <li key={s.url} id={`source-${i + 1}`} className="scroll-mt-24">

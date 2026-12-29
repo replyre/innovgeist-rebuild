@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
-import { arrowIcon, btnSecondary, formatDate, linkArrow } from "@/components/blocks";
+import { arrowIcon, btnPrimary, btnSecondary, formatDate, linkArrow } from "@/components/blocks";
 import { ArrowRight } from "@/components/icons";
 import { getEntry, type Entry } from "@/content/load";
 import { cn } from "@/lib/cn";
@@ -40,7 +40,14 @@ export function Byline({ author, reviewer, published, updated, minutes }: { auth
             </Link>
           </span>
         </span>
-      ) : null}
+      ) : (
+        <span>
+          By{" "}
+          <Link href="/about" className="font-[560] text-text hover:underline">
+            the Innovgeist team
+          </Link>
+        </span>
+      )}
       {reviewer && reviewer.slug !== author?.slug ? (
         <span>
           Reviewed by{" "}
@@ -79,19 +86,40 @@ export function Toc({ items, extra = [] }: { items: { id: string; text: string }
   );
 }
 
+
 export function MoneyBand({ page }: { page: Entry<"industries"> | Entry<"use-cases"> }) {
-  const d = page.data;
-  const name = "industryName" in d ? `${d.industryName} automation` : d.title;
   return (
-    <aside className="my-10 flex flex-wrap items-center justify-between gap-5 rounded-l bg-accent-soft p-6">
-      <div className="max-w-[40ch]">
-        <p className="text-label uppercase text-accent-text mono">Want this set up?</p>
-        <p className="mt-1.5 text-body text-n-800">{d.description}</p>
+    <aside className="my-12 grid gap-5 rounded-l bg-accent-soft p-6 md:p-7">
+      <div>
+        <p className="text-h4 font-[620] [font-stretch:92%]">Want this set up for your business?</p>
+        <p className="mt-1.5 max-w-[52ch] text-body text-n-800">{page.data.description}</p>
       </div>
-      <Link href={page.url} className={linkArrow}>
-        See {name} <ArrowRight className={arrowIcon} />
-      </Link>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Link href="/audit" className={btnPrimary}>
+          Get a free audit
+        </Link>
+        <Link href={page.url} className={linkArrow}>
+          See how it works <ArrowRight className={arrowIcon} />
+        </Link>
+      </div>
     </aside>
+  );
+}
+
+export function RailCta({ money }: { money?: Entry<"industries"> | Entry<"use-cases"> }) {
+  return (
+    <div className="rounded-l bg-surface p-5 shadow-edge">
+      <p className="text-[15px] font-[600]">Want us to build it?</p>
+      <p className="mt-1 mb-4 text-[14px] text-text-2">We build it on the tools you already use, and you own it.</p>
+      <Link href="/audit" className={cn(btnPrimary, "w-full justify-center")}>
+        Get a free audit
+      </Link>
+      {money ? (
+        <Link href={money.url} className={cn(linkArrow, "mt-3 text-[14px]")}>
+          See how it works <ArrowRight className={arrowIcon} />
+        </Link>
+      ) : null}
+    </div>
   );
 }
 

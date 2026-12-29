@@ -1,10 +1,21 @@
 import { notFound } from "next/navigation";
 import { Container, CtaBand, Faq, FeaturedList, PageMeta, PageOpening, Section, formatDate } from "@/components/blocks";
+import { LeadDemo } from "@/components/flow/LeadDemo";
+import { LeadSources } from "@/components/flow/LeadSources";
+import { SourcesList } from "@/components/mdx";
 import { PricingTeaser, hasPrices } from "@/components/site/PricingTeaser";
 import { getCollection, getEntry, type Entry } from "@/content/load";
 import { MdxBody } from "@/content/mdx";
 import { JsonLd, entryJsonLd } from "@/seo/jsonld";
 import { card, crumbsFor, entryMetadata, linked, reviewerOf } from "@/site/entry";
+
+const STEPS = [
+  { trigger: "New enquiry" },
+  { action: "Lead logged in your Google Sheet" },
+  { action: "Agent alerted on WhatsApp" },
+  { action: "Instant reply to the lead" },
+  { action: "Follow-up after 2 days if no reply" },
+];
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -31,13 +42,22 @@ function Location({ e }: { e: Entry<"locations"> }) {
   const useCases = linked("use-cases", d.useCases);
   return (
     <main id="main">
-      <PageOpening crumbs={crumbsFor(e)} kicker={d.place} title={d.title} answer={d.answer} />
-      <Section id="services" title={`What we automate in ${d.place}`}>
-        <FeaturedList items={useCases.map((u) => card(u, "Use case"))} similarLabel="More automations" />
-      </Section>
-      <Section id="industries" title="Industries">
-        <FeaturedList items={industries.map((i) => card(i, "Industry"))} similarLabel="More industries" />
-      </Section>
+      <PageOpening crumbs={crumbsFor(e)} kicker={d.place} title={d.title} answer={d.answer} visual={d.ogThread && d.leadSources.length ? <LeadDemo thread={d.ogThread} source={d.leadSources[0].name} /> : undefined} />
+      {useCases.length ? (
+        <Section id="services" title={`What we automate in ${d.place}`}>
+          <FeaturedList items={useCases.map((u) => card(u))} similarLabel="More automations" />
+        </Section>
+      ) : null}
+      {industries.length ? (
+        <Section id="industries" title={`Industries we serve in ${d.place}`}>
+          <FeaturedList items={industries.map((i) => card(i))} similarLabel="More industries" />
+        </Section>
+      ) : null}
+      {d.leadSources.length ? (
+        <Section id="sources" title={`${d.place} lead sources, one flow`} intro="The portals, ads and forms your leads already come from, connected to one workflow.">
+          <LeadSources sources={d.leadSources} steps={STEPS} />
+        </Section>
+      ) : null}
       <Section>
         <article className="prose">
           <MdxBody entry={e} />
@@ -67,6 +87,9 @@ function Location({ e }: { e: Entry<"locations"> }) {
       </Section>
       <Section id="faq" title="Questions">
         <Faq items={d.faqs} />
+        <div className="max-w-[68ch]">
+          <SourcesList sources={d.sources} />
+        </div>
       </Section>
       <CtaBand />
       <PageMeta updated={d.updated} reviewer={reviewerOf(e)} />

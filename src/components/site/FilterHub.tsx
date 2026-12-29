@@ -5,7 +5,7 @@ import { FeaturedList, type CardItem } from "@/components/blocks";
 
 export type FilterItem = CardItem & { group: string };
 
-export function FilterHub({ items, labels = {}, ariaLabel, similarLabel }: { items: FilterItem[]; labels?: Record<string, string>; ariaLabel: string; similarLabel: string }) {
+export function FilterHub({ items, labels = {}, ariaLabel, similarLabel, eager }: { items: FilterItem[]; labels?: Record<string, string>; ariaLabel: string; similarLabel: string; eager?: boolean }) {
   const groups = Array.from(new Set(items.map((i) => i.group)));
   const [group, setGroup] = useState<string | null>(null);
   const shown = group ? items.filter((i) => i.group === group) : items;
@@ -26,7 +26,7 @@ export function FilterHub({ items, labels = {}, ariaLabel, similarLabel }: { ite
           ))}
         </div>
       ) : null}
-      <FeaturedList items={shown} similarLabel={similarLabel} />
+      <FeaturedList items={shown} similarLabel={similarLabel} eager={eager} />
     </>
   );
 }

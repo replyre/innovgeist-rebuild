@@ -24,6 +24,7 @@ export function LogoCollage({ items }: { items: Item[] }) {
   }, [items.length]);
 
   const current = items[active];
+  if (!current) return null;
   return (
     <div>
       <ul className="sr-only">

@@ -39,7 +39,7 @@ export default async function PersonPage({ params }: Props) {
             <p className="mt-1 text-lead text-text-2">{p.role}, Innovgeist</p>
           </div>
         </div>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-16">
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px] xl:gap-16">
           <div>
             <p className="max-w-[65ch] text-lead text-n-800">{p.bio}</p>
             <article className="prose mt-8">

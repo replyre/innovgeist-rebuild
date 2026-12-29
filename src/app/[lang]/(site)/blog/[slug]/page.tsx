@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, Container, FeaturedList, Faq, Section, arrowIcon, linkArrow } from "@/components/blocks";
-import { AuthorBox, Byline, MoneyBand, TagChips, Toc, personOf } from "@/components/blog";
-import { FlowRun } from "@/components/flow/FlowRun";
-import { ArrowRight, StepIcon, iconFor } from "@/components/icons";
+import { AuthorBox, Byline, MoneyBand, RailCta, TagChips, Toc, personOf } from "@/components/blog";
+import { BlogHero } from "@/components/blog/BlogHero";
+import { ArrowRight } from "@/components/icons";
 import { SourcesList } from "@/components/mdx";
 import { MdxBody } from "@/content/mdx";
 import { JsonLd, entryJsonLd } from "@/seo/jsonld";
@@ -50,31 +49,20 @@ export default async function BlogPost({ params }: Props) {
         <div className="mt-8">
           <TagChips tags={chips} />
         </div>
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-16">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-16">
           <div>
             <h1 className="mt-5 max-w-[22em] text-h1 font-[640] [font-stretch:85%] text-balance">{d.title}</h1>
             <p className="mt-5 max-w-[65ch] border-s-[3px] border-accent ps-4 text-lead text-n-800 text-pretty">{d.answer}</p>
             <Byline author={author} reviewer={reviewer} published={d.published} updated={d.updated} minutes={readingMinutes(e.body)} />
           </div>
           <div className="lg:mt-5">
-            {d.cover ? (
-              <Image src={d.cover.src} alt={d.cover.alt} width={1200} height={800} priority sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[3/2] w-full rounded-xl object-cover shadow-lift" />
-            ) : money ? (
-              <FlowRun title={label(money)} steps={money.data.workflow} stack={"stack" in money.data ? money.data.stack : money.data.softwareWorksWith} />
-            ) : (
-              <Answers items={headings} />
-            )}
+            <BlogHero e={e} money={money} headings={headings} />
           </div>
         </div>
       </Container>
 
       <Container className="pt-12">
-        <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)] xl:gap-16">
-          <aside className="hidden lg:block">
-            <div className="sticky top-24">
-              <Toc items={headings} extra={extra} />
-            </div>
-          </aside>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between xl:gap-16">
           <div className="min-w-0">
             <details className="mb-8 rounded-l bg-surface-2 p-4 lg:hidden">
               <summary className="cursor-pointer text-label uppercase text-text-3 mono">On this page</summary>
@@ -99,6 +87,12 @@ export default async function BlogPost({ params }: Props) {
               {author ? <AuthorBox person={author} /> : null}
             </div>
           </div>
+          <aside className="hidden lg:block">
+            <div className="sticky top-24 grid gap-8">
+              <Toc items={headings} extra={extra} />
+              <RailCta money={money} />
+            </div>
+          </aside>
         </div>
       </Container>
 
@@ -125,26 +119,5 @@ export default async function BlogPost({ params }: Props) {
       <div className="pb-8" />
       <JsonLd data={entryJsonLd(e)} />
     </main>
-  );
-}
-
-function Answers({ items }: { items: { id: string; text: string }[] }) {
-  if (!items.length) return null;
-  return (
-    <div className="rounded-xl bg-surface p-5 shadow-lift md:p-6">
-      <p className="text-label uppercase text-text-3 mono">This post answers</p>
-      <ul className="mt-4 grid gap-3">
-        {items.slice(0, 5).map((h) => (
-          <li key={h.id}>
-            <a href={`#${h.id}`} className="flex items-start gap-3 text-body text-n-800 hover:text-text">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-text">
-                <StepIcon name={iconFor(h.text)} />
-              </span>
-              <span className="pt-1">{h.text}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

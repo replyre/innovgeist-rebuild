@@ -6,14 +6,14 @@ import { JsonLd, breadcrumbLd } from "@/seo/jsonld";
 
 export const metadata = pageMetadata({
   path: "/audit",
-  seoTitle: "Free lead-leak audit for your business",
+  seoTitle: "Free audit for your business",
   description: "We send test enquiries to your business and measure if, and how fast, you reply on WhatsApp, forms and calls. You get the report and the three fixes worth doing first.",
 });
 
 const COVERS = [
   { title: "How fast you reply", text: "We send real test enquiries on WhatsApp, your website form and lead portals, at different times of day, and time the first reply." },
   { title: "Whether anyone follows up", text: "We check what happens after the first reply: a second message, a booking offer, or nothing." },
-  { title: "Where enquiries get lost", text: "Missed calls, unanswered forms, leads that never reach your CRM or sheet." },
+  { title: "Where enquiries get lost", text: "Missed calls, unanswered forms, leads that never reach your sheet or CRM." },
   { title: "The three fixes worth doing first", text: "Ranked by how many enquiries each one saves. Yours to keep, whether or not you work with us." },
 ];
 
@@ -32,12 +32,12 @@ export default function AuditPage() {
           { href: "/audit", label: "Free audit" },
         ]}
         kicker="Free · about 3 days"
-        title="Free lead-leak audit"
+        title="Free audit"
         answer="We send test enquiries to your business and measure if, and how fast, you reply on WhatsApp, forms and calls. You get a short report on WhatsApp with the three fixes worth doing first, and you keep it whether or not you work with us."
         audit={null}
       />
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_520px]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_520px]">
           <div>
             <h2 className="text-h3 font-[620] [font-stretch:90%]">What the audit covers</h2>
             <ol className="mt-5">

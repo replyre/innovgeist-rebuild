@@ -24,6 +24,11 @@ export function Header({ lang }: { lang: Locale }) {
             </Link>
           ))}
           {nav.resources ? <NavMenu lang={lang} label="Resources" groups={nav.resources} /> : null}
+          {nav.company.map((l) => (
+            <Link key={l.href} href={lp(l.href)} className="py-1.5 text-text-2 transition-colors hover:text-text">
+              {l.label}
+            </Link>
+          ))}
         </nav>
         <div className="ms-auto flex items-center gap-2.5">
           <LanguageSwitch lang={lang} className="hidden sm:block" />
@@ -33,7 +38,7 @@ export function Header({ lang }: { lang: Locale }) {
           >
             Get a free audit
           </Link>
-          <MobileMenu lang={lang} groups={mobileGroups} links={nav.links} audit={nav.audit} />
+          <MobileMenu lang={lang} groups={mobileGroups} links={[...nav.links, ...nav.company]} audit={nav.audit} />
         </div>
       </div>
     </header>

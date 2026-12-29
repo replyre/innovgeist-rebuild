@@ -14,7 +14,7 @@ import { absoluteUrl } from "@/seo/site";
 export const metadata = pageMetadata({
   path: "/pricing",
   seoTitle: "Automation pricing in AED, INR, GBP, CAD and USD",
-  description: "What Innovgeist charges for WhatsApp, CRM and follow-up automation: a one-time setup fee, an optional monthly fee, and provider costs you pay directly at cost.",
+  description: "What Innovgeist charges for WhatsApp and follow-up automation: a one-time setup fee, an optional monthly fee, and provider costs you pay directly at cost.",
 });
 
 const Mark = ({ v }: { v: boolean | string }) =>
@@ -40,7 +40,7 @@ export default function PricingPage() {
           { href: "/pricing", label: "Pricing" },
         ]}
         title="Automation pricing"
-        answer="We charge a one-time setup fee for each automation, plus an optional monthly fee for monitoring and changes. WhatsApp, CRM and AI usage are billed to you directly by those providers at cost. Every project starts with a free lead-leak audit, so the price is fixed before any work begins."
+        answer="We charge a one-time setup fee for each automation, plus an optional monthly fee for monitoring and changes. WhatsApp messages and any app subscriptions are billed to you directly by those providers, with no markup. Every project starts with a free audit, so the price is fixed before any work begins."
         audit={null}
       />
 

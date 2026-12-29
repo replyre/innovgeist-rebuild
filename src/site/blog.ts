@@ -7,7 +7,7 @@ export type ToolTag = (typeof TOOL_TAGS)[number];
 
 export const TAG_LABEL: Record<ToolTag, string> = { whatsapp: "WhatsApp", n8n: "n8n", zoho: "Zoho", "google-sheets": "Google Sheets", ai: "AI" };
 
-export const POST_TYPE_LABEL = { guide: "Guide", comparison: "Comparison", pricing: "Pricing", news: "News", opinion: "Opinion" } as const;
+export const POST_TYPE_LABEL = { guide: "Guide", comparison: "Comparison", pricing: "Pricing", news: "News", opinion: "Field notes" } as const;
 
 export const TAG_INDEX_MIN = 3;
 

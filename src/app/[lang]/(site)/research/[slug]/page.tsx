@@ -41,7 +41,7 @@ export default async function ResearchPage({ params }: Props) {
       <Container className="pt-10 md:pt-14">
         <Breadcrumbs items={crumbsFor(e)} />
         <p className="mt-8 text-label uppercase text-accent-text mono">Research</p>
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] xl:gap-16">
           <div>
             <h1 className="mt-3 max-w-[22em] text-h1 font-[640] [font-stretch:85%] text-balance">{d.title}</h1>
             <p className="mt-5 max-w-[65ch] border-s-[3px] border-accent ps-4 text-lead text-n-800 text-pretty">{d.answer}</p>
@@ -85,7 +85,7 @@ export default async function ResearchPage({ params }: Props) {
       </Container>
 
       <Container className="pt-12">
-        <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)] xl:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[240px_minmax(0,1fr)] xl:gap-16">
           <aside className="hidden lg:block">
             <div className="sticky top-24">
               <Toc items={headings} extra={extra} />

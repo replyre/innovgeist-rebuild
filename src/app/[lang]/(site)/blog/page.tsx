@@ -10,7 +10,7 @@ import { card } from "@/site/entry";
 export const metadata = pageMetadata({
   path: "/blog",
   ogImage: hubOgPath("/blog"),
-  seoTitle: "Blog: WhatsApp, CRM and follow-up automation",
+  seoTitle: "Blog: WhatsApp, Sheets and follow-up automation",
   description: "Plain guides on WhatsApp Business API costs, CRM choices, n8n and follow-up automation for small businesses in the UAE, India and beyond, written from real builds.",
 });
 
@@ -38,7 +38,7 @@ export default function BlogHub() {
         ) : null}
       </PageOpening>
       <Section id="posts">
-        <FeaturedList items={ordered.map((p) => card(p, POST_TYPE_LABEL[p.data.postType]))} similarLabel="Latest" />
+        <FeaturedList items={ordered.map((p) => card(p, POST_TYPE_LABEL[p.data.postType]))} similarLabel="Latest" eager />
       </Section>
       <CtaBand />
       <JsonLd data={[breadcrumbLd([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }]), collectionLd("/blog", "Blog", String(metadata.description), ordered.map((p) => ({ href: p.url, title: p.data.title })))]} />
