@@ -1,0 +1,146 @@
+---
+title: "WhatsApp automation for business: alerts, instant replies, follow-ups and reminders"
+seoTitle: "WhatsApp Automation for Business on the Official API"
+description: "WhatsApp automation on the official API: instant replies, team alerts, follow-ups and reminders with a Stop button, all logged in a Google Sheet."
+primaryKeyword: "whatsapp automation"
+secondaryKeywords: ["whatsapp automation for business", "whatsapp automation services", "whatsapp 24 hour rule", "whatsapp business bulk messages"]
+answer: "WhatsApp automation sends the routine messages your team types by hand: an instant reply to each enquiry, an alert to the right person, a follow-up when nobody answered and a reminder before an appointment. We build it on Meta's official WhatsApp Business API with n8n, Zapier or Make, and only message people who contacted you or opted in."
+markets: [ae, in, uk, ca, us]
+published: 2026-12-15
+updated: 2026-12-15
+reviewEvery: 90d
+status: published
+ogHeadline: "WhatsApp that replies while you work"
+video:
+  src: "/videos/whatsapp-automation.mp4"
+  poster: "/videos/whatsapp-automation.webp"
+  title: "WhatsApp automation, step by step"
+  srcMobile: "/videos/whatsapp-automation-m.mp4"
+  posterMobile: "/videos/whatsapp-automation-m.webp"
+  durationSec: 37
+  transcript: "Silent animation. It opens with \"WhatsApp automation: WhatsApp that replies while you work.\"\n\nStep 1, Instant reply: Every enquiry gets an instant reply. New message (a customer asks) → Workflow (reads and routes it) → Instant reply (hours and next step).\n\nStep 2, Team alert: The right person is alerted on WhatsApp. Saved (name and question) → Team alerted (the right person) → Answered (logged in the sheet).\n\nStep 3, Reminders: Reminders and follow-ups go out on time. Appointment (tomorrow, 11 am) → Reminder (sent the day before) → Confirmed (logged in the sheet). The message has Confirm and Reschedule buttons.\n\nStep 4, Daily summary: One summary shows the day's messages. The daily summary (to the owner, 8 pm) lists messages in, instant replies, team alerts, reminders, follow-ups. The figures are sample data.\n\nIt ends with \"WhatsApp that replies while you work. Official API. Only people who contacted you or opted in.\" and \"Get a free audit at innovgeist.com\"."
+ogBefore: "Every message typed by hand"
+problem: "Your team answers the same WhatsApp questions, forwards the same lead details and sends the same reminders by hand every day. Messages get missed when people are busy, and unofficial bulk tools put your number at risk of being banned."
+industries: [real-estate, clinics, salons-spas]
+relatedUseCases: [lead-follow-up-automation, appointment-reminders]
+tool: whatsapp-link-generator
+workflow:
+  - trigger: "Someone enquires, books or registers"
+  - action: "Instant WhatsApp reply"
+  - action: "Team alerted on WhatsApp"
+  - action: "Logged in your Google Sheet"
+  - action: "Reminder or follow-up, with a Stop button"
+stack: ["WhatsApp Business API", "Google Sheets", "n8n", "Zapier", "Make"]
+leadSources:
+  - { name: "Website forms", via: "Your site or landing page form" }
+  - { name: "Facebook & Instagram lead ads", via: "Meta's lead ads API" }
+  - { name: "Google Ads lead forms", via: "Webhook from your Google Ads account" }
+  - { name: "Enquiry emails", via: "Lead emails from portals and directories" }
+ogThread:
+  message: "Hi, is the workshop on Saturday still on?"
+  reply: "Yes, Saturday at 11:00. We'll send you a reminder the day before. Reply STOP to opt out."
+  log: ["Registration added to sheet", "Reminder scheduled"]
+  buyer: "Karan"
+  agent: "Neha"
+  interest: "Saturday workshop"
+demo:
+  contact: "Urban Bakes"
+  side: "Meanwhile, behind the counter"
+  steps:
+    - { them: "Hi, do you make custom birthday cakes?", at: "21:40" }
+    - { biz: "Hi! Yes, we do. We're closed now and open at 9 am. Pick what you need and we'll call you in the morning.", buttons: ["Cake order", "Catering", "Something else"], at: "21:40" }
+    - { them: "Cake order", at: "21:41" }
+    - { log: "Saved to the orders sheet", at: "21:41" }
+    - { log: "Morning list: Riya, cake order, call first", at: "09:00" }
+    - { log: "Pickup reminder set for Saturday", at: "10:15" }
+    - { biz: "Hi Riya, your cake is ready for pickup today from 4 pm.", buttons: ["On my way", "Change time"], at: "15:30" }
+whatYouGet:
+  - "Your number set up on Meta's official WhatsApp Business API, with your business name and logo"
+  - "Message templates written with you and submitted to Meta for approval"
+  - "Workflows on n8n, Zapier or Make for replies, alerts, follow-ups and reminders"
+  - "Stop handling: anyone who replies STOP or taps the Stop button is removed automatically"
+  - "A Google Sheet with every contact, every message sent and every opt-out"
+  - "Monitoring and fixes when a template, form or API changes"
+measuredBy:
+  - "Time from enquiry to first reply"
+  - "Messages delivered and read"
+  - "Replies to reminders and follow-ups"
+  - "Opt-outs, kept low by sending only useful messages"
+offer: follow-up-engine
+faqs:
+  - q: "What is WhatsApp automation?"
+    a: "It is software that sends WhatsApp messages for you when something happens: a form is filled in, an appointment is booked or a lead hasn't had a reply. The messages go from your own business number on Meta's official API, and your team can still reply by hand at any time."
+  - q: "What is the 24-hour rule on WhatsApp?"
+    a: "When a customer messages you, a 24-hour window opens in which you can reply with normal messages. Outside that window a business can only send pre-approved template messages, which Meta charges for by country. That's why reminders and follow-ups are written as templates and approved before they go live."
+  - q: "Can I use WhatsApp Business for bulk messages?"
+    a: "Only to people who have agreed to hear from you, and only with approved templates on the official API. We don't build cold or bulk blasts to bought lists: they break WhatsApp's rules, get numbers blocked and, in places like the UAE and India, can breach data protection law."
+  - q: "Is a WhatsApp bot free?"
+    a: "The software can be: n8n is free to self-host, and we can set it up on a server in your own account. WhatsApp itself isn't. Meta charges for each template message delivered, at rates that depend on the country. Since October 2026, normal replies inside the 24-hour window are free only for the first 1,000 each month per number."
+  - q: "Do you build AI chatbots that talk to customers?"
+    a: "Yes, when it helps. We build assistants that answer from your own business information, such as timings, prices, services and booking slots, and hand anything else to your team on WhatsApp. They follow Meta's rules for business assistants, and every answer stays within what you approve."
+  - q: "Can we keep using the WhatsApp Business app on our phones?"
+    a: "Usually yes. Meta now lets a number use the Business app and the API together in most countries, so your team keeps chatting from the app while the automation sends from the same number. We check this for your country during setup."
+  - q: "How much does WhatsApp automation cost?"
+    a: "Two parts: what you pay Meta for template messages, which depends on the country, and our setup and monthly fee, which depends on how many flows and lead sources you need. We give a fixed quote after the free audit, before anything is built."
+sources:
+  - { title: "Pricing on the WhatsApp Business Platform", url: "https://developers.facebook.com/docs/whatsapp/pricing", publisher: "Meta", date: "2026-12-15" }
+  - { title: "WhatsApp Business Messaging Policy", url: "https://business.whatsapp.com/policy", publisher: "WhatsApp", date: "2026-12-15" }
+---
+
+## What we automate on WhatsApp
+
+Most of the WhatsApp work in a small business is the same few messages sent again and again. We automate those and leave the conversations to your team:
+
+- **Instant replies.** Someone fills in a form or answers an ad, and gets a WhatsApp message within seconds confirming you received it.
+- **Team alerts.** The right person gets the lead's details on WhatsApp, so they can reply from their own phone.
+- **Follow-ups.** If the sheet shows nobody has answered after two days, a short follow-up goes out and your team is alerted again.
+- **Reminders.** A reminder before an appointment, viewing or event, with a button to confirm and a button to stop reminders.
+
+## How it works
+
+<Steps>
+
+<Step title="Set up on the official API">
+
+Your number is connected to Meta's WhatsApp Business API with your business name and logo. We don't use unofficial tools that copy WhatsApp Web, because Meta bans numbers that use them.
+
+</Step>
+
+<Step title="Write and approve the messages">
+
+We write each message with you. Anything sent outside the 24-hour window becomes a template, which Meta reviews before it can be used.
+
+</Step>
+
+<Step title="Connect your sources">
+
+Forms, ads and enquiry emails are connected through n8n, Zapier or Make, and every contact is logged in a Google Sheet your team can see.
+
+</Step>
+
+<Step title="Send at the right moment">
+
+The workflow sends the reply, alert, follow-up or reminder when its trigger happens, and records each message in the sheet.
+
+</Step>
+
+<Step title="Respect the Stop button">
+
+Anyone who taps Stop or replies STOP is removed from future messages automatically, and the opt-out is logged.
+
+</Step>
+
+</Steps>
+
+## What it doesn't do
+
+It doesn't send bulk messages to people who never contacted you, and it doesn't use unofficial WhatsApp tools, because both get numbers banned. Every automated message is in English, approved by you and, where needed, by Meta.
+
+## Getting started
+
+1. **Free audit.** We look at how WhatsApp messages and enquiries are handled today and which messages are worth automating.
+2. **Set up and write.** We connect your number to the official API and write the templates with you.
+3. **Test on real contacts.** Your team watches the first live messages go out, and we adjust timings.
+4. **Run and report.** We run and maintain the workflows and send a weekly report.
+
+<CTA to="audit" />

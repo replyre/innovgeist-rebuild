@@ -1,0 +1,114 @@
+---
+title: "Clinic appointment reminders with Confirm, Reschedule and waitlist backfill"
+seoTitle: "Clinic Appointment Reminders with Waitlist Backfill"
+description: "Reminders the day before and on the day with Confirm and Reschedule buttons, a list of unconfirmed patients, and freed slots offered to your waitlist."
+primaryKeyword: "clinic appointment reminder automation"
+secondaryKeywords: ["dental appointment reminders", "patient no show reduction", "clinic waitlist", "appointment confirmation message"]
+answer: "Clinic appointment reminder automation messages every booked patient the day before and on the day, with Confirm, Reschedule and Stop buttons. The desk gets a list of patients who haven't confirmed, so they call only those. When someone reschedules, the freed slot is offered to waitlisted patients for that doctor and day, and the first to accept takes it after the desk confirms."
+markets: [ae, in, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Confirmed patients, refilled cancellations"
+ogBefore: "Calling tomorrow's list by hand"
+industry: clinics
+category: "Enquiries & bookings"
+basedOn: appointment-reminders
+problem: "Reminder calls take the front desk hours each week and are the first job dropped when the clinic is busy. Patients forget appointments booked weeks ago, and when someone cancels on the day, the slot stays empty even though other patients wanted an earlier visit."
+workflow:
+  - trigger: "Tomorrow's appointments read from your clinic software or sheet"
+  - action: "Reminder to each patient with Confirm, Reschedule and Stop"
+  - action: "Unconfirmed list sent to the desk in the morning"
+  - action: "Reschedule taps alert the desk and free the slot"
+  - action: "Freed slot offered to waitlisted patients for that doctor"
+  - action: "First to accept gets the slot once the desk confirms"
+stack: ["WhatsApp Business API", "Google Sheets", "Google Calendar", "n8n"]
+ogThread:
+  message: "Reminder: your appointment at Smile Dental is tomorrow at 10:30."
+  reply: "Confirmed, see you tomorrow. Thanks!"
+  log: ["Marked confirmed in sheet", "Desk list updated"]
+  buyer: "Aisha"
+  agent: "Front desk"
+  interest: "Check-up, 10:30"
+demo:
+  contact: "Smile Dental Clinic"
+  side: "Meanwhile, at the front desk"
+  steps:
+    - { log: "Tomorrow's 38 appointments read from the clinic sheet", at: "18:00" }
+    - { biz: "Hi Aisha, a reminder of your check-up with Dr. Mehta tomorrow at 10:30 at Smile Dental.", buttons: ["Confirm", "Reschedule", "Stop"], at: "18:01" }
+    - { them: "Reschedule", at: "18:20" }
+    - { biz: "Thanks Aisha. Our front desk will message you with new times.", at: "18:20" }
+    - { log: "Desk alerted: Aisha wants a new time", at: "18:20" }
+    - { log: "Dr. Mehta's 10:30 slot offered to 3 waitlisted patients", at: "18:21" }
+    - { log: "Rohan accepted, desk confirmed the 10:30 slot", at: "18:42" }
+    - { log: "Morning list: 4 patients still unconfirmed", at: "08:00" }
+whatYouGet:
+  - "Reminder templates written with you and approved by Meta, with Confirm, Reschedule and Stop buttons"
+  - "A daily feed of appointments from your clinic software export or a Google Sheet"
+  - "A morning list for the desk of patients who have not confirmed"
+  - "A waitlist tab where the desk adds patients who want an earlier slot"
+  - "Freed-slot offers to waitlisted patients, with the desk confirming the booking"
+  - "Every reminder, reply and opt-out logged against the appointment"
+measuredBy:
+  - "Share of appointments confirmed before the day"
+  - "No-shows per week, before and after"
+  - "Freed slots refilled from the waitlist"
+faqs:
+  - q: "Does it read appointments from our clinic software?"
+    a: "If your clinic software can export the day's appointments or send them to a webhook, the reminders read from it directly. If not, the desk pastes tomorrow's list into a Google Sheet once a day, which takes a minute. We check which route works for your software during the free lead-leak audit."
+  - q: "What do patients see in the reminder?"
+    a: "Their first name, your clinic's name, the date and time, and three buttons: Confirm, Reschedule and Stop. No treatment, doctor's speciality or reason for the visit is mentioned, so the message is safe to show on a lock screen or to a family member."
+  - q: "How does the waitlist backfill avoid double booking?"
+    a: "The offer goes to waitlisted patients who asked for that doctor and day. The first to tap accept is held for the slot, the others are told it has been taken, and the desk confirms the booking in your clinic software. Nothing is booked without a person checking it."
+  - q: "Can a patient stop the reminders?"
+    a: "Yes. Every message has a Stop button. A patient who taps it is marked in the sheet and gets no more automated messages, and the desk sees it next to their name so they can call instead if needed."
+sources:
+  - { title: "Mobile phone messaging reminders for attendance at healthcare appointments (Cochrane review, 8 RCTs, 6,615 participants)", url: "https://pubmed.ncbi.nlm.nih.gov/24310741/", publisher: "Cochrane Database of Systematic Reviews", date: "2013-12-05" }
+  - { title: "One in four miss NHS appointments", url: "https://www.emjreviews.com/general-healthcare/news/one-in-four-miss-nhs-appointments/", publisher: "EMJ", date: "2026-03-02" }
+  - { title: "WhatsApp Business Messaging Policy", url: "https://whatsappbusiness.com/policy/", publisher: "WhatsApp", date: "2026-12-24" }
+---
+
+## How it works
+
+Every afternoon the workflow reads tomorrow's appointments. Where your clinic software can export the day's list or send bookings to a webhook, it reads from there. Where it can't, the desk pastes the list into a Google Sheet, and the sheet becomes the record of who was reminded, who confirmed and who asked to move.
+
+Each patient gets a reminder the day before, from your clinic's own WhatsApp number, as a template approved by Meta. A second, shorter reminder goes out on the morning of the visit to anyone who hasn't confirmed. Both carry three buttons: Confirm, Reschedule and Stop.
+
+At the start of the day the desk gets one list: the patients who haven't confirmed. Instead of calling everyone on tomorrow's book, they call only the few who haven't answered.
+
+## When a patient reschedules
+
+A Reschedule tap does two things. The desk is alerted straight away with the patient's name and slot, so a person can call or message to find a new time. And the slot that is about to free up is marked in the sheet.
+
+That is when the waitlist comes in. Patients who asked for an earlier appointment are kept on a waitlist tab, with the doctor and the days they can come. When a slot frees up, those patients get a short message offering it, with an I'll take it button. The first to tap is held for the slot and the desk is alerted to confirm it in the clinic software. Anyone who taps after that is told the slot has gone and that they stay on the list.
+
+Nothing is booked automatically. The automation finds the patient; the desk makes the booking.
+
+## What the people involved see
+
+The patient sees a short message with their first name, the clinic, the date and time, and the buttons. There is no treatment, no reason for the visit and no doctor's speciality in the message, because WhatsApp's policy restricts health information in business messages and a reminder may be read by someone else holding the phone <Source id="3"/>.
+
+The desk sees a morning list of unconfirmed patients, real-time alerts for Reschedule taps and waitlist acceptances, and every reply logged next to the appointment.
+
+The owner sees, week by week, how many appointments were confirmed ahead of time, how many patients didn't turn up, and how many freed slots were refilled.
+
+## Edge cases we handle
+
+- **Already confirmed by phone:** the desk marks the row and the same-day reminder is skipped.
+- **Stop:** the patient is marked as opted out and gets no more automated messages; the desk sees the flag next to their name.
+- **Same-day bookings:** appointments booked after the afternoon run get a single confirmation message instead of a reminder.
+- **Doctor away:** if a doctor's day is cancelled, those patients are handled by the [doctor leave rebooking](/automation/clinics/doctor-leave-rebooking) flow, not sent a normal reminder.
+- **Patients who reply with a question:** any free-text reply goes to the desk on WhatsApp. No medical question is answered automatically.
+
+## Why this matters for clinics
+
+Empty chairs are expensive because the doctor's time is already paid for. In England about 16 million GP appointments were missed in 2025, and nearly 1 in 4 adults in an NHS England survey said they had missed one because they forgot or arrived late <Source id="2"/>. Reminders are one of the few fixes with strong research behind them: a Cochrane review of eight randomised trials found attendance of 67.8% with no reminder and 78.6% with a text reminder, and text reminders worked as well as phone calls <Source id="1"/>.
+
+WhatsApp adds what SMS doesn't: buttons. A Confirm tap tells you in advance who is coming, and a Reschedule tap gives the desk time to refill the slot instead of discovering a gap at the last minute.
+
+## Getting started
+
+We start with the free lead-leak audit: how appointments are booked today, which clinic software you use, and how reminders are handled now. Then we connect the appointment feed, write the reminder and waitlist messages with you, get them approved by Meta, and run the first two weeks with your desk watching. After that we report confirmations, no-shows and refilled slots against the weeks before.
+
+<CTA to="audit" />

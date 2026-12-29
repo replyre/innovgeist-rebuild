@@ -1,0 +1,108 @@
+---
+title: "School circulars with acknowledgement tracking: know which parents have read it"
+seoTitle: "School Circulars with Parent Acknowledgement Tracking"
+description: "Upload a circular once, and only the classes concerned get a short summary with an Acknowledge button. The office gets a list of who hasn't seen it yet."
+primaryKeyword: "school circular acknowledgement"
+secondaryKeywords: ["school circular to parents", "parent acknowledgement tracking", "school notice automation", "school communication without whatsapp groups"]
+answer: "School circular acknowledgement automation takes a circular uploaded to a Drive folder, drafts a short summary of the date, action and deadline for the office to approve, and sends it only to parents of the classes concerned, with an Acknowledge button. The office gets a live list of who has acknowledged, and parents who haven't get one polite nudge before the deadline."
+markets: [in, ae]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Know which parents read the circular"
+ogBefore: "Circulars lost in class groups"
+industry: schools
+category: "Parents & communication"
+basedOn: whatsapp-automation
+problem: "Circulars are posted in busy class groups and scroll out of sight within the hour. Parents miss deadlines for forms, fees or trips, and the school has no way to tell who read the notice and who didn't."
+workflow:
+  - trigger: "The office uploads a circular to a Drive folder"
+  - action: "An AI summary of the date, action and deadline is drafted"
+  - action: "The office approves the summary and picks the classes"
+  - action: "Parents of those classes get it with an Acknowledge button"
+  - action: "Acknowledgements are logged and one nudge goes before the deadline"
+  - action: "The office gets the list of parents still to reach"
+stack: ["Google Drive", "Google Sheets", "AI", "n8n", "WhatsApp Business API", "Gmail"]
+ogThread:
+  message: "Circular: Class 4 trip on 12 Jan. Consent form due by Friday."
+  reply: "Acknowledged"
+  log: ["Acknowledged: Class 4B", "Nudge scheduled for the rest"]
+  buyer: "Mrs Khan"
+  agent: "School office"
+  interest: "Class 4 trip circular"
+demo:
+  contact: "Green Valley School"
+  side: "Meanwhile, in the school office"
+  steps:
+    - { log: "Circular uploaded: Class 4 trip", at: "09:00" }
+    - { log: "AI summary drafted: date, action, deadline", at: "09:01" }
+    - { log: "Office approved, sent to Class 4 parents", at: "09:20" }
+    - { biz: "Circular: Class 4 trip on 12 Jan. Consent form due by Friday.", buttons: ["Acknowledge", "Open circular"], at: "09:20" }
+    - { them: "Acknowledge", at: "09:34" }
+    - { log: "Acknowledged: 61 of 92 parents", at: "18:00" }
+    - { log: "Nudge sent to the rest, office list ready", at: "17:00" }
+whatYouGet:
+  - "A Drive folder where the office drops circulars, with one sheet that tracks each one"
+  - "An AI-drafted summary of the date, action and deadline, approved by a person before sending"
+  - "Messages only to the classes, sections or bus routes the circular concerns"
+  - "An Acknowledge button on every circular and a live acknowledgement list per class"
+  - "One polite nudge to parents who haven't acknowledged, timed before the deadline"
+  - "The full PDF linked in every message, and email for parents who prefer it"
+measuredBy:
+  - "Share of parents who acknowledged each circular"
+  - "Time from upload to the last acknowledgement"
+  - "Missed deadlines for forms and consents, before and after"
+faqs:
+  - q: "Do we have to leave our class WhatsApp groups?"
+    a: "No. Groups can stay for teachers and parents who want them. Circulars that need action, such as consent forms, fee notices, exam schedules or holidays, go one way from the school's number, so they don't get buried and the school can see who has read them."
+  - q: "Does the AI write the circulars?"
+    a: "No. The principal or office writes the circular as today. The AI only drafts a short summary of the date, the action and the deadline, which a person checks and edits before anything is sent. Student names are not passed to the AI step."
+  - q: "Is this allowed on WhatsApp?"
+    a: "Yes, for parents who agreed to receive school messages on the admission form. Circulars go as approved utility templates with a Stop button, only to families the notice concerns. We don't send promotional broadcasts to parent lists."
+  - q: "What about parents who don't use WhatsApp?"
+    a: "They get the same summary by email with an Acknowledge link. The acknowledgement list shows both channels together, so the office sees one list of parents still to reach, and can call or send a note home with those children."
+sources:
+  - { title: "50 messages in 1 hour: parents and teachers in UAE debate efficacy of school WhatsApp groups", url: "https://www.khaleejtimes.com/uae/education/50-messages-in-1-hour-parents-teachers-in-uae-debate-efficacy-of-students-school-whatsapp-group", publisher: "Khaleej Times", date: "2024-09-11" }
+  - { title: "How school groups are fueling parenting anxiety", url: "https://dailypioneer.com/opinion/how-school-groups-are-fueling-parenting-anxiety", publisher: "The Pioneer", date: "2026-05-11" }
+  - { title: "Get opt-in for WhatsApp", url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in", publisher: "Meta", date: "2026-12-24" }
+---
+
+## How it works
+
+The office writes the circular the way it does today and saves the PDF into a shared Drive folder. The workflow picks it up, reads it and drafts a short summary: what is happening, on what date, what parents need to do and by when. The office sees the draft in the circulars sheet, edits it if needed, picks the classes, sections or bus routes it applies to, and approves.
+
+Only the parents of those children get the message. It carries the summary, a link to the full circular and an Acknowledge button. Each tap is written into the sheet against the family, so the office has a live count per class.
+
+A day or two before the deadline, parents who haven't acknowledged get one polite nudge. After that, the office gets the list of families still to reach and decides what to do, such as a call, a note in the diary or a word with the class teacher.
+
+## What parents see
+
+A short message from the school's own number, about something that concerns their child: the trip, the exam schedule, the uniform change, the holiday. They don't have to scroll through a group to find it, and they can open the full circular in one tap. Parents who prefer email get the same thing by email.
+
+## What the office sees
+
+One sheet with every circular sent this term, the classes it went to, and the acknowledgement count. Open a circular and you see which families have acknowledged and which haven't. Class teachers can see their own class without asking the office.
+
+## What schools send this way
+
+Most schools start with the circulars that need an action and a deadline: trip consent forms, exam and PTM schedules, fee structure changes, uniform and book lists, holiday and timing changes, and health camp notices. Preschools use it for daily routines that change, such as early closures or what to send for an activity day. Coaching institutes use it for batch changes, test schedules and result dates. General news, newsletters and photos can stay in the groups or on the website, because they don't need anyone to act and don't need a read record.
+
+## Edge cases
+
+- **Correction to a circular.** The office uploads the corrected version, marks it as a replacement, and only the same parents get a short correction notice.
+- **Urgent notices.** A school closure or a weather notice can skip the nudge step and go to all classes at once, still from an approved template.
+- **Opt-out.** Parents who tap Stop are marked in the sheet and are reached by email or a note home instead.
+- **Two children in the school.** Families with more than one child get one message per circular, not one per child.
+
+## Why this matters for schools
+
+Class groups were meant to help, but a Khaleej Times report described parents receiving more than 50 messages in less than an hour, with a principal warning about information overload and some Dubai schools keeping teachers out of parent groups <Source id="1"/>. Opinion writers in India describe the same pattern of misread instructions and rumours <Source id="2"/>. The real problem for the school is not the noise itself but the missing record: when a consent form isn't returned, nobody can tell whether the parent ever saw the notice.
+
+WhatsApp requires that people agree to receive a business's messages, and that the opt-in names the business <Source id="3"/>. We add that consent line to the admission form, so circulars reach only parents who agreed, and every message can be stopped.
+
+## Getting started
+
+We start with the free lead-leak audit, which for schools covers parent communication as well as admissions. We set up the circulars folder and sheet, load the parent contacts by class from your records, write and approve the templates, and send the next few circulars with the office watching the acknowledgement list.
+
+<CTA to="audit" />

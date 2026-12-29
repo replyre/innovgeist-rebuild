@@ -1,0 +1,147 @@
+---
+title: "Lead follow-up automation: every enquiry answered, every lead chased"
+seoTitle: "Lead Follow-up Automation on WhatsApp & Google Sheets"
+description: "Every enquiry logged in a Google Sheet, your team alerted on WhatsApp in seconds, an instant reply to the lead and a follow-up when nobody answers."
+primaryKeyword: "lead follow up automation"
+secondaryKeywords: ["speed to lead", "automated lead follow up whatsapp", "how often to follow up with leads"]
+answer: "Lead follow-up automation answers every new enquiry the moment it arrives and makes sure nobody is forgotten. Each lead from your forms, ads or portals is logged in a Google Sheet, the right person is alerted on WhatsApp, the lead gets an instant reply, and an automatic follow-up goes out if nobody has answered after two days."
+markets: [ae, in, uk, ca, us]
+published: 2026-12-15
+updated: 2026-12-15
+reviewEvery: 90d
+status: published
+ogHeadline: "No lead waits, none is forgotten"
+video:
+  src: "/videos/lead-follow-up-automation.mp4"
+  poster: "/videos/lead-follow-up-automation.webp"
+  title: "Lead follow-up automation, step by step"
+  srcMobile: "/videos/lead-follow-up-automation-m.mp4"
+  posterMobile: "/videos/lead-follow-up-automation-m.webp"
+  durationSec: 37
+  transcript: "Silent animation. It opens with \"Lead follow-up automation: no lead waits, none is forgotten.\"\n\nStep 1, Instant reply: Every new lead gets a reply the moment it arrives. New lead (form, ad or portal) → Logged (source saved) → Instant reply (within a minute).\n\nStep 2, Alert: The right person is alerted with a one-tap reply. Lead assigned (next person in turn) → Alert (with a one-tap reply) → Contacted (marked in the sheet).\n\nStep 3, Follow-up: No answer after two days? A follow-up goes out. 2 days later (still no answer) → Follow-up (sent automatically) → Lead replies (back in the pipeline).\n\nStep 4, Weekly report: The owner sees where every lead stands. The lead report (to the owner, Mondays) lists new leads, instant replies, contacted, follow-ups sent, replied later. The figures are sample data.\n\nIt ends with \"No lead waits, none is forgotten. Runs on your forms, ads and Google Sheet.\" and \"Get a free audit at innovgeist.com\"."
+ogBefore: "Leads wait while the team is busy"
+problem: "Enquiries arrive while your team is with customers, on calls or asleep. By the time someone replies, the lead has asked two other businesses, and the ones who didn't answer the first message are rarely tried again."
+industries: [real-estate, clinics, salons-spas, schools]
+relatedUseCases: [appointment-reminders, whatsapp-automation]
+tool: whatsapp-link-generator
+workflow:
+  - trigger: "New enquiry from a form, ad or portal"
+  - action: "Lead logged in your Google Sheet"
+  - action: "Team alerted on WhatsApp"
+  - action: "Instant reply to the lead"
+  - action: "Follow-up after 2 days if no reply"
+stack: ["WhatsApp Business API", "Google Sheets", "n8n", "Zapier", "Make"]
+leadSources:
+  - { name: "Website forms", via: "Your site or landing page form" }
+  - { name: "Facebook & Instagram lead ads", via: "Meta's lead ads API" }
+  - { name: "Google Ads lead forms", via: "Webhook from your Google Ads account" }
+  - { name: "Enquiry emails", via: "Lead emails from portals and directories" }
+  - { name: "Property Finder", via: "Portal lead API, or the lead email it sends", markets: [ae] }
+  - { name: "99acres", via: "Lead webhook from your account manager", markets: [in] }
+ogThread:
+  message: "Hi, do you have a slot for teeth cleaning this week?"
+  reply: "Thanks Priya, we've got your request. Anita from our front desk will message you shortly."
+  log: ["Lead added to sheet", "Anita alerted"]
+  buyer: "Priya"
+  agent: "Anita"
+  interest: "Teeth cleaning"
+demo:
+  contact: "Prime Homes"
+  side: "Meanwhile, in the office"
+  steps:
+    - { log: "Property Finder lead logged in the sheet", at: "14:02" }
+    - { biz: "Hi Sara, thanks for asking about the 2-bed in Marina. Omar from Prime Homes will call you shortly. When suits you?", buttons: ["Now", "This evening", "Tomorrow"], at: "14:02" }
+    - { them: "This evening", at: "14:06" }
+    - { log: "Omar alerted with a one-tap reply", at: "14:06" }
+    - { log: "No reply logged after 2 days", at: "09:00" }
+    - { biz: "Hi Sara, still interested in the Marina 2-bed? We have 3 similar homes to show you.", buttons: ["Send them", "Not now"], at: "09:00" }
+    - { them: "Send them", at: "09:14" }
+    - { log: "Lead back on Omar's list, marked warm", at: "09:14" }
+whatYouGet:
+  - "The workflow, built on n8n, Zapier or Make and connected to your forms, ads and WhatsApp number"
+  - "A Google Sheet with every lead: name, number, source, time, who is handling it and whether they were followed up"
+  - "A WhatsApp alert to the right person within seconds of each enquiry"
+  - "Instant reply and follow-up messages written with you, approved by WhatsApp as templates where needed"
+  - "A weekly report on reply times, leads answered and follow-ups sent"
+  - "Monitoring and fixes when a form, ad account or API changes"
+measuredBy:
+  - "Time from enquiry to first reply"
+  - "Share of leads that got a reply, including evenings and weekends"
+  - "Follow-ups sent, and how many leads replied after one"
+  - "Leads by source"
+offer: follow-up-engine
+faqs:
+  - q: "What is lead follow-up automation?"
+    a: "It is a workflow that handles the first steps after someone enquires, without anyone remembering to do them. It logs the lead, tells the right person on WhatsApp, sends the lead an instant reply and follows up automatically if nobody has answered. Your team still has the real conversation; the automation makes sure every lead gets one."
+  - q: "How quickly should you reply to a new lead?"
+    a: "As fast as you can, and certainly within the hour. A large audit of US companies found those that replied to web leads within an hour were about seven times as likely to qualify the lead as those that waited longer, and nearly a quarter never replied at all. An instant automatic reply covers the gap while your team is busy."
+  - q: "How often should we follow up with a lead?"
+    a: "We start with one automatic follow-up two days after the first reply if the lead hasn't answered, and alert your team at the same time. The timing and number of messages are set with you. Messages outside WhatsApp's 24-hour window must be approved templates, so we keep follow-ups short, useful and easy to stop."
+  - q: "Will it message people who haven't contacted us?"
+    a: "No. Every flow starts when someone fills in a form, answers an ad or enquires on a portal. We don't build cold messaging: it breaks WhatsApp's rules and, in places like Dubai's property market, local regulations too."
+  - q: "Do we need a CRM?"
+    a: "No. Every lead goes into a Google Sheet that your whole team can see and filter. Most small businesses run on that for a long time. If you already use a CRM, tell us in the audit and we'll check whether the same flow can write to it."
+  - q: "Which platform do you build on: n8n, Zapier or Make?"
+    a: "The one you already use. If you don't use any, we usually recommend n8n, set up on a server in your own account, because the running cost stays low as your lead volume grows. The workflow does the same job on all three."
+  - q: "How much does lead follow-up automation cost?"
+    a: "Two parts: what you pay Meta for each WhatsApp template message, which depends on the country, and our setup and monthly fee, which depends on your lead sources and team size. We give a fixed quote after the free lead-leak audit, so you know the full monthly cost before anything is built."
+sources:
+  - { title: "The Short Life of Online Sales Leads (Harvard Business Review audit of 2,241 US firms)", url: "https://scholarsarchive.byu.edu/facpub/9711", publisher: "BYU ScholarsArchive", date: "2011-03-01" }
+  - { title: "2025 Lead Form Response Time Study", url: "https://hennessey.com/2025-lead-form-response-time-study/", publisher: "Hennessey Digital", date: "2025-01-01" }
+  - { title: "Pricing on the WhatsApp Business Platform", url: "https://developers.facebook.com/docs/whatsapp/pricing", publisher: "Meta", date: "2026-12-15" }
+---
+
+## Why the first reply matters
+
+Slow replies are common, and they cost leads. A Harvard Business Review audit of 2,241 US companies found that 23% never replied to a web enquiry at all, and that companies replying within an hour were about seven times as likely to qualify the lead <Source id="1"/>. A 2025 audit of 1,333 US law firms found the same pattern: 26% never replied <Source id="2"/>.
+
+Both studies are from the US and measure qualifying a lead, not closing a sale, so we don't promise a multiple. What they show is simple: the businesses that reply first get the conversation. That's why we measure your own reply times before we start and report them every week after.
+
+## How the follow-up works
+
+<Steps>
+
+<Step title="The lead is captured">
+
+Whether the enquiry comes from your website form, a Facebook or Instagram lead ad, a Google Ads form or a portal email, it lands in the same workflow. Nobody copies details between apps.
+
+</Step>
+
+<Step title="It's logged in one sheet">
+
+A new row appears in your Google Sheet with the name, number, what they asked for, where they came from and the time. The whole team can see every lead and who is handling it.
+
+</Step>
+
+<Step title="The right person is alerted">
+
+The person responsible, or the whole team if you prefer, gets a WhatsApp message with the lead's details within seconds, so they can reply from their own phone.
+
+</Step>
+
+<Step title="The lead hears back straight away">
+
+An instant WhatsApp reply confirms the enquiry arrived and says who will be in touch. It doesn't pretend to be a person; it stops the lead from moving on while your team is busy.
+
+</Step>
+
+<Step title="Nobody is forgotten">
+
+If the sheet shows no reply after two days, a short follow-up goes out automatically as a WhatsApp-approved template, and your team is alerted again.
+
+</Step>
+
+</Steps>
+
+## What it doesn't do
+
+It doesn't chat with leads on its own, qualify them with a bot or send cold messages. Every flow starts with someone who enquired, every automated message is in English and written with you, and your team takes over the conversation after the first reply.
+
+## Getting started
+
+1. **Free lead-leak audit.** We send test enquiries to your business on WhatsApp, your forms and by phone, at different times of day, and time the replies. You get a short report either way.
+2. **Connect and write.** We connect your lead sources, WhatsApp number and Google Sheet on n8n, Zapier or Make, and write the messages with you.
+3. **Test on real enquiries.** Your team watches the first live leads come through, and we adjust timings.
+4. **Run and report.** We run and maintain the workflow and send the weekly report.
+
+<CTA to="audit" />

@@ -1,0 +1,103 @@
+---
+title: "UDISE+ and board portal data, kept clean all year in one master sheet"
+seoTitle: "UDISE+ Data Preparation: One Clean Master Sheet"
+description: "One student and teacher master sheet with mismatch flags, a deadline calendar and reminders, so UDISE+, APAAR and board portal updates stop being a scramble."
+primaryKeyword: "udise data preparation"
+secondaryKeywords: ["udise plus data entry", "apaar id mismatch", "cbse oasis update", "school compliance automation"]
+answer: "A compliance-ready master sheet keeps every student and teacher record in one Google Sheet that is checked all year: duplicate entries, missing fields and name or date-of-birth mismatches are flagged as they happen. A deadline calendar reminds the data owner before each UDISE+, APAAR or board portal update, and a checklist per portal shows what is ready. Submission itself stays with your staff."
+markets: [in]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Portal data ready before the deadline"
+ogBefore: "Retyping the same data every year"
+industry: schools
+category: "Compliance & reporting"
+basedOn: google-sheets-automation
+problem: "UDISE+, APAAR, state systems and board portals ask for the same student and teacher data, under deadlines, every year. Records are kept in different registers, mismatches surface at the last minute, and corrections take weeks to approve."
+workflow:
+  - trigger: "A student or teacher record is added or changed"
+  - action: "The record is checked for missing fields and duplicates"
+  - action: "Name, date of birth and gender are flagged for Aadhaar checks"
+  - action: "The data owner gets a weekly list of records to fix"
+  - action: "Reminders go out before each portal deadline"
+  - action: "A ready-to-copy checklist is prepared for each portal"
+stack: ["Google Sheets", "Apps Script", "Google Forms", "Google Calendar", "Gmail"]
+demo:
+  contact: "Green Valley School · Office"
+  side: "Meanwhile, in the master sheet"
+  steps:
+    - { log: "New admission added: Class 1, Riya Verma", at: "10:00" }
+    - { log: "Checked: blood group missing, no duplicates", at: "10:00" }
+    - { log: "Name and date of birth flagged for Aadhaar check", at: "10:00" }
+    - { biz: "Weekly fix list: 14 student records need changes before the UDISE+ deadline, 3 of them new admissions.", buttons: ["Open the list"], at: "09:00" }
+    - { them: "Fixing the 3 new ones today.", at: "09:20" }
+    - { log: "Reminder: UDISE+ deadline in 10 days", at: "09:00" }
+    - { log: "Portal checklist ready to copy", at: "09:00" }
+whatYouGet:
+  - "One master sheet for students and teachers, with the fields UDISE+ and your board ask for"
+  - "Checks on every new or changed record: missing fields, duplicates, invalid dates and mismatches"
+  - "A weekly fix list to the data-entry teacher, with the record and the reason"
+  - "A deadline calendar for UDISE+, APAAR, OASIS and state portals, with reminders to the owner"
+  - "A per-portal checklist showing what is ready and what is still missing"
+  - "Admission forms that feed the master sheet, so data is right from the first day"
+measuredBy:
+  - "Records with open flags, week by week"
+  - "Days before the deadline that the data was ready"
+  - "Corrections requested after submission"
+faqs:
+  - q: "Do you submit the data to UDISE+ for us?"
+    a: "No. UDISE+, APAAR and board portals have no public API, and a wrong submission is costly to correct. Submission stays with your data-entry staff. What we automate is everything before it: clean records, flags, reminders and a checklist that makes the portal entry a straight copy."
+  - q: "Can it work with our school software?"
+    a: "Yes. If your school software exports student and staff data, the export is loaded into the master sheet on a schedule and checked there. If your records are in registers or several sheets, we combine them once and set up a form so new admissions go straight in."
+  - q: "How does it catch Aadhaar mismatches?"
+    a: "It can't read Aadhaar itself. At admission, the office records the name, date of birth and gender exactly as printed on the Aadhaar copy in separate fields, and the sheet flags any difference from the school record so it is fixed before it reaches the portal."
+  - q: "Is student data safe in a Google Sheet?"
+    a: "It stays in the school's own Google Workspace account, shared only with the staff who need it, with edit history kept. Nothing is sent to an AI service. Under India's DPDP Rules, schools may process enrolled students' data for academic purposes, and the usual security duties still apply."
+sources:
+  - { title: "UDISE 2026-27: answers to the questions parents, teachers and school heads are actually asking", url: "https://educationforallinindia.com/udise-2026-27-answers-to-the-questions-parents-teachers-and-school-heads-are-actually-asking/", publisher: "Education for All in India", date: "2026-12-24" }
+  - { title: "Challenges and responsibilities of MIS/UDISE in-charges and data entry operators", url: "https://educationforallinindia.com/challenges-and-responsibilities-of-mis-udise-in-charges-and-data-entry-operators-in-emis-in-india/", publisher: "Education for All in India", date: "2026-12-24" }
+  - { title: "CBSE-affiliated schools asked to update OASIS data by Feb end", url: "https://odishatv.in/news/education/cbse-affiliated-schools-asked-to-update-oasis-data-by-feb-end-171236", publisher: "OdishaTV", date: "2022-02-23" }
+  - { title: "Relooking non-teaching roles of government school teachers", url: "https://accountabilityindia.in/blog/relooking-non-teaching-roles-of-government-school-teachers/", publisher: "Accountability Initiative", date: "2026-12-24" }
+  - { title: "DPDP Rules carve out key exemptions for healthcare providers, schools and childcare services", url: "https://www.storyboard18.com/digital/dpdp-rules-carve-out-key-exemptions-for-healthcare-providers-schools-and-childcare-services-processing-childrens-data-84208.htm", publisher: "Storyboard18", date: "2025-11-14" }
+---
+
+## How it works
+
+All student and teacher records move into one master Google Sheet, with the fields your portals ask for: names, dates of birth, gender, class and section, admission number, parent details, category fields, APAAR status for students, and qualifications and appointment details for teachers. It is filled once from your school software export or your existing registers.
+
+From then on, every new admission or change goes in through a form or a scheduled import, and the sheet checks it straight away. Missing fields are flagged. Duplicate students, invalid dates and impossible combinations are flagged. The name, date of birth and gender recorded from the Aadhaar copy are compared with the school record, and any difference is flagged for the office to fix with the parent while the family is still in front of them.
+
+Every week, the data-entry teacher gets a short list of records with open flags, and the principal sees how many are left.
+
+## Deadlines and reminders
+
+A calendar in the same sheet holds the dates for each portal: UDISE+, APAAR updates, OASIS and the mandatory public disclosure for CBSE schools, and any state portal you report to. The data owner is reminded well before each one, and again closer to the date if the portal checklist isn't complete.
+
+The checklist per portal shows which sections are ready to copy across and which still have gaps. When the day comes, entering the data is a straight copy from a clean sheet rather than a hunt through registers.
+
+## Edge cases
+
+- **Transfers in and out.** Transfer certificates update the master sheet, and outgoing students are kept with their exit date rather than deleted.
+- **Corrections already raised.** Records waiting for a correction on a portal are marked as such, so they aren't flagged again every week.
+- **Several branches.** Each branch has its own tab with the same checks and a combined summary for the management.
+- **Staff override.** Any flag can be marked as checked with a note, for example a name that is legitimately spelt differently on two documents.
+
+## Who uses it
+
+The data-entry teacher or MIS in-charge works from the fix list each week instead of saving everything for the deadline month. The admissions office enters new students through the form, so the checks run while the parent and the documents are still at the desk. The principal sees one number, the open flags, and the date of the next portal deadline. Management of a group of schools sees the same summary for every branch, so the branch that is behind gets help before the deadline rather than after it.
+
+## Why this matters for schools
+
+Teachers in India already carry a heavy non-teaching load. A NIEPA study cited by the Accountability Initiative found teachers spend about 19% of their time on teaching <Source id="4"/>. Data-entry staff describe sending the same data to several portals, such as UDISE+, SDMIS and Aadhaar-linked systems, as duplicated work <Source id="2"/>. A ministry letter set the UDISE+ 2026-27 data-entry deadline as 30 September 2026, and APAAR authentication fails when the name, date of birth or gender in the school record doesn't match Aadhaar, which then needs a correction verified at block or district level <Source id="1"/>. CBSE also asks affiliated schools to update OASIS every year and post the mandatory public disclosure on their homepage <Source id="3"/>.
+
+Under the DPDP Rules, schools may process enrolled students' data for academic activities <Source id="5"/>. The master sheet stays in the school's own account and is shared only with the staff who need it.
+
+<Callout type="note">We automate the preparation, not the portal submission. The portals have no public API, and a person should enter and check every submission.</Callout>
+
+## Getting started
+
+We start with the free lead-leak audit, which for schools also looks at office and compliance work. We combine your current records into the master sheet, set the checks with your data-entry teacher, load this year's portal dates and run the first round of fixes together. After that the sheet runs on its own all year.
+
+<CTA to="audit" />

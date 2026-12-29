@@ -1,0 +1,95 @@
+---
+title: "Teacher substitution automation: the cover chart ready before first period"
+seoTitle: "Teacher Substitution Automation for Schools"
+description: "A teacher reports leave, the timetable sheet proposes free teachers with the fewest covers, the coordinator approves, and each substitute is told their period."
+primaryKeyword: "teacher substitution automation"
+secondaryKeywords: ["school substitution chart", "arrangement chart for absent teachers", "teacher leave management", "school timetable automation"]
+answer: "Teacher substitution automation starts when a teacher reports leave on a form. It checks the timetable sheet for the periods they teach, proposes free teachers who have had the fewest covers this week, and sends the list to the coordinator to approve. Each substitute is then told the period, class and room, and the day's cover chart is posted for staff."
+markets: [in, ae]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "The cover chart, ready before the bell"
+ogBefore: "Building the chart by hand at 7am"
+industry: schools
+category: "Staff & internal"
+basedOn: google-sheets-automation
+problem: "When a teacher calls in sick, the coordinator works out who is free in each period and builds the substitution chart by hand, usually before first period. The same few teachers end up covering, and the chart changes when a second teacher calls in."
+workflow:
+  - trigger: "A teacher submits a leave form, or the office logs a call"
+  - action: "Their periods for the day are read from the timetable sheet"
+  - action: "Free teachers with the fewest covers this week are proposed"
+  - action: "The coordinator approves or swaps names in one tap"
+  - action: "Each substitute is told the period, class and room"
+  - action: "The day's cover chart is posted and covers are counted"
+stack: ["Google Forms", "Google Sheets", "Apps Script", "n8n", "WhatsApp Business API", "Gmail"]
+demo:
+  contact: "Green Valley School"
+  side: "Meanwhile, with the coordinator"
+  steps:
+    - { log: "Ms Rao on leave today, 5 periods to cover", at: "07:10" }
+    - { log: "Free teachers with fewest covers proposed", at: "07:11" }
+    - { log: "Coordinator approved, 1 name swapped", at: "07:20" }
+    - { biz: "Cover today: Period 3, Class 7A, Room 204 (Science), for Ms Rao.", buttons: ["Got it"], at: "07:21" }
+    - { them: "Got it", at: "07:25" }
+    - { log: "Cover chart posted, covers counted", at: "07:30" }
+whatYouGet:
+  - "A leave form for staff, with half-day and period-level options"
+  - "Your timetable in a Google Sheet, kept as the one source for who teaches what and when"
+  - "Proposed substitutes for every free period, balanced by covers already taken this week"
+  - "One approval step for the coordinator, who can swap any name before it goes out"
+  - "A message to each substitute with the period, class, room and any lesson notes"
+  - "A cover chart for the staff room or noticeboard, and a monthly cover count per teacher"
+measuredBy:
+  - "Time from leave reported to chart ready"
+  - "Covers per teacher per month, and how evenly they are spread"
+  - "Periods left without a substitute"
+faqs:
+  - q: "Do we need to change how we make the timetable?"
+    a: "No. We load your existing timetable into a Google Sheet once, by class, period, teacher and room. If your timetable software can export, we use the export. When the timetable changes mid-year, the office updates the sheet or re-imports, and the substitution logic reads the new version."
+  - q: "Can the coordinator overrule the suggestions?"
+    a: "Always. The automation only proposes. The coordinator sees the suggestion for each period, can swap any name or mark a period as merged or supervised, and nothing goes to teachers until it is approved. The rules, such as subject match first or juniors before seniors, are agreed with you."
+  - q: "How do teachers report leave?"
+    a: "Through a short Google Form on their phone, or by calling the office, which fills in the same form. Planned leave can be entered days ahead, so those covers are arranged early. Leave also updates a balance sheet if you want leave tracking in the same place."
+  - q: "What if two teachers are absent?"
+    a: "The second leave report runs the same check against the chart already made, so nobody is booked twice and teachers already covering that period are skipped. The coordinator gets an updated chart to approve."
+sources:
+  - { title: "Dear Administrators: Teachers want you to get these 8 tasks off their plates", url: "https://www.edweek.org/the-state-of-teaching/2024/teaching-learning/dear-administrators-teachers-want-you-to-get-these-8-tasks-off-their-plates/", publisher: "Education Week", date: "2024-03-29" }
+  - { title: "How teachers manage their workload", url: "https://www.pewresearch.org/social-trends/2024/04/04/how-teachers-manage-their-workload/", publisher: "Pew Research Center", date: "2024-04-04" }
+---
+
+## How it works
+
+The timetable lives in a Google Sheet: every period, class, subject, teacher and room for each day of the week. It is loaded once from your timetable software or your current chart, and the office updates it when the timetable changes.
+
+When a teacher is going to be absent, they fill in a short leave form on their phone, choosing a full day, half day or specific periods. If they call the office instead, the office fills in the same form. Planned leave can go in days ahead.
+
+The workflow reads that teacher's periods for the day and, for each one, finds the teachers who are free. It ranks them by the rules you set: teachers of the same subject first, then those with the fewest covers this week, and never someone already covering in that period. The coordinator gets the proposed chart on WhatsApp or email with a link to approve or change it.
+
+## What the coordinator sees
+
+One proposed chart, period by period, with the suggested substitute and two alternatives. The coordinator can approve it as it is, swap a name, merge two sections or mark a period for supervision. Nothing goes to teachers until it is approved. If a second teacher reports leave later in the morning, the chart is recalculated around the covers already given and sent again.
+
+## What teachers see
+
+Each substitute gets a short message: the period, the class, the room and any note the absent teacher left, such as the chapter or the worksheet to use. The full chart is posted to the staff group or printed for the staff room. At the end of the month, every teacher's cover count is in the sheet, so it is visible that covers are shared fairly.
+
+## Edge cases
+
+- **No free teacher.** The period is flagged in red for the coordinator, who can merge classes or assign supervision.
+- **Leave cancelled.** If the teacher comes in after all, the coordinator cancels the leave, and the substitutes get a short note that they are released.
+- **Exam days and events.** The coordinator can pause the automation or load a special timetable for that day.
+- **Part-time and visiting staff.** Their availability is part of the timetable sheet, so they are only proposed when they are on campus.
+
+## Why this matters for schools
+
+Substitution is the most constant internal job in a school, and it happens at the worst time of day. When US teachers were asked which tasks they want administrators to take off their plates, finding substitutes and covering classes came first <Source id="1"/>. Pew found that 84% of US public school teachers lack time in working hours for their core work, and 16% of them name covering another teacher's class as a major reason <Source id="2"/>. Indian schools rarely have supply teachers, so covers fall on the existing staff, and fairness matters as much as speed.
+
+This is also a good example of what we mean by automating a school's processes rather than its messaging. The parents never see it. It is a form, a sheet, a set of rules and one approval, and it gives the coordinator back the first part of the morning.
+
+## Getting started
+
+We start with the free lead-leak audit, which for schools looks at the office's daily jobs as well as admissions. We load your timetable into a sheet, agree the substitution rules with the coordinator, set up the leave form, and run the first two weeks alongside the paper chart so the coordinator can compare. Leave balances and the monthly cover report can be added once the daily flow is trusted.
+
+<CTA to="audit" />

@@ -1,0 +1,110 @@
+---
+title: "Patient recall reminders: check-ups and reviews booked on time"
+seoTitle: "Patient Recall Reminders for Dental and GP Clinics"
+description: "A recall date set at each visit, a friendly prompt when it falls due with Book and Not now buttons, a second nudge, and a monthly overdue list for the desk."
+primaryKeyword: "patient recall system"
+secondaryKeywords: ["dental recall reminders", "recall reminder message", "6 month check up reminder", "patient reactivation"]
+answer: "A patient recall system sets a next-due date at each visit and messages the patient when it arrives, with Book, Not now and Stop buttons and no clinical detail. Patients who don't respond get one more nudge two weeks later, and the desk gets a monthly list of overdue recalls to call. It works for dental check-ups, hygiene visits and annual reviews."
+markets: [ae, in, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Recall patients come back on time"
+ogBefore: "Recall list nobody opens"
+industry: clinics
+category: "Recalls & aftercare"
+basedOn: appointment-reminders
+problem: "Check-ups, hygiene visits and annual reviews depend on the patient remembering. The recall list exists in the clinic software or a notebook, but the desk rarely has time to work through it, so patients who already trust the clinic quietly stop coming."
+workflow:
+  - trigger: "Recall due date reached for a patient"
+  - action: "Friendly prompt with Book, Not now and Stop buttons"
+  - action: "Book taps go to the desk to arrange a time"
+  - action: "Second nudge two weeks later if there is no reply"
+  - action: "Monthly list of overdue recalls sent to the desk"
+stack: ["WhatsApp Business API", "Google Sheets", "n8n", "Gmail"]
+ogThread:
+  message: "Hi Rohan, it's time for your check-up at City Dental. Book a visit?"
+  reply: "Yes please, any evening next week works."
+  log: ["Book tapped, desk alerted", "Recall marked in progress"]
+  buyer: "Rohan"
+  agent: "Front desk"
+  interest: "Recall due"
+demo:
+  contact: "City Dental"
+  side: "Meanwhile, at the front desk"
+  steps:
+    - { log: "Rohan's 6-month check-up recall is due", at: "10:00" }
+    - { biz: "Hi Rohan, it's time for your check-up at City Dental. Book a visit?", buttons: ["Book", "Not now", "Stop"], at: "10:00" }
+    - { them: "Book", at: "13:12" }
+    - { biz: "Great. Our front desk will message you to fix a time.", at: "13:12" }
+    - { them: "Any evening next week works.", at: "13:14" }
+    - { log: "Book tapped, desk alerted", at: "13:14" }
+    - { log: "Recall marked in progress", at: "13:14" }
+    - { log: "9 others haven't replied: second nudge in 2 weeks", at: "13:15" }
+whatYouGet:
+  - "A recall field set at each visit, from your clinic software export or a sheet"
+  - "Recall templates approved by Meta, with Book, Not now and Stop buttons and no clinical detail"
+  - "Desk alerts for every Book tap, with the patient's name and preferred times"
+  - "A second nudge for patients who don't reply, and nothing after that"
+  - "A monthly list of overdue recalls for the desk to call"
+  - "Every prompt, reply and opt-out logged against the patient"
+measuredBy:
+  - "Recalls booked within a month of the due date"
+  - "Overdue recalls at month-end, before and after"
+  - "Book taps per prompt sent"
+faqs:
+  - q: "Where does the recall date come from?"
+    a: "From the same place the visit is recorded. If your clinic software stores a recall date and can export it, we read it from there. If not, the desk or the doctor sets the recall interval in a sheet at checkout, for example six months for a check-up, and the date is calculated automatically."
+  - q: "Is this a marketing message?"
+    a: "No. It goes only to existing patients who are due for care the clinic itself recommended, it names no treatment, and it carries a Stop button. We don't send offers or campaigns to old patient lists, because that breaks WhatsApp's opt-in rules and data protection law."
+  - q: "What if the patient already booked by phone?"
+    a: "Once a future appointment exists for that patient, the recall is marked as booked and no prompt is sent. If a booking is made after the prompt, the second nudge is skipped."
+  - q: "Can we use it for chronic-condition reviews?"
+    a: "Yes, as long as the message stays generic: it says a review is due and offers to book, without naming the condition. The doctor decides the interval, and the patient sees only that it is time to come in."
+sources:
+  - { title: "Adherence to individualized recall intervals for oral health examinations", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9932253/", publisher: "Clinical and Experimental Dental Research", date: "2022-11-02" }
+  - { title: "WhatsApp Business Messaging Policy", url: "https://whatsappbusiness.com/policy/", publisher: "WhatsApp", date: "2026-12-24" }
+---
+
+## How it works
+
+Every patient who needs to come back gets a recall date. In a dental clinic that might be a six-monthly check-up or a hygiene visit; in a general practice, an annual review. Where your clinic software stores recall dates and can export them, we read them from there. Where it doesn't, the desk sets the interval at checkout in a Google Sheet and the date is worked out for them.
+
+Each morning the workflow checks for recalls that have fallen due. Those patients get a short message from your clinic's WhatsApp number: it's time for your check-up, would you like to book? The message has three buttons: Book, Not now and Stop.
+
+A Book tap goes straight to the desk as an alert, with the patient's name and any times they mention, so a person can offer a slot. Not now pushes the recall back by a set period. Stop opts the patient out of automated messages for good.
+
+Patients who don't respond get one more nudge two weeks later. After that the automation stops and the patient goes on the monthly overdue list for the desk, so a person decides whether to call.
+
+## What the people involved see
+
+The patient sees a friendly prompt with their first name, the clinic and the buttons. No treatment, condition or result is named. That keeps the message within WhatsApp's policy on health information <Source id="2"/> and safe to read on a shared phone.
+
+The desk sees alerts for Book taps during the day and, once a month, one list of overdue recalls with the date of each patient's last visit. That list is much shorter than the full recall book, because most patients have already answered.
+
+The doctor or owner sees how many recalls were booked within a month of falling due, and how the overdue list changes month by month.
+
+## Edge cases we handle
+
+- **Already booked:** if the patient has a future appointment, no prompt goes out.
+- **Moved away or changed clinic:** the desk marks the patient inactive and recalls stop.
+- **Family accounts:** where several family members share one phone number, the prompt can list each person due, so the parent gets one message, not three.
+- **Opt-out:** a Stop tap, or a message asking to stop, is logged and honoured by every other flow in the clinic.
+- **Doctor override:** the doctor can change or cancel a recall interval for any patient, and the next prompt follows the new date.
+
+## Why this matters for clinics
+
+Recall patients are the cheapest patients a clinic has: they already know the clinic and trust the doctor. Yet without reminders most don't come back on schedule. In a study of more than 41,000 adults at public dental clinics in Helsinki, where there was no reminder recall system, 18.2% returned on time for their individual recall, 22.2% came late and 59.6% had no follow-up exam at all <Source id="1"/>.
+
+That gap is mostly forgetting, not a decision to leave. A prompt at the right moment, with a one-tap way to say yes, fixes much of it without the desk calling down a list.
+
+## Where it fits with other automations
+
+Recalls use the same building blocks as [appointment reminders](/automation/clinics/appointment-reminders-and-waitlist): a date in a sheet or export, an approved template and buttons. Once a patient taps Book and the desk confirms a slot, the normal reminder flow takes over. Treatment-plan follow-ups and package session tracking work the same way and can be added next.
+
+## Getting started
+
+We begin with the free lead-leak audit: how recall dates are stored today, how big the overdue list is, and how the desk works it now. Then we set up the recall feed, write the messages with you, get them approved by Meta, and start with the patients due this month. After the first month we report recalls booked, overdue numbers and opt-outs.
+
+<CTA to="audit" />

@@ -1,0 +1,101 @@
+---
+title: "Salon rebooking reminders timed to each service, plus a lapsed-client list"
+seoTitle: "Salon Rebooking Reminders Timed to Each Service"
+description: "A thank-you after each visit and a rebook nudge timed to the service, six weeks after colour or four after a facial, sent from your visit log."
+primaryKeyword: "salon rebooking reminders"
+secondaryKeywords: ["salon client retention", "how to get salon clients to rebook", "spa client retention", "lapsed salon clients"]
+answer: "Salon rebooking reminders send each client a short thank-you the day after their visit and a rebook nudge when their service is due again, such as six weeks after colour or four weeks after a facial. Replies go to the desk to book. Every Monday the owner gets a list of regulars who are overdue, and offers go only to clients who agreed to receive them."
+markets: [ae, in, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "First visits that become regulars"
+ogBefore: "New clients never seen again"
+industry: salons-spas
+category: "Retention & reviews"
+basedOn: appointment-reminders
+problem: "Most first-time clients enjoy their visit but are never asked to come back, and regulars drift away without anyone noticing for months. A good receptionist would remember when each client is due, but on a busy day nobody has time to look."
+workflow:
+  - trigger: "A visit is logged in your visit sheet or software export"
+  - action: "Thank-you message the day after the visit"
+  - action: "Rebook nudge when the service interval is up"
+  - action: "Reply passed to the desk to book a time"
+  - action: "Monday list of overdue regulars to the owner"
+stack: ["Google Sheets", "n8n", "WhatsApp Business API", "Gmail"]
+ogThread:
+  message: "Hi Sara, it's been six weeks since your colour. Want a slot next week?"
+  reply: "Yes please, Thursday after 5 if possible."
+  log: ["Rebook reply logged", "Desk alerted"]
+  buyer: "Sara"
+  agent: "Front desk"
+  interest: "Colour, Thursday"
+demo:
+  contact: "Glow Salon"
+  side: "Meanwhile, at the front desk"
+  steps:
+    - { log: "Sara's colour visit logged", at: "17:00" }
+    - { biz: "Thanks for visiting Glow today, Sara. We hope you love your colour!", at: "11:00" }
+    - { log: "6-week colour interval reached", at: "10:00" }
+    - { biz: "Hi Sara, it's been six weeks since your colour. Want a slot next week?", buttons: ["Yes please", "Not now"], at: "10:00" }
+    - { them: "Yes please, Thursday after 5 if possible.", at: "10:24" }
+    - { log: "Rebook reply logged, desk alerted", at: "10:24" }
+    - { log: "Monday list: 12 overdue regulars", at: "09:00" }
+whatYouGet:
+  - "A service list with the usual rebook interval for each service, set with you"
+  - "A thank-you and a rebook message written with you and approved by Meta, with a Stop button"
+  - "Rebook nudges sent from your visit log, skipped for clients who already have a future booking"
+  - "Replies passed to the desk with the client's last service and stylist"
+  - "A Monday email listing regulars who are overdue, with a suggested message"
+measuredBy:
+  - "Share of first-time clients who book a second visit"
+  - "Rebook nudges sent, replied to and booked"
+  - "Overdue regulars won back each month"
+faqs:
+  - q: "Where does the visit log come from?"
+    a: "From your salon software's daily export, a webhook if it offers one, or a short form the desk fills in at checkout. We check during the free audit which is easiest for your software, so nothing is typed twice."
+  - q: "Will clients who already booked still get a nudge?"
+    a: "No. Before a nudge goes out, the workflow checks whether the client has a future booking. If they do, they're skipped. A client who rebooked at the counter never gets asked again."
+  - q: "Can we add an offer to the rebook message?"
+    a: "Only for clients who agreed to receive offers from you. Rebook nudges to everyone else stay about their own service. We add an offers tick-box to your consultation or booking form so that list grows properly."
+  - q: "Which intervals do you use?"
+    a: "Yours. We set them with you per service: for example root colour, cuts, facials, brows and nails each get their own gap. You can change them in the sheet at any time and the nudges follow."
+sources:
+  - { title: "Only 29% of new salon clients rebook, shows new research", url: "https://professionalbeauty.co.uk/only-29-percent-new-salon-clients-rebook-phorest-research", publisher: "Professional Beauty", date: "2025-08-18" }
+  - { title: "Boulevard report reveals top-performing salons retain 56 percent more first-time visitors", url: "https://www.joinblvd.com/newsroom/boulevard-report-reveals-top-performing-salons-retain-56-percent-more-first-time-visitora", publisher: "Boulevard", date: "2023-10-10" }
+  - { title: "Get opt-in for WhatsApp", url: "https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in", publisher: "Meta", date: "2026-12-24" }
+---
+
+## How it works
+
+Every finished visit becomes a row in a visit sheet: the client, their WhatsApp number, the service, the stylist or therapist and the date. The rows come from your salon software's export, a webhook, or a quick checkout form the desk fills in.
+
+A service list sits beside it with the usual gap for each service, set with you: root colour every six weeks, a cut every five to eight, a facial every four, brows every three. The day after a visit, the client gets a short thank-you from the salon. When the gap for their service is up, and they have no booking in the diary, they get a rebook nudge naming the service and the stylist and asking if they'd like a time. Any reply goes to the desk with the client's history, and a person offers the slot.
+
+## The Monday list
+
+Some regulars don't reply, move house or simply forget. Every Monday the owner gets an email listing clients who are well past their usual gap, with the last visit, the service and how much they usually spend. The owner decides who to call personally. A win-back message with an offer goes only to clients who ticked the offers box.
+
+## What the client sees
+
+A thank-you that sounds like the salon, not a marketing blast, and later a reminder that arrives about when they were thinking of booking anyway. It names their stylist, which matters, because clients rebook with a person more than a brand. Every message has a Stop button.
+
+## What the desk and owner see
+
+The desk sees replies arrive with context: "Sara, root colour with Priya, last visit six weeks ago". The owner sees a weekly picture of who is drifting, and over a few months the share of first visits that turn into a second.
+
+## Edge cases we handle
+
+Clients with a future booking are skipped. A client who tapped Stop gets nothing more. Services that don't repeat, such as bridal makeup, are excluded from nudges. If a stylist has left, the nudge mentions the salon rather than the stylist. If a client complained after the visit, the owner can mark the row so the nudge is held until someone has spoken to them.
+
+## Why this matters for salons and spas
+
+Retention is where most salons lose money quietly. A survey of 716 salon clients in the UK and Ireland for Phorest found that only 29% of new clients rebook <Source id="1"/>. Boulevard's platform data shows the average salon turning 45% of first visits into a second, and the top salons 70% <Source id="2"/>. The difference between those numbers is mostly follow-up: being asked at the right time by someone they remember.
+
+The messages follow Meta's opt-in rules: a clear opt-in that names your business, and an easy way to opt out <Source id="3"/>. Meta may class rebook nudges as marketing templates, which cost more per message; we check the category when the template is approved and tell you the cost before anything is sent.
+
+## Getting started
+
+We start with the free lead-leak audit: where your visits are recorded, how many first-time clients you see a month and how many come back. Then we set the service intervals with you, write the messages, get them approved and run the first month with your desk. The same reminder engine runs [appointment reminders](/use-cases/appointment-reminders), and pairs with [no-show reminders](/automation/salons-spas/no-show-reminders). More automations are on the [salons and spas page](/automation/salons-spas).
+
+<CTA to="audit" />

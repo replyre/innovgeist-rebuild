@@ -1,0 +1,103 @@
+---
+title: "Insurance pre-approval tracker for UAE clinics: every request on the clock"
+seoTitle: "Insurance Pre-Approval Tracker for UAE Clinics"
+description: "Every pre-approval timed from the doctor's order, the desk alerted before deadlines pass or when insurers go quiet, and patients told when to book."
+primaryKeyword: "insurance pre-approval tracker"
+secondaryKeywords: ["pre authorization tracking", "eclaimlink pre approval", "dubai insurance claims directive", "clinic insurance desk automation"]
+answer: "An insurance pre-approval tracker logs every request from the moment the doctor orders it, alerts the insurance desk before the submission window closes and when an insurer hasn't answered in time, and tells the patient when the approval is through so they can book. It reads from your eClaimLink or clinic software exports and holds admin details only, never diagnoses."
+markets: [ae]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Every pre-approval on the clock"
+ogBefore: "Approvals chased from memory"
+industry: clinics
+category: "Billing & insurance"
+problem: "Pre-approvals now run on hard clocks: submit soon after the doctor's order, then wait for the insurer within a set window. The insurance desk tracks dozens of requests across insurers in inboxes and portals, patients wait at the counter, and overdue requests are only noticed when someone asks."
+workflow:
+  - trigger: "Doctor orders a service that needs pre-approval"
+  - action: "Request logged with a timer from the order time"
+  - action: "Desk alerted if it isn't submitted before the window closes"
+  - action: "Desk alerted when the insurer's reply is overdue"
+  - action: "Patient told the approval is through and invited to book"
+  - action: "Weekly report of approval times by insurer"
+stack: ["Google Sheets", "n8n", "Gmail", "WhatsApp Business API"]
+demo:
+  contact: "Smile Family Clinic"
+  side: "Meanwhile, at the insurance desk"
+  steps:
+    - { log: "MRI ordered for Omar, pre-approval needed", at: "10:05" }
+    - { log: "Request logged, timer started", at: "10:05" }
+    - { log: "Desk alerted: request not submitted yet", at: "11:30" }
+    - { log: "Submitted to the insurer", at: "11:42" }
+    - { log: "Insurer reply overdue, desk alerted", at: "09:00" }
+    - { log: "Approval received", at: "14:20" }
+    - { biz: "Hi Omar, your insurance approval for the MRI is through. Would you like to book a time?", buttons: ["Book now", "Call me"], at: "14:21" }
+    - { them: "Book now", at: "14:35" }
+whatYouGet:
+  - "A pre-approval sheet with request reference, insurer, order time, submission time and status, no clinical detail"
+  - "Requests created from your eClaimLink or clinic software export, or one quick form for the desk"
+  - "Alerts to the insurance desk before submission windows close and when insurer replies are overdue"
+  - "An approval-through message to the patient, with no diagnosis or procedure named"
+  - "A weekly report of approval times, rejections and overdue requests by insurer"
+measuredBy:
+  - "Requests submitted within the required window"
+  - "Average insurer reply time, by insurer"
+  - "Patients booked within a day of approval"
+faqs:
+  - q: "Does it replace eClaimLink or our clinic software?"
+    a: "No. Submissions still go through eClaimLink and your clinic software as today. The tracker reads exports or a quick desk form, times each request and raises alerts. It is a watch list around your existing systems, not another place to submit claims."
+  - q: "What patient data does the tracker hold?"
+    a: "Admin details only: request reference, patient file number, insurer, order time, submission time and status. No diagnosis, procedure code or clinical note is copied into it. For UAE clinics we run it on a server in the UAE in your own account and ask your compliance officer to sign off first."
+  - q: "What does the patient's message say?"
+    a: "That their insurance approval is through and they can book their visit, with a button to request a time. It doesn't name the procedure, the diagnosis or the amount approved. If the approval is declined, the desk is alerted to call the patient instead."
+  - q: "Can it work for clinics outside Dubai?"
+    a: "Yes. The timers are settings, so a clinic in Abu Dhabi or the northern emirates can use its own insurer or regulator windows. We set them with your insurance desk during the audit."
+sources:
+  - { title: "Dubai issues comprehensive overhaul of health insurance claims management framework", url: "https://www.legal500.com/intelligence/united-arab-emirates/insurance/dubai-issues-comprehensive-overhaul-of-health-insurance-claims-management-framework", publisher: "Legal500 (Al Tamimi & Company)", date: "2025-11-05" }
+  - { title: "Unhealthy competition, delayed insurance payments put pressure on healthcare providers", url: "https://www.khaleejtimes.com/business/local/unhealthy-competition-delayed-insurance-payments-put-pressure-on-healthcare-providers", publisher: "Khaleej Times", date: "2020-02-01" }
+  - { title: "New UAE law regulates healthcare data", url: "https://www.lw.com/thoughtLeadership/lw-new-uae-law-regulates-healthcare-data", publisher: "Latham & Watkins", date: "2019-06-19" }
+---
+
+## How it works
+
+When a doctor orders a service that needs insurance pre-approval, a row is created in the pre-approval sheet with the order time. Where your clinic software or eClaimLink export can feed the sheet, the row appears on its own. Where it can't, the doctor or desk fills a short form that takes seconds: file number, insurer, service category and order time.
+
+From that moment the request is on a timer. If it hasn't been marked submitted before the submission window closes, the insurance desk gets an alert, then the clinic manager. Once submitted, a second timer starts for the insurer's reply. When the reply is overdue, the desk gets an alert to chase.
+
+When the approval comes through, the desk marks it approved and the patient gets a short message from your clinic's WhatsApp number: your insurance approval is through, would you like to book? A Book tap goes to the desk. If the request is declined, the patient is not messaged automatically; the desk gets a task to call them.
+
+Every Monday the owner and the insurance desk get a short report: requests by insurer, how many were submitted in time, average reply times and how many are still open.
+
+## What the people involved see
+
+The insurance desk sees one sheet of open requests, sorted by the time left on each clock, with alerts only when something needs them.
+
+The patient sees one message when they can book, with no procedure, diagnosis or amount in it.
+
+The owner sees which insurers are slow, how many requests miss the window and how long patients wait between approval and booking.
+
+## Edge cases we handle
+
+- **Emergency cases:** marked at order time and excluded from the elective timers, since they follow their own rules.
+- **Partial approvals:** the desk marks them and the patient is called, not messaged.
+- **Resubmissions:** a declined request can be reopened, and the tracker counts resubmissions so the desk knows when the limit is near.
+- **Patients who opted out:** they are called instead of messaged.
+- **Different emirates:** timer lengths are settings, so each clinic uses the windows that apply to it.
+
+## Why this matters for UAE clinics
+
+Dubai's health insurance claims directive, in force from 16 November 2025, asks providers to submit pre-authorisation within one hour of the physician's order. Insurers must respond within 6 hours for elective outpatient requests and 24 hours for elective inpatient ones, disputed claims can be resubmitted twice, and initial claims are to be paid within 45 days <Source id="1"/>. Those are clocks a busy insurance desk can't watch by memory across many insurers.
+
+Slow and rejected claims were already a known strain before the directive. In 2020 the founder of Aster DM Healthcare said first-pass rejections for some insurers ran as high as 30%, and that insurers took 3 to 6 months on average to pay <Source id="2"/>. Getting the front end right, with on-time submissions and fast chases, is the part a clinic controls.
+
+## Keeping health data in the UAE
+
+UAE law restricts health data from being stored or processed outside the country without approval <Source id="3"/>. The tracker therefore holds admin fields only, the n8n server runs in your own account on hosting in the UAE, and diagnoses and procedure codes stay inside eClaimLink and your clinic system. We ask your compliance officer to approve the setup before it goes live.
+
+## Getting started
+
+We start with the free lead-leak audit: which insurers you deal with most, how requests are logged today and where they get stuck. Then we set up the sheet and timers with your insurance desk, connect your export or desk form, and write the approval message with you. After the first month we report requests submitted in time and reply times by insurer.
+
+<CTA to="audit" />

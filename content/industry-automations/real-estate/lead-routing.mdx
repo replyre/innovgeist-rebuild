@@ -1,0 +1,116 @@
+---
+title: "Real estate lead routing: every portal and ad lead answered and assigned"
+seoTitle: "Real Estate Lead Routing and Instant Replies"
+description: "Every portal, ad and website lead logged, routed to the right agent by area or language, answered instantly and reassigned if nobody picks it up."
+primaryKeyword: "real estate lead routing"
+secondaryKeywords: ["real estate lead distribution", "property finder leads to whatsapp", "bayut leads integration", "round robin lead assignment real estate"]
+answer: "Real estate lead routing pulls every portal, ad and website enquiry into one Google Sheet, assigns it to the right agent by area, language, budget or listing owner, alerts that agent on WhatsApp with an Accept button, sends the buyer an instant reply and moves the lead to the next agent if nobody accepts in time. Every hand-off is logged."
+markets: [ae, in, uk, ca]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Every lead assigned, answered and tracked"
+ogBefore: "Leads shared by hand in a group chat"
+industry: real-estate
+category: "Leads & enquiries"
+basedOn: lead-follow-up-automation
+problem: "Portal and ad leads land in different inboxes and are shared out by hand, often in a group chat. Some agents get the best leads, two agents call the same buyer, and leads that arrive during viewings wait hours for a reply."
+workflow:
+  - trigger: "Buyer enquires on a portal, an ad or your website"
+  - action: "Lead logged in your Google Sheet, duplicates checked"
+  - action: "Agent chosen by your rules and alerted on WhatsApp"
+  - action: "Instant reply to the buyer naming the agent"
+  - action: "Reassigned if the agent doesn't accept in time"
+  - action: "Follow-up after 2 days if the buyer hasn't replied"
+stack: ["WhatsApp Business API", "Google Sheets", "n8n", "Gmail"]
+leadSources:
+  - { name: "Property Finder", via: "Portal lead API, or the lead email it sends", markets: [ae] }
+  - { name: "Bayut", via: "Portal lead API, or the lead email it sends", markets: [ae] }
+  - { name: "Facebook & Instagram lead ads", via: "Meta's lead ads API" }
+  - { name: "Google Ads lead forms", via: "Webhook from your Google Ads account" }
+  - { name: "Website forms", via: "Your site or landing page form" }
+  - { name: "99acres", via: "Lead webhook from your account manager", markets: [in] }
+ogThread:
+  message: "Hi, is the 2-bed in JVC still available?"
+  reply: "Thanks Sara, we've got your enquiry. Omar will message you shortly."
+  log: ["Routed to Omar (JVC, English)", "Omar tapped Accept"]
+  buyer: "Sara"
+  agent: "Omar"
+  interest: "2-bed, JVC"
+demo:
+  contact: "Skyline Realty"
+  side: "Meanwhile, in your sales team"
+  steps:
+    - { log: "Sara enquired on Property Finder: 2-bed, JVC", at: "10:42" }
+    - { log: "Logged in the sheet, no duplicate found", at: "10:42" }
+    - { log: "Routed to Omar (JVC, English)", at: "10:42" }
+    - { biz: "Hi Sara, thanks for your enquiry about the 2-bed in JVC. Omar from our team will message you shortly.", at: "10:42" }
+    - { log: "Omar tapped Accept", at: "10:44" }
+    - { them: "Great, can I see it this weekend?", at: "10:47" }
+    - { log: "Reply passed to Omar", at: "10:47" }
+whatYouGet:
+  - "One Google Sheet holding every lead with source, time, what they asked for and the agent assigned"
+  - "Routing rules you control: by area, language, budget, listing owner, then round robin"
+  - "A WhatsApp alert to the agent with the buyer's details and an Accept button"
+  - "Automatic reassignment when a lead isn't accepted within your time limit"
+  - "An instant reply to the buyer and a follow-up when they go quiet"
+  - "Duplicate checks so a returning buyer goes back to the agent who already knows them"
+measuredBy:
+  - "Time from enquiry to first reply, per agent and per source"
+  - "Leads reassigned because nobody accepted"
+  - "Leads that turned into viewings, by source"
+faqs:
+  - q: "How does the system decide which agent gets a lead?"
+    a: "You set the rules with us. A lead for a listing goes to the agent who owns that listing; otherwise it can go by area, language or budget band, then round robin among the agents on duty. Rules live in a tab of the sheet, so a team lead can change them without calling us."
+  - q: "What happens if the agent is busy and doesn't accept?"
+    a: "If the agent doesn't tap Accept within the time you choose, the lead moves to the next agent in line and the first agent is told. The team lead can see every reassignment in the sheet, which also shows who is missing leads."
+  - q: "Can it work with our CRM instead of a sheet?"
+    a: "Yes, if your CRM has an API or accepts webhooks. The lead is created in the CRM with the assigned agent, and the alerts, replies and reassignments still run the same way. Many smaller agencies start on the sheet and connect a CRM later."
+  - q: "Does the bot talk to buyers instead of our agents?"
+    a: "No. The buyer gets one instant reply saying the enquiry arrived and who will contact them. After that the conversation is your agent's own. A follow-up goes out only if the buyer hasn't replied, and it carries a Stop button."
+sources:
+  - { title: "Secret Shopping: 47% of Online Property Inquiries Are Ignored", url: "https://www.mikedp.com/articles/2024/8/13/secret-shopping-47-of-online-property-inquiries-are-ignored", publisher: "Mike DelPrete", date: "2024-08-13" }
+  - { title: "Brokerages drop the ball on most consumer phone and web inquiries", url: "https://www.realestatenews.com/2026/10/06/brokerages-drop-the-ball-on-most-consumer-phone-web-inquiries", publisher: "Real Estate News", date: "2026-10-06" }
+  - { title: "Dubai real estate agents can be fined Dh50,000 over telesales", url: "https://www.khaleejtimes.com/uae/crime/dubai-real-estate-agents-can-be-fined-dh50000-over-telesales", publisher: "Khaleej Times", date: "2018-07-08" }
+---
+
+## How it works
+
+Every lead source feeds one Google Sheet. Property Finder and Bayut send an email for every new lead, so we read those emails and turn each one into a row; if your portal plan includes the lead API, we connect to it directly. Facebook and Instagram lead ads come through Meta's lead ads API, Google Ads lead forms through a webhook, and your website form posts straight in. 99acres, MagicBricks and Zoopla work the same way.
+
+Each new row is checked against past leads by phone number and email. If the buyer enquired before, the lead goes back to the agent who already spoke to them. If not, your routing rules pick the agent: the listing owner first, then area, language or budget band, then round robin among the agents marked on duty that day.
+
+The chosen agent gets a WhatsApp alert with the buyer's name, number, the listing and the source, plus an Accept button. The buyer gets an instant reply naming the agent who will call. If the agent doesn't tap Accept within your time limit, the lead moves to the next agent and the sheet records why.
+
+## What agents and team leads see
+
+Agents see one alert per lead with everything they need to call, and a tap to accept. They don't need to open the portal or search an inbox. Team leads see the sheet: every lead, its source, who got it, when it was accepted, and when the first reply went out. Leads that bounced between agents stand out, and so do agents who accept quickly but never follow up.
+
+## Edge cases we handle
+
+**Agent on leave.** An on-duty column in the sheet takes them out of the rotation for the day.
+
+**Returning buyer.** The duplicate check sends them to the agent they already know, so they are not called twice by two people.
+
+**Buyer says stop.** A Stop reply marks the row and blocks every automated message to that number. The agent can still call if the buyer wants.
+
+**Manual override.** A team lead can change the assigned agent in the sheet at any time. The new agent is alerted and the change is logged.
+
+**After hours.** Leads at night get the instant reply with the time the office opens, and the morning list shows who owns each overnight lead.
+
+## Why this matters in real estate
+
+Buyers enquire on several listings at once and usually go with the first agent who replies with something useful. Speed is where most agencies lose. In a US secret-shopper test, 47% of online property enquiries were never answered <Source id="1"/>. A 2026 study of more than two thousand enquiries found about 68% of web enquiries had no reply within 24 hours <Source id="2"/>. Fair routing also keeps good agents: when leads are shared by rules everyone can see, nobody argues about who got the better ones.
+
+Every message in this flow goes to someone who enquired. Dubai's regulator has said that unsolicited telemarketing by SMS, calls and WhatsApp is a violation, with fines of up to AED 50,000 <Source id="3"/>, so we never build list blasts.
+
+## What it connects to
+
+The routing rules, the agent list and the on-duty column all sit in tabs of the same Google Sheet, so a team lead can adjust them in a minute. If you use a CRM with an API, each lead is created there too, with the assigned agent, and replies and reassignments are written back. The same lead data feeds the owner's daily scorecard: leads by source and agent, typical first-reply time and follow-ups due. Later, viewings booked from these leads can flow straight into our viewing reminders, and buyers who opted in to alerts can be matched to new listings in their area and budget, so an old enquiry is not wasted.
+
+## Getting started
+
+We start with the free lead-leak audit. We count where your leads come from today and how long they wait, agree the routing rules with your team lead, connect each source, write the reply and follow-up templates with you and get them approved. Then we run it with your agents for two weeks and report reply times per agent and per source.
+
+<CTA to="audit" />
