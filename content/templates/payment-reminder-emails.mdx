@@ -1,0 +1,55 @@
+---
+title: "Payment and fee reminder emails"
+seoTitle: "Payment Reminder Emails from Google Sheets, Free"
+description: "Polite reminder emails before, on and after each due date, sent every morning from a Google Sheet, stopping once you tick Paid."
+primaryKeyword: "payment reminder email automation"
+secondaryKeywords: ["fee reminder email google sheets", "invoice reminder apps script"]
+ogHeadline: "Payment reminders on autopilot"
+answer: "This free Apps Script sends polite payment reminder emails from a Google Sheet before, on and after each due date. It runs every morning, writes the date of the last reminder in the row and stops as soon as you tick Paid. It suits coaching classes, gyms, landlords and freelancers."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: apps-script
+category: payments
+needs: ["Google account", "Google Sheets", "Gmail"]
+setupMinutes: 10
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: google-sheets-automation
+related: ["mail-merge-from-sheet", "lead-follow-up-reminders"]
+---
+
+## What you need
+
+- A Google account (free Gmail or Google Workspace)
+- Bound to a Google Sheet
+
+## Settings (`CONFIG` at the top of `Code.gs`)
+
+| Setting | What it does | Default |
+|---|---|---|
+| `BUSINESS_NAME` | Sender name and sign-off | Your Business Name |
+| `CURRENCY` | Shown before the amount | ₹ |
+| `REMIND_DAYS_BEFORE` | First reminder, days before due | 3 |
+| `REMIND_EVERY_DAYS_AFTER` | Gap between overdue reminders | 3 |
+| `MAX_REMINDERS_AFTER_DUE` | How many overdue reminders at most | 4 |
+| `SEND_HOUR` | Hour of the day (24h, script time zone) | 9 |
+| `PAYMENT_DETAILS` | How to pay, added to every email | UPI / bank line |
+
+## Setup
+
+1. Create a Google Sheet. **Extensions → Apps Script**, paste `Code.gs`, change `CONFIG`, **Save**.
+2. Reload the sheet. Click **Innovgeist → 1. Set up this sheet** and allow permissions. A `Payments` tab with columns and checkboxes is created, and the daily trigger is switched on.
+3. Add one row per payment: name, email, amount, due date, invoice number or note.
+4. Tick **Paid?** when money arrives. No more reminders go to that row.
+5. To check the wording, put your own email in a row due 3 days from today and click **Innovgeist → 2. Send due reminders now**.
+
+The first time, Google shows **"Google hasn't verified this app"**. That is normal for your own scripts: click **Advanced → Go to (project name) → Allow**. The script runs only inside your account; nothing is sent to Innovgeist.
+
+## Good to know
+
+- Set the script time zone in **Project Settings** (for India: Asia/Kolkata), or reminders go out at the wrong hour.
+- Each row gets at most one email a day. **Last reminder** and **Reminders sent** are filled in by the script.

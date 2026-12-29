@@ -1,0 +1,131 @@
+---
+title: "Membership and community automation: approvals, payments, events and renewals"
+seoTitle: "Membership and Community Automation"
+description: "Automate a membership community: applications reviewed in one click, welcome and payment links, member records, event invites, reminders and renewals."
+primaryKeyword: "membership management automation"
+secondaryKeywords: ["community management automation", "membership approval workflow", "airtable alternative for communities", "event invites and reminders automation", "membership renewal reminders"]
+answer: "Membership and community automation runs the admin around members: every application logged and sent to the team with Approve and Decline, a welcome and payment link for each approved member, one up-to-date member list, event invites and reminders, and renewal reminders before a plan ends. The team handles people and exceptions, not copy and paste."
+markets: [ae, in, uk, ca, us]
+published: 2026-12-27
+updated: 2026-12-27
+reviewEvery: 90d
+status: published
+ogHeadline: "Run the community, not the admin"
+video:
+  src: "/videos/membership-and-community-automation.mp4"
+  poster: "/videos/membership-and-community-automation.webp"
+  title: "Membership automation, step by step"
+  srcMobile: "/videos/membership-and-community-automation-m.mp4"
+  posterMobile: "/videos/membership-and-community-automation-m.webp"
+  durationSec: 37
+  transcript: "Silent animation. It opens with \"Membership automation: run the community, not the admin.\"\n\nStep 1, Applications: Every application reaches the team with Approve and Decline. Application (from your form) → Logged (in the member list) → Team alerted (one-tap decision). The message has Approve and Decline buttons.\n\nStep 2, Welcome: Approved members get a welcome and a payment link. Welcome email (with a payment link) → Payment received (razorpay or Stripe) → Member added (record marked paid).\n\nStep 3, Events: Invites, RSVPs and reminders before every event. Event created (thursday meet-up) → Invite sent (to opted-in members) → Reminder (day before the event).\n\nStep 4, Weekly summary: The team sees new members, payments and renewals. The weekly summary (to the team, Mondays) lists new applications, approved, payments received, event rsvps, renewals due. The figures are sample data.\n\nIt ends with \"Run the community, not the admin. Works with the sheet or Airtable base you already have.\" and \"Get a free audit at innovgeist.com\"."
+ogBefore: "Applications lost in a base"
+problem: "Communities, clubs, associations and membership studios start on a form and a spreadsheet or Airtable base. As members grow, applications wait in a view nobody checks, welcome emails and invites go out by copy and paste, and nobody is sure who has paid or whose plan ends this month."
+industries: [salons-spas, schools]
+relatedUseCases: [google-sheets-automation, appointment-reminders, whatsapp-automation]
+workflow:
+  - trigger: "Membership application submitted on your form"
+  - action: "Application logged and the team alerted with Approve and Decline"
+  - action: "Approved member gets a welcome email with the payment link"
+  - action: "Payment confirmed and the member record updated"
+  - action: "Event invites and reminders before each event"
+  - action: "Renewal reminder before the plan ends"
+stack: ["Google Forms", "Google Sheets", "Airtable", "Razorpay", "Stripe", "Gmail", "WhatsApp Business API", "n8n"]
+ogThread:
+  message: "Your membership renews next week. Renew in one tap?"
+  reply: "Done, renewed. See you at Thursday's meet-up!"
+  log: ["Renewal reminder sent", "Payment received"]
+  buyer: "Meera"
+  agent: "Membership team"
+  interest: "Annual membership"
+demo:
+  contact: "The Circle Club"
+  side: "Meanwhile, for the team"
+  steps:
+    - { log: "New application from Meera logged", at: "10:05" }
+    - { log: "Team tapped Approve in the alert", at: "11:30" }
+    - { biz: "Welcome to The Circle Club, Meera! Here's your link to complete your annual membership.", buttons: ["Pay now"], at: "11:30" }
+    - { them: "Pay now", at: "11:42" }
+    - { log: "Payment received, record marked paid", at: "11:43" }
+    - { biz: "You're invited: our Thursday meet-up at 7 pm. Will you join us?", buttons: ["I'm in", "Can't make it"], at: "Mon" }
+    - { them: "I'm in", at: "Mon" }
+    - { log: "RSVP saved, reminder set for Wednesday", at: "Mon" }
+whatYouGet:
+  - "An application form that feeds one member list in Google Sheets or Airtable"
+  - "An email or WhatsApp alert to the team for each application, with Approve and Decline links"
+  - "A welcome message and payment link sent the moment someone is approved, with payment status updated automatically"
+  - "Event invites, RSVPs and reminders sent to the right members"
+  - "Renewal reminders before each plan ends, and a list of lapsed members for the team"
+  - "A weekly summary: new applications, approvals, payments, renewals due and event RSVPs"
+measuredBy:
+  - "Time from application to decision"
+  - "Approved members who complete payment"
+  - "Renewals completed before the plan ends"
+  - "Event RSVPs and attendance, from your own records"
+faqs:
+  - q: "What is membership automation?"
+    a: "It is the set of workflows that move a member from application to approval, payment, events and renewal without anyone copying details between tools. The team still decides who joins and handles exceptions; the automation sends the messages, updates the member list and flags anything that needs a person."
+  - q: "Can it work with the Airtable base or sheet we already have?"
+    a: "Yes. We usually keep your existing base or sheet as the member list, so nothing has to be moved on day one. If the base has become hard to manage, we can move it into a cleaner sheet or a small app later, as we did for Commons by Whiskora."
+  - q: "How do members pay?"
+    a: "Through a payment link from your own Razorpay or Stripe account, sent in the welcome message. When the payment succeeds, the member record is marked as paid automatically, and anyone who has not paid after a few days gets one polite reminder."
+  - q: "Are event invites and reminders sent on WhatsApp or email?"
+    a: "Either, depending on what your members use. Email works for everyone. WhatsApp uses approved templates on Meta's official API and only goes to members who joined and agreed to messages, with a way to opt out on every message."
+  - q: "Who owns the member data?"
+    a: "You do. The form, the member list, the payment account and the messaging accounts are all set up in your own accounts. If you stop working with us, everything keeps running and stays with you."
+---
+
+## Why it matters
+
+A community is built on how members are treated in their first few days. When applications wait for a week or a welcome email never arrives, people lose interest before they have met anyone. The admin behind that first impression is repetitive, which is exactly what automation is good at.
+
+## How it works
+
+<Steps>
+
+<Step title="One form, one member list">
+
+Applications come in through your form and land in one sheet or base, with the date, answers and source.
+
+</Step>
+
+<Step title="Approve in one click">
+
+The team gets an alert with the applicant's answers and Approve and Decline links. Their choice updates the record.
+
+</Step>
+
+<Step title="Welcome and payment">
+
+Approved members get a welcome message with a payment link. Payment status updates on its own.
+
+</Step>
+
+<Step title="Events and reminders">
+
+Members get invites, can RSVP, and receive a reminder before each event. The team sees who is coming.
+
+</Step>
+
+<Step title="Renewals on time">
+
+Before a plan ends, the member gets a renewal reminder with a link. Lapsed members go on a list for a personal follow-up.
+
+</Step>
+
+</Steps>
+
+We built this pattern for Commons by Whiskora, a curated community for women, when it outgrew a hand-run Airtable base. [Read how we built it](/blog/building-commons-by-whiskora) or see the [Commons case study](/case-studies/commons-by-whiskora).
+
+## What it doesn't do
+
+It doesn't decide who joins, send promotions to people who never signed up, or reply to members on its own. Every message is in English, approved by you, and goes only to applicants and members.
+
+## Getting started
+
+1. **Free audit.** We look at how applications, payments, events and renewals run today.
+2. **Set up.** We connect your form, member list, payment account and email or WhatsApp.
+3. **Test with real applications.** Your team approves the first few and we adjust the messages.
+4. **Run and report.** We run and maintain it and send a weekly summary.
+
+<CTA to="audit" />

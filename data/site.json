@@ -1,0 +1,30 @@
+{
+  "name": "Innovgeist",
+  "legalName": "Innovgeist Technologies Private Limited",
+  "url": "https://innovgeist.com",
+  "tagline": "Every enquiry answered. Every follow-up done.",
+  "shortDescription": "Innovgeist builds done-for-you automation: instant WhatsApp replies, follow-ups and appointment reminders for businesses in the UAE, India and worldwide.",
+  "description": "Innovgeist is an automation company based in India. We build and run done-for-you automations that answer every customer enquiry, follow up on time, remind customers before appointments and send owners a weekly report, using the WhatsApp Business API, Google Sheets and n8n, Zapier or Make. We also build custom enterprise software, such as StayLearn (a hotel staff learning system), and publish free tools and templates for small businesses.",
+  "email": "hello@innovgeist.com",
+  "whatsapp": "+919305602733",
+  "foundingDate": "2024",
+  "address": {
+    "locality": "Lucknow",
+    "region": "Uttar Pradesh",
+    "country": "IN"
+  },
+  "areaServed": [
+    "AE",
+    "IN",
+    "GB",
+    "CA",
+    "US"
+  ],
+  "logo": "/images/logo-mark.svg",
+  "sameAs": [
+    "https://www.linkedin.com/company/innovgeist",
+    "https://www.instagram.com/innovgeist",
+    "https://github.com/Innovgeist"
+  ],
+  "indexNowKey": "e7f652460ff16bf042f5ef18997b1ab7"
+}

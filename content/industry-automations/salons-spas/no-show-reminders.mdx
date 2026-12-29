@@ -1,0 +1,101 @@
+---
+title: "Salon no-show reminders with Confirm, Reschedule and a waitlist for freed slots"
+seoTitle: "Salon No-Show Reminders with Confirm and Reschedule"
+description: "Salon booking reminders the day before and on the day, with Confirm and Reschedule buttons, unconfirmed clients flagged and freed slots offered to a waitlist."
+primaryKeyword: "salon no show reminders"
+secondaryKeywords: ["how to reduce no shows salon", "spa booking reminder", "salon appointment reminder", "salon waitlist"]
+answer: "Salon no-show reminders message every booked client the day before and on the morning of the appointment, with Confirm and Reschedule buttons. Confirmations are written back to your booking sheet, unconfirmed clients are flagged to the desk, and when someone reschedules the freed slot is offered to clients on your waitlist, so the chair is filled instead of lost."
+markets: [ae, in, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Confirmed chairs, freed slots refilled"
+ogBefore: "Empty chair, stylist paid anyway"
+industry: salons-spas
+category: "Bookings & enquiries"
+basedOn: appointment-reminders
+problem: "Clients forget bookings made a week ago or cancel the same morning, and the stylist or therapist is paid for an empty hour. Reminders depend on whoever is on the desk having time, and when a slot frees up nobody has time to ring round to fill it."
+workflow:
+  - trigger: "A booking is due tomorrow in your booking sheet or calendar"
+  - action: "Reminder to the client with Confirm and Reschedule"
+  - action: "Reply written back to the booking row"
+  - action: "Morning-of reminder and unconfirmed list to the desk"
+  - action: "Freed slot offered to matching waitlist clients"
+  - action: "First YES passed to the desk to confirm"
+stack: ["WhatsApp Business API", "Google Sheets", "Google Calendar", "n8n"]
+ogThread:
+  message: "Reminder: your root colour with Priya is tomorrow at 4pm."
+  reply: "Confirmed, thank you. Your booking is set and Priya will see you at 4pm."
+  log: ["Booking marked confirmed", "Desk list updated"]
+  buyer: "Aisha"
+  agent: "Front desk"
+  interest: "Root colour, 4pm"
+demo:
+  contact: "Glow Salon"
+  side: "Meanwhile, at the front desk"
+  steps:
+    - { log: "Tomorrow's 22 bookings read", at: "18:00" }
+    - { biz: "Hi Aisha, a reminder of your root colour with Priya tomorrow at 4pm.", buttons: ["Confirm", "Reschedule"], at: "18:01" }
+    - { them: "Confirm", at: "18:09" }
+    - { biz: "Thank you. Your booking is set and Priya will see you at 4pm.", at: "18:09" }
+    - { log: "Booking marked confirmed", at: "18:09" }
+    - { log: "Morning list: 3 clients unconfirmed", at: "09:00" }
+    - { log: "Freed 2pm slot offered to the waitlist", at: "11:20" }
+    - { log: "First YES passed to the desk", at: "11:26" }
+whatYouGet:
+  - "Reminder messages written with you and approved by Meta, with Confirm, Reschedule and Stop buttons"
+  - "A day-before and a morning-of reminder for every booking in your sheet or calendar"
+  - "Every confirmation, reschedule and opt-out written back to the booking row"
+  - "A morning list of unconfirmed bookings for the desk to call"
+  - "A waitlist sheet, and a message offering freed slots to clients who want that service and time"
+measuredBy:
+  - "Share of bookings confirmed before the day"
+  - "No-shows per week, before and after"
+  - "Freed slots refilled from the waitlist"
+faqs:
+  - q: "Does it read from our salon software?"
+    a: "It reads bookings from a Google Sheet or Google Calendar by default. If your salon software can export tomorrow's bookings or send new bookings to a webhook, we check during the free audit whether the reminders can read from it directly, so the desk doesn't enter anything twice."
+  - q: "What happens when a client taps Reschedule?"
+    a: "The desk is alerted with the client's name and booking, and the client gets a short reply saying the team will message with new times. At the same moment, the freed slot can be offered to waitlisted clients who want that service at that time."
+  - q: "Do you charge a deposit or a cancellation fee?"
+    a: "The reminders don't take payments on their own. If you already use a payment link for deposits, the reminder can include it, and late cancellations can be flagged to the desk so a person decides whether to apply your policy."
+  - q: "Can clients stop the reminders?"
+    a: "Yes. Every reminder carries a Stop button. A client who taps it is marked in the sheet and gets no more automated messages, and the desk can still contact them directly about their bookings."
+sources:
+  - { title: "1 in 3 clients have never considered the impact of cancelling, survey finds", url: "https://professionalbeauty.co.uk/beauty-appointment-cancellations-income-loss-survey", publisher: "Professional Beauty", date: "2026-02-09" }
+---
+
+## How it works
+
+Your bookings live in a Google Sheet or Google Calendar, or come in from your salon software as a daily export or a webhook. Each booking has the client's name, WhatsApp number, service, stylist or therapist, date and time.
+
+Every afternoon the workflow looks at tomorrow's bookings and sends each client a reminder from your salon's own WhatsApp number: the service, the time, who they are seeing and two buttons, Confirm and Reschedule. When the client taps one, the answer is written back to the booking row straight away. On the morning of the appointment, a second short reminder goes to clients who haven't confirmed, and the desk gets a list of who is still unconfirmed so they can call before the day fills up.
+
+## The waitlist that fills freed slots
+
+Most salons keep a mental waitlist: clients who wanted Saturday but took Tuesday, or regulars who said "call me if something opens". Here it becomes a sheet with the client, the service they want, the times that suit them and their agreement to be contacted.
+
+When a client taps Reschedule or cancels, the workflow looks for waitlisted clients who want that service at that time and sends the first few a message saying the slot is free and asking them to reply YES. The first YES is passed to the desk to confirm, and the others get a polite note that it has gone. Nobody rings round, and the chair is filled while there is still time to fill it.
+
+## What the client sees
+
+A friendly message from the salon they booked with, never a stream of offers. The reminder names the service and the stylist, which also cuts down on "which branch was it?" calls. Clients who want to move the booking tap Reschedule instead of simply not turning up, which is the behaviour you want.
+
+## What the desk sees
+
+The booking sheet shows who has confirmed, who has rescheduled and who hasn't answered. The desk starts the morning with a short list to call instead of the whole book. When the salon software is the source of the bookings, the confirmations can be shown in the sheet beside the export, so the software stays the place where bookings are made.
+
+## Edge cases we handle
+
+A booking made for today, after the day-before reminder ran, gets a single same-day reminder. Bookings the desk marks "no reminder", such as a staff member or a client who asked not to be messaged, are skipped. A client who taps Stop gets nothing more. If a client replies with a question instead of tapping a button, the desk is alerted with the message, because a person should answer it. Group and bridal bookings can send one reminder to the organiser rather than every guest.
+
+## Why this matters for salons and spas
+
+Cancellations and no-shows are the cost owners talk about most. A Fresha survey of more than 200 UK beauty businesses found that only 8% never get cancellations or no-shows, that businesses lose almost 7% of monthly revenue to cancellations, and that 62% of clients cancel with less than a day's notice <Source id="1"/>. The same survey found that 1 in 5 cancellations comes with under 12 hours to react <Source id="1"/>. Reminders turn silent no-shows into reschedules you hear about early, and the waitlist turns those reschedules into filled chairs.
+
+## Getting started
+
+We start with the free lead-leak audit: where your bookings live, how the desk confirms today and how many no-shows a typical week brings. Then we set up the booking and waitlist sheets, write the reminder messages with you, get them approved by Meta and run the first fortnight with your desk watching. After that we report confirmations, reschedules, no-shows and slots refilled. Reminders often pair with [lead follow-up automation](/use-cases/lead-follow-up-automation), so new enquiries become bookings in the first place. More automations for salons and spas are on the [salons and spas page](/automation/salons-spas).
+
+<CTA to="audit" />

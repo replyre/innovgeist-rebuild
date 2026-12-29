@@ -1,0 +1,58 @@
+---
+title: "Get a reminder an hour before every meeting"
+seoTitle: "n8n Meeting Reminder Email 1 Hour Before"
+description: "Checks your Google Calendar every five minutes and emails you a reminder about one hour before each meeting, with time, place and notes. Never twice."
+primaryKeyword: "n8n google calendar reminder"
+secondaryKeywords: ["google calendar reminder email", "n8n schedule trigger calendar"]
+ogHeadline: "Reminder before meetings"
+answer: "This free n8n workflow checks your Google Calendar every five minutes and emails you a reminder about an hour before each meeting, with the time, place and notes. It remembers which events it has already reminded you about, so you never get the same reminder twice."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: calendar
+needs: ["n8n", "Google Calendar", "Gmail"]
+setupMinutes: 10
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: appointment-reminders
+related: ["sheet-rows-to-calendar-events", "lead-follow-up-until-reply"]
+---
+
+## Who it's for
+
+Busy owners and sales people who miss calendar pop-ups, or who want reminders on a different channel.
+
+## What you need
+
+- An n8n account
+- A Google account (Calendar and Gmail)
+
+**Cost:** Free apart from your n8n plan. Checking every 5 minutes means many runs per day; on n8n Cloud make sure this fits your plan, or check every 15 minutes with a 60–75 minute window.
+
+## Setup
+
+1. Import `workflow.json` in n8n.
+2. Open **Meetings starting in 1 hour**, connect Google Calendar and choose the calendar.
+3. Open **Email me a reminder**, connect Gmail and replace `you@yourbusiness.com` with your address.
+4. In **Workflow settings** set your time zone.
+5. Save and switch to **Active**.
+
+## Test it
+
+Create a calendar event starting 62 minutes from now. Within 5 minutes you should get the reminder email. Wait another 5 minutes: you should not get a second one.
+
+## Common problems
+
+- **No reminder**: The event must start between 60 and 65 minutes after the check. Make sure the workflow is Active.
+- **Time shown is wrong**: Set the workflow time zone to match your calendar.
+- **Reminders for all-day events**: All-day events have no start time; add an IF node that skips items where `start.dateTime` is empty.
+
+## Make it yours
+
+- Remind 30 minutes before: change 60/65 to 30/35 in **Meetings starting in 1 hour**.
+- Send it on WhatsApp or Telegram by swapping the Gmail node.
+- Remind your client too: send a second email to the attendees (`$json.attendees`).

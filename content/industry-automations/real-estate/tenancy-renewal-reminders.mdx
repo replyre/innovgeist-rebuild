@@ -1,0 +1,105 @@
+---
+title: "Tenancy renewal reminders: notice dates, tenant decisions and registration on time"
+seoTitle: "Tenancy Renewal Reminders for Landlords and Agents"
+description: "Every tenancy's expiry in one register, with reminders to the agent and landlord before the notice deadline and a Renew or Leave question to the tenant."
+primaryKeyword: "tenancy renewal reminders"
+secondaryKeywords: ["lease renewal reminder", "rent increase notice dubai", "ejari renewal reminder", "property management automation"]
+answer: "Tenancy renewal reminders keep every lease in one Google Sheet and work back from each expiry date. The managing agent and landlord are reminded well before the notice deadline, the tenant is asked whether they plan to renew or leave with two buttons, the answer is logged, and once a renewal is agreed a task is created to update the contract and the tenancy registration."
+markets: [ae, in, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "No renewal deadline slips past again"
+ogBefore: "Lease end dates in a paper diary"
+industry: real-estate
+category: "Leasing & rent"
+basedOn: appointment-reminders
+problem: "Leasing desks and property managers track hundreds of lease end dates in diaries and spreadsheets. A missed notice deadline means the landlord can't change the rent for another year, tenants leave without warning, and registrations lapse."
+workflow:
+  - trigger: "Tenancy expiry date in your lease register"
+  - action: "Agent and landlord reminded ahead of the notice deadline"
+  - action: "Tenant asked Renew or Leave with buttons"
+  - action: "Answer logged and agent alerted"
+  - action: "Renewal task and calendar entry created"
+  - action: "Vacating units added to the listings pipeline"
+stack: ["Google Sheets", "Apps Script", "Google Calendar", "Gmail", "WhatsApp Business API"]
+demo:
+  contact: "Skyline Realty"
+  side: "Meanwhile, at the leasing desk"
+  steps:
+    - { log: "Lease for unit 1204 ends in 90 days", at: "09:00" }
+    - { log: "Agent and landlord reminded of the notice date", at: "09:00" }
+    - { biz: "Hi Mr Ali, your lease for unit 1204 ends on 30 April. Would you like to renew or move out?", buttons: ["Renew", "Leave"], at: "09:05" }
+    - { them: "Renew", at: "18:40" }
+    - { log: "Answer logged, agent alerted", at: "18:40" }
+    - { log: "Renewal task and calendar entry created", at: "18:40" }
+    - { biz: "Thank you. Our leasing team will share the renewal terms this week.", at: "18:40" }
+whatYouGet:
+  - "A lease register with unit, landlord, tenant, rent, start and end dates and notice period"
+  - "Reminders to the managing agent and landlord at the stages you choose before each deadline"
+  - "A Renew or Leave question to the tenant ahead of the notice date, with a Stop button"
+  - "Calendar entries for notice deadlines, renewal signing and registration renewal"
+  - "Units marked as leaving sent to the listings team early"
+  - "Every reminder and answer logged against the lease"
+measuredBy:
+  - "Renewals decided before the notice deadline"
+  - "Leases renewed versus vacated"
+  - "Days a vacated unit sits empty"
+faqs:
+  - q: "Does it decide the new rent?"
+    a: "No. The landlord and agent decide, using the official rental index where it applies. The register shows the current rent and the deadlines, and can hold the index figure the agent looks up, so the decision is made in time and recorded."
+  - q: "Who gets messages?"
+    a: "The managing agent and the landlord get reminders, and the tenant on the lease gets one Renew or Leave question with a Stop button. Nobody outside the tenancy is messaged. Landlords who prefer email get email."
+  - q: "Can it remind tenants about rent cheques too?"
+    a: "Yes. The same register can hold each post-dated cheque with its date and amount. The landlord or manager is reminded to deposit it, the tenant gets a polite note a few days before, and a bounced cheque raises an alert."
+  - q: "Does it register the tenancy for us?"
+    a: "No. Registration is done in the official system by the landlord or the agent, as today. The automation creates the task and the calendar reminder at the right time and records when it is done."
+sources:
+  - { title: "Clear up doubts about rent caps and notices", url: "https://gulfnews.com/business/property/clear-up-doubts-about-rent-caps-and-notices-1.1993788", publisher: "Gulf News", date: "2026-12-24" }
+  - { title: "Ejari renewal in Dubai: who pays, the tenant or the landlord", url: "https://gulfnews.com/ask-gulf-news/ejari-renewal-in-dubai-who-pays-the-tenant-or-the-landlord-1.500521694", publisher: "Gulf News", date: "2026-12-24" }
+---
+
+## How it works
+
+Every lease sits as a row in a lease register: unit, landlord, tenant, rent, start and end dates, notice period and the managing agent. Most property managers already have this in some form; we bring it into one fixed layout, or read it from your property management software if it exports.
+
+Every morning the register is checked against the dates. You choose the stages, for example four months, three and a half months and the final week before the notice deadline. At each stage the managing agent gets a reminder listing the leases that need a decision, and the landlord gets a short note asking whether they want to renew, change the rent or take the unit back.
+
+Ahead of the notice date, the tenant gets one message from your agency's number asking whether they plan to renew or leave, with Renew and Leave buttons and a Stop button. Their answer is written to the lease row and the agent is alerted.
+
+When a renewal is agreed, the agent gets a task and a calendar entry to update the contract and renew the tenancy registration. When a tenant is leaving, the unit is passed to the listings team early, so marketing can start before it is empty.
+
+## What the people involved see
+
+**Managing agents** see one morning list of leases needing action, sorted by deadline, instead of scanning a diary.
+
+**Landlords** get a clear, early question about their unit, and a record of what they decided and when.
+
+**Tenants** get one polite question with two buttons, well before anything is due. They are not chased repeatedly.
+
+## Why this matters in Dubai
+
+Dates decide money in leasing. In Dubai, a landlord who wants to raise the rent must give notice no less than 90 days before the tenancy ends, and increases are capped in tiers from 0% to 20% depending on how far the rent is below the index <Source id="1"/>. Miss the date and the landlord waits another year. Tenancy registration through Ejari is the landlord's responsibility and must be renewed every year, and again whenever the rent, tenant or property details change <Source id="2"/>. A register that works back from every expiry turns these from memory tasks into scheduled ones.
+
+## Edge cases we handle
+
+**Tenant already decided.** If the agent records the decision first, the tenant question is skipped.
+
+**Early termination.** Marking a lease as ending early cancels the remaining reminders and passes the unit to listings.
+
+**Landlord abroad.** Reminders go by email, WhatsApp or both, in English, to whatever contact the landlord prefers.
+
+**Opt-out.** A Stop tap ends automated messages to that tenant; the agent sees it and follows up personally.
+
+**Staff override.** Any reminder can be paused for a single lease from the sheet.
+
+## What it connects to
+
+The lease register can be a Google Sheet or an export from your property management software, refreshed on a schedule. Rent cheques, security deposits and maintenance requests can run from the same register: tenants report a problem through a form with photos, the request goes to the right contractor, and the tenant is told when it is booked and closed. Leases ending without renewal pass to the listing register, and renewed leases can generate the updated contract from a Google Docs template for a person to check. Landlords can get a monthly statement of rent received and work done on their units, produced from the same sheet and emailed on a set day.
+
+## Getting started
+
+We start with the free lead-leak audit, which for leasing desks includes a look at the lease register. We bring your leases into the register, agree the reminder stages and wording with you, get the tenant template approved and run the next renewal cycle with your team. Then we report how many decisions were made before the notice deadline.
+
+<CTA to="audit" />

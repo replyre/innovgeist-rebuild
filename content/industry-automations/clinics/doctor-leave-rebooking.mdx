@@ -1,0 +1,104 @@
+---
+title: "Doctor leave and shift swaps: affected patients rebooked, rota updated"
+seoTitle: "Doctor Leave Rebooking and Rota Automation for Clinics"
+description: "Leave and swap requests approved with one tap, the shared calendar updated, every affected patient offered a new time and the desk given a clear rebooking list."
+primaryKeyword: "doctor leave rebooking"
+secondaryKeywords: ["clinic staff rota automation", "doctor shift swap", "reschedule patients when doctor is sick", "clinic roster management"]
+answer: "Doctor leave rebooking turns a leave or shift-swap request into one approved change: the manager approves with one tap, the shared calendar updates, every patient booked with that doctor is listed, each gets a message offering to reschedule or see another doctor, and the desk gets a task list for anyone who hasn't answered. The weekly rota goes to the team automatically."
+markets: [ae, in, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Doctor away, patients rebooked fast"
+ogBefore: "Calling every patient by hand"
+industry: clinics
+category: "Staff & internal"
+problem: "When a doctor is off sick, on leave or swaps a shift, the desk has to find every affected appointment and call each patient one by one. Leave is agreed in a group chat, the rota is out of date, and some patients still turn up for a doctor who isn't there."
+workflow:
+  - trigger: "Doctor submits a leave or shift-swap request"
+  - action: "Manager approves or declines with one tap"
+  - action: "Shared calendar and rota updated"
+  - action: "Affected appointments listed for that doctor and time"
+  - action: "Each patient offered to reschedule or see another doctor"
+  - action: "Desk gets a task list for patients who haven't replied"
+stack: ["Google Forms", "Google Calendar", "Google Sheets", "n8n", "WhatsApp Business API"]
+demo:
+  contact: "Smile Dental Clinic"
+  side: "Meanwhile, at the front desk"
+  steps:
+    - { log: "Dr. Khan requested leave for Thursday", at: "09:10" }
+    - { log: "Manager approved with one tap", at: "09:14" }
+    - { log: "Rota and shared calendar updated", at: "09:14" }
+    - { log: "6 Thursday appointments found for Dr. Khan", at: "09:15" }
+    - { biz: "Hi Neha, Dr. Khan is away on Thursday. Would you like a new time, or to see Dr. Rao at 11:00 as planned?", buttons: ["New time", "See Dr. Rao"], at: "09:16" }
+    - { them: "See Dr. Rao", at: "09:31" }
+    - { biz: "Done. You're booked with Dr. Rao on Thursday at 11:00.", at: "09:31" }
+    - { log: "Desk task list: 2 patients haven't replied", at: "12:00" }
+whatYouGet:
+  - "A short leave and swap form for doctors and staff, from their phone"
+  - "One-tap approval for the manager on WhatsApp or email"
+  - "The shared clinic calendar and rota sheet updated on approval"
+  - "A list of affected appointments, from your clinic software export or booking sheet"
+  - "A reschedule message to each affected patient, with Reschedule, Another doctor and Stop buttons"
+  - "A desk task list of patients who haven't answered, and a weekly rota sent to the team"
+measuredBy:
+  - "Affected patients contacted within an hour of approval"
+  - "Patients who turned up for an absent doctor"
+  - "Desk time spent on rebooking, before and after"
+faqs:
+  - q: "What happens with same-day sick calls?"
+    a: "The doctor or manager submits the form as urgent. Approval is skipped if the manager submits it, the affected list is built at once, and patients booked later that day get the message first. The desk gets the list straight away so they can phone anyone booked in the next hour."
+  - q: "Does it move appointments in our clinic software?"
+    a: "It doesn't move them on its own. It finds the affected patients, messages them and gives the desk a clear list of who wants which option. The desk then rebooks in your clinic software, so the source of truth stays where it is."
+  - q: "What does the patient's message say?"
+    a: "That their appointment on that date needs to change because the doctor is unavailable, with buttons to reschedule, see another doctor at the same time where one is free, or stop messages. It gives no reason beyond the doctor being unavailable."
+  - q: "Can other staff use the form too?"
+    a: "Yes. Nurses, hygienists and desk staff can request leave and swaps through the same form. Only roles that have patient bookings trigger the patient messages; for everyone else it updates the rota and tells the manager."
+sources:
+  - { title: "Stabilized but not solved: staff turnover in 2026", url: "https://www.mgma.com/mgma-stat/stabilized-but-not-solved-staff-turnover-in-2026", publisher: "MGMA", date: "2026-05-01" }
+---
+
+## How it works
+
+Leave and shift swaps start with one short form that any doctor or staff member can fill on their phone: who, which dates or sessions, the reason category, and for a swap, who is covering. The form takes under a minute and replaces the message in the team group that gets buried.
+
+The clinic manager gets the request on WhatsApp or email with Approve and Decline buttons. On approval, three things happen at once. The shared clinic calendar is updated, the rota sheet changes, and the workflow pulls the list of appointments booked with that doctor in that window, from your clinic software export or booking sheet.
+
+Each affected patient gets a short message from your clinic's WhatsApp number: their appointment needs to change because the doctor is unavailable. They can tap Reschedule, Another doctor (when someone else has free time in that session) or Stop. Every tap goes to the desk as a task, grouped so the desk can work through them in one sitting. Patients who don't reply within a few hours go on a call list.
+
+Every Sunday evening the coming week's rota goes to the whole team, so nobody works from an old version.
+
+## What the people involved see
+
+The doctor fills one form and gets a confirmation when it is approved.
+
+The manager approves or declines with one tap and can see the rota for the week in one sheet.
+
+The desk gets a single rebooking list: who wants a new time, who is happy to see another doctor and who hasn't answered yet. They rebook in the clinic software as usual, without hunting for affected patients.
+
+The patient hears early, from the clinic, with a simple choice, instead of finding out at the counter.
+
+## Edge cases we handle
+
+- **Same-day sickness:** an urgent flag skips approval when the manager submits it, and patients booked soonest are messaged first.
+- **Partial days:** a late start or early finish only affects appointments in that window.
+- **Swaps with cover:** if another doctor covers the same session, patients can be told who they will see instead, with an option to reschedule.
+- **Reminders already sent:** the normal [appointment reminder](/automation/clinics/appointment-reminders-and-waitlist) for those slots is cancelled, so patients don't get a reminder and a rebooking message for the same visit.
+- **Opt-outs:** patients who tapped Stop on earlier messages go straight onto the call list.
+
+## Why this matters for clinics
+
+Rebooking after a doctor's absence is one of the most stressful jobs at a front desk, and it lands with no warning. The same desk is often short-handed: in a May 2026 MGMA poll, 29% of medical groups reported higher staff turnover than the year before, with front-desk and administrative roles among those most often named <Source id="1"/>.
+
+Turning leave into a structured request also fixes the internal side. The rota, the calendar and the bookings stop disagreeing, and the manager has a record of who was off and when, without scrolling back through a group chat.
+
+## What it works with
+
+The form can be a Google Form or a page in your staff app. The calendar is the shared Google Calendar many clinics already use for doctors' sessions, and the rota is a Google Sheet. Appointments come from your clinic software's export or webhook, or from the booking sheet the desk keeps. Messages go from your clinic's own WhatsApp number as templates approved by Meta, and only to patients who already have a booking with you.
+
+## Getting started
+
+We start with the free lead-leak audit: how leave is requested today, where the rota lives, and how appointments can be read from your clinic software. Then we set up the form, the approval step, the calendar and rota updates and the patient message, and run it the next time someone is away. Afterwards we report how fast affected patients were contacted and how many were rebooked.
+
+<CTA to="audit" />

@@ -1,0 +1,63 @@
+---
+title: "Contact form that sends each message to the right person"
+seoTitle: "n8n AI Contact Form Router: Sales, Support, Billing"
+description: "AI reads each contact form message, labels it Sales, Support, Billing or Other, emails the right person and logs it in a Google Sheet."
+primaryKeyword: "n8n contact form classifier"
+secondaryKeywords: ["ai email routing", "n8n text classifier"]
+ogHeadline: "Messages to the right person"
+answer: "This free n8n workflow reads each contact form message with OpenAI, labels it Sales, Support, Billing or Other, emails it to the right person and logs it in a Google Sheet. Customers reach the right team first time, and you get one sheet of every message by topic."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: support
+needs: ["n8n", "Gmail", "Google Sheets", "OpenAI API"]
+setupMinutes: 20
+difficulty: medium
+license: "MIT"
+credit: "Innovgeist"
+related: ["contact-form-to-sheet-and-email", "score-leads-with-ai"]
+---
+
+## Who it's for
+
+Businesses where enquiries, complaints and payment questions all arrive in one place and get lost.
+
+## What you need
+
+- An n8n account
+- A Google account (Gmail and Sheets)
+- An OpenAI API key
+
+**Cost:** OpenAI charges per use (gpt-4o-mini, low cost). Check OpenAI's pricing page.
+
+## Google Sheet layout
+
+Row 1 headings: `Date`, `Topic`, `Name`, `Email`, `Message`.
+
+## Setup
+
+1. Import `workflow.json` in n8n.
+2. Open **OpenAI** and add your API key credential.
+3. Open each of the four email nodes, connect Gmail and change the placeholder addresses (`sales@yourbusiness.com` etc.) to real ones. One person can receive all four.
+4. Create the Sheet, then open **Log to Sheet**, connect Google Sheets, paste the link and choose the tab.
+5. Optional: edit the topic descriptions in **Sort by topic** to fit your business.
+6. Save, switch to **Active** and share the form's Production URL.
+
+## Test it
+
+Submit three test messages: 'What is the price of X?', 'My order arrived damaged', 'Please send my invoice'. Each should go to the matching address and appear in the Sheet with the right topic.
+
+## Common problems
+
+- **Messages go to the wrong team**: Make the descriptions in **Sort by topic** clearer, with example words your customers use.
+- **Topic column shows a strange name**: Keep the email node names as *Email Sales team* etc.; the Topic is read from them.
+- **OpenAI error**: Check the API key and billing credit.
+
+## Make it yours
+
+- Add a topic (e.g. *Careers*): add a category in **Sort by topic**, then a new email node on its output connected to **Log to Sheet**.
+- Send a WhatsApp alert for Sales messages by adding a WhatsApp node after **Email Sales team**.
+- Use your website form instead by replacing **Contact form** with a Webhook node.

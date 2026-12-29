@@ -1,0 +1,51 @@
+---
+title: "Log Gmail emails to a Google Sheet"
+seoTitle: "Log Gmail Emails to Google Sheets Automatically"
+description: "Every hour, copy emails that match a Gmail search (a label, a sender, a subject word) into a Google Sheet with a link back to each email."
+primaryKeyword: "gmail to google sheets"
+secondaryKeywords: ["export gmail to google sheets", "gmail log apps script"]
+ogHeadline: "Gmail into a Sheet"
+answer: "This free Apps Script copies emails that match a Gmail search, such as a label, a sender or a word in the subject, into a Google Sheet every hour. Each row has the date, sender, subject and a link back to the email, and the same email is never logged twice."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: apps-script
+category: email
+needs: ["Google account", "Gmail", "Google Sheets"]
+setupMinutes: 5
+difficulty: easy
+license: "MIT"
+credit: "Amit Agarwal (labnol/code), modified by Innovgeist"
+sourceUrl: "https://github.com/labnol/code/tree/main/google-apps-script/gmail-spam/code.js"
+leadsTo: google-sheets-automation
+related: ["gmail-attachments-to-drive", "auto-reply-outside-hours"]
+---
+
+## What you need
+
+- A Google account (free Gmail or Google Workspace)
+- Bound to a Google Sheet
+
+## Settings (`CONFIG` at the top of `Code.gs`)
+
+| Setting | What it does | Default |
+|---|---|---|
+| `SEARCH_QUERY` | Any Gmail search, e.g. `from:orders@shop.com` or `subject:enquiry` | label:Invoices |
+| `SHEET_NAME` | Tab name | Email log |
+| `HOURS_BACK_ON_FIRST_RUN` | How far back the first run looks | 72 |
+| `MAX_THREADS_PER_RUN` | Safety limit per run | 50 |
+
+## Setup
+
+1. Test your search in the Gmail search box first, so you know it finds the right emails.
+2. Create a Google Sheet. **Extensions → Apps Script**, paste `Code.gs`, put your search in `SEARCH_QUERY`, **Save**.
+3. Reload the sheet. Click **Innovgeist → 1. Set up**. Allow permissions. Matching emails from the last 72 hours appear, and the hourly trigger is on.
+
+The first time, Google shows **"Google hasn't verified this app"**. That is normal for your own scripts: click **Advanced → Go to (project name) → Allow**. The script runs only inside your account; nothing is sent to Innovgeist.
+
+## Good to know
+
+- Each email is logged once, even if a thread gets new replies (only the new message is added).
+- Click **Gmail link** to open the email. It works for the Gmail account that ran the script.

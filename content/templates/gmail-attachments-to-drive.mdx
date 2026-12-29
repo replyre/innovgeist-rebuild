@@ -1,0 +1,51 @@
+---
+title: "Save Gmail attachments to Google Drive"
+seoTitle: "Save Gmail Attachments to Google Drive Automatically"
+description: "Automatically save bills, invoices and statements from Gmail into a Drive folder, one sub-folder per month, with clear file names."
+primaryKeyword: "save gmail attachments to google drive"
+secondaryKeywords: ["gmail attachments to drive script", "auto save email attachments"]
+ogHeadline: "Attachments saved to Drive"
+answer: "This free Apps Script saves attachments from emails that match a Gmail search, such as bills, invoices and bank statements, into a Google Drive folder every hour. Files go into one sub-folder per month with clear names, and processed emails get a label so nothing is saved twice."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: apps-script
+category: files
+needs: ["Google account", "Gmail", "Google Drive"]
+setupMinutes: 5
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+related: ["gmail-to-sheet-log", "daily-sheet-backup"]
+---
+
+## What you need
+
+- A Google account (free Gmail or Google Workspace)
+- Standalone script (script.google.com)
+
+## Settings (`CONFIG` at the top of `Code.gs`)
+
+| Setting | What it does | Default |
+|---|---|---|
+| `SEARCH_QUERY` | Which emails to save from (Gmail search) | has:attachment (invoice OR bill OR receipt) |
+| `DRIVE_FOLDER_NAME` | Main Drive folder | Email attachments |
+| `MONTH_SUBFOLDERS` | One folder per month | true |
+| `PROCESSED_LABEL` | Gmail label added after saving | Saved to Drive |
+| `FILE_TYPES` | Extensions to keep (empty = all) | pdf, jpg, png, xlsx, … |
+| `MIN_SIZE_KB` | Skip tiny files like logos | 5 |
+
+## Setup
+
+1. Go to [script.google.com](https://script.google.com) → **New project**. Paste `Code.gs`, change `CONFIG`, **Save**.
+2. Choose `setup` in the function list and click **Run**. Allow permissions.
+3. Saved files appear in `Email attachments / yyyy-MM` named `date - sender - original name`.
+
+The first time, Google shows **"Google hasn't verified this app"**. That is normal for your own scripts: click **Advanced → Go to (project name) → Allow**. The script runs only inside your account; nothing is sent to Innovgeist.
+
+## Good to know
+
+- The script labels each email it has handled, so nothing is saved twice. Remove the label from an email to save it again.
+- The first run handles 30 threads; older emails are picked up in later hourly runs.

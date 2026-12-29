@@ -1,0 +1,85 @@
+---
+title: "Salon commission statements: stylist incentives worked out from the service log"
+seoTitle: "Salon Commission Calculation and Stylist Statements"
+description: "Each stylist's service and retail commission worked out from the daily log, a weekly running total by email and a month-end statement plus payroll sheet."
+primaryKeyword: "salon commission calculation"
+secondaryKeywords: ["stylist commission sheet", "salon incentive calculation", "spa therapist commission", "salon payroll sheet"]
+answer: "Salon commission automation reads every service and retail sale from your daily log or software export, applies each stylist's own commission and target rules, and emails each stylist a weekly running total and a month-end statement listing every service. The owner gets a payroll sheet with commission per person. It ends month-end arguments because everyone sees the same numbers all month."
+markets: [in, ae, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Commission everyone agrees on"
+ogBefore: "Month-end commission arguments"
+industry: salons-spas
+category: "Staff & payroll"
+basedOn: google-sheets-automation
+problem: "Commissions and incentives are worked out at month end from bills, notebooks and memory. Services get missed, retail sales are credited to the wrong person and every payroll brings an argument that costs the owner a day and the team's trust."
+workflow:
+  - trigger: "The day's services and retail sales reach the log"
+  - action: "Each line matched to a stylist and their commission rules"
+  - action: "Running totals updated in the commission sheet"
+  - action: "Weekly running total emailed to each stylist"
+  - action: "Month-end statement to each stylist and payroll sheet to the owner"
+stack: ["Google Sheets", "Apps Script", "Google Forms", "Gmail"]
+demo:
+  contact: "Glow Salon · Payroll"
+  side: "Meanwhile, in the commission sheet"
+  steps:
+    - { log: "Today's 46 services and 9 retail sales logged", at: "21:00" }
+    - { log: "Each line matched to a stylist's rules", at: "21:01" }
+    - { log: "Running totals updated", at: "21:01" }
+    - { biz: "Hi Priya, your week so far: 31 services, ₹42,600 in service sales. Commission to date: ₹4,260.", at: "21:05" }
+    - { them: "Thanks! Retail bonus comes at month end?", at: "21:20" }
+    - { log: "Month end: 8 statements and payroll sheet sent", at: "31 Mar" }
+whatYouGet:
+  - "A rules sheet with each stylist's commission rates on services and retail, targets and slabs"
+  - "A daily log built from your software export or a short checkout form"
+  - "A weekly email to each stylist with their running total and services so far"
+  - "A month-end statement per stylist listing every service and sale behind the number"
+  - "A payroll sheet for the owner with commission per person and a dispute column"
+measuredBy:
+  - "Commission disputes per month"
+  - "Hours the owner spends on month-end commission"
+  - "Statements sent on time"
+faqs:
+  - q: "Do you run our payroll?"
+    a: "No. We calculate commission and incentives from your rules, send statements and give you a payroll sheet. Salaries, statutory deductions and filings such as PF and ESI in India, WPS in the UAE or PAYE in the UK stay with your accountant or payroll provider."
+  - q: "Our commission rules are complicated. Can it handle them?"
+    a: "Usually, yes. Different rates per service category, retail versus services, monthly targets, slab rates above a target, product cost deductions and shared services split between two staff can all be written into the rules sheet. If a rule can be written down, it can be calculated."
+  - q: "What if a stylist disagrees with their statement?"
+    a: "Every number has the services behind it, so the stylist can point to the exact line. Disputes go into a column on the payroll sheet, the owner checks the bill and corrects it, and the statement is re-sent."
+  - q: "Can stylists see each other's commission?"
+    a: "No. Each stylist gets only their own email with their own services and total. The full sheet stays with the owner or whoever runs payroll, with sharing set in your own Google account."
+---
+
+## How it works
+
+Everything starts from a daily log of services and retail sales: the date, the bill number, the client, the service or product, the price and who did it. Most salon software can export this each day; if yours can't, the desk fills a short checkout form, which takes a few seconds per bill.
+
+A rules sheet holds each stylist's commission: the rate on services, which may differ by category such as colour, cuts or treatments, the rate on retail, any monthly target, the slab rate above it and any deductions you use for product cost. Apps Script reads the day's log, matches each line to the right person and rule, and updates the running totals.
+
+Every Monday, each stylist gets an email with their total so far this month, how far they are from their target and the list of services behind it. At month end they get a statement, and the owner gets a payroll sheet with commission per person, ready for whoever runs salaries.
+
+## What the stylists see
+
+Their own numbers, every week, with the services listed. A stylist who thinks a service is missing says so on Tuesday, not on payday, and the desk can still find the bill. Weekly totals also motivate: seeing that a target is two colours away changes how a quiet Thursday is spent.
+
+## What the owner sees
+
+One payroll sheet instead of a weekend with a calculator. Any change to a rule, such as a new incentive for retail in December, is made in the rules sheet and applies from the date set. The history of every month stays in the sheet for later questions.
+
+## Edge cases we handle
+
+Services shared between two people, such as a colour by one stylist and a blow-dry by another, are split by your rule. Refunded or redone services are reversed. Discounts and package sessions can count at the price paid or at list price, as you decide. Staff who join or leave mid-month get a statement for the days worked. Trainees on a flat incentive are handled with their own rule.
+
+## Why this matters for salons and spas
+
+Hiring and keeping good stylists is one of the hardest parts of running a salon, and pay is where trust breaks down first. Indian salon owners commonly describe commission disputes, services that never got written down and attendance arguments before payroll. None of these are about the money as much as about not seeing the same numbers. A statement that lists every service, sent every week, takes the argument out of month end.
+
+## Getting started
+
+We start with the free lead-leak audit, then sit with you to write down your commission rules exactly as they work today, including the exceptions. We build the rules sheet and daily log, run one past month through it and compare the result with what you actually paid, so you can see any differences before it goes live. It runs on the same [Google Sheets automation](/use-cases/google-sheets-automation) base as your other salon sheets. More automations are on the [salons and spas page](/automation/salons-spas), including the [owner's daily report](/automation/salons-spas/owner-daily-report).
+
+<CTA to="audit" />

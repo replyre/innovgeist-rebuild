@@ -1,0 +1,145 @@
+---
+title: "Google Sheets automation: your forms, leads and reminders running from one sheet"
+seoTitle: "Google Sheets Automation with Apps Script, n8n & WhatsApp"
+description: "Google Sheets and Apps Script automation that fills your sheet from forms and ads, sends email and WhatsApp alerts, and drives reminders from its dates."
+primaryKeyword: "google sheets automation"
+secondaryKeywords: ["apps script google sheets", "how to automate google sheets", "google form to google sheet automation", "google sheets as database"]
+answer: "Google Sheets automation turns a sheet your team already uses into the centre of your routine work. Website and ad enquiries land in it automatically, each new row sends an email or WhatsApp alert, and dates in it trigger reminders and follow-ups. We build it with Apps Script inside the sheet, or with n8n, Zapier or Make when other apps are involved."
+markets: [ae, in, uk, ca, us]
+published: 2026-12-16
+updated: 2026-12-16
+reviewEvery: 90d
+status: published
+ogHeadline: "Let the sheet do the routine work"
+video:
+  src: "/videos/google-sheets-automation.mp4"
+  poster: "/videos/google-sheets-automation.webp"
+  title: "Google Sheets automation, step by step"
+  srcMobile: "/videos/google-sheets-automation-m.mp4"
+  posterMobile: "/videos/google-sheets-automation-m.webp"
+  durationSec: 37
+  transcript: "Silent animation. It opens with \"Google Sheets automation: let the sheet do the routine work.\"\n\nStep 1, New rows: Every form and ad enquiry lands in your sheet. Website form (or a Google Form) → New row (added automatically) → Email alert (to the right person).\n\nStep 2, Follow-ups: Status changes trigger follow-ups on their own. Status changed (quote sent) → 3 days later (no reply yet) → Follow-up (sent automatically).\n\nStep 3, Date reminders: Dates in the sheet become reminders. Renewal date (in a date column) → 7 days before (checked every morning) → Reminder (to the owner).\n\nStep 4, Weekly summary: A summary email builds itself every Monday. The weekly summary (emailed Monday 9 am) lists new rows, follow-ups sent, replies, reminders, overdue. The figures are sample data.\n\nIt ends with \"Let the sheet do the routine work. Apps Script inside your sheet, or n8n when more apps join in.\" and \"Get a free audit at innovgeist.com\"."
+ogBefore: "Copying data between apps by hand"
+problem: "Most small businesses already run on a spreadsheet, but someone still copies enquiries into it, checks it for new rows, and remembers to send reminders from it. The sheet holds the data; people do all the moving."
+industries: [real-estate, clinics, schools]
+relatedUseCases: [lead-follow-up-automation, appointment-reminders]
+tool: invoice-generator
+workflow:
+  - trigger: "A form is submitted or a row changes"
+  - action: "Row added to your Google Sheet"
+  - action: "Email or WhatsApp alert to your team"
+  - action: "Status and owner filled in"
+  - action: "Reminder or follow-up sent on the date in the sheet"
+stack: ["Google Sheets", "n8n", "Zapier", "Make", "WhatsApp Business API"]
+leadSources:
+  - { name: "Website forms", via: "Apps Script web app or a form webhook" }
+  - { name: "Facebook & Instagram lead ads", via: "Meta's lead ads API through n8n, Zapier or Make" }
+  - { name: "Google Ads lead forms", via: "Webhook from your Google Ads account" }
+  - { name: "Enquiry emails", via: "Read from your inbox and written to the sheet" }
+ogThread:
+  message: "New enquiry: Rohit, 3BHK in Whitefield, via website form"
+  reply: "Added to row 214, assigned to Kavya, WhatsApp alert sent."
+  log: ["Row 214 added", "Kavya alerted"]
+  buyer: "Rohit"
+  agent: "Kavya"
+  interest: "3BHK, Whitefield"
+demo:
+  contact: "Sharma Interiors"
+  side: "Meanwhile, in the sheet"
+  steps:
+    - { log: "Website enquiry added as a new row", at: "10:12" }
+    - { biz: "Hi Anil, thanks for your enquiry about a kitchen design. Our designer will call you today. When would you like to start?", buttons: ["This month", "Next month", "Just exploring"], at: "10:12" }
+    - { them: "This month", at: "10:15" }
+    - { log: "Status set to Hot, owner emailed", at: "10:15" }
+    - { log: "Quote sent, follow-up date set for Friday", at: "16:40" }
+    - { biz: "Hi Anil, just checking you got our kitchen quote. Any questions?", at: "11:00" }
+    - { them: "Yes, can we meet on Saturday?", at: "11:20" }
+    - { log: "Weekly summary emailed to the owner", at: "09:00" }
+whatYouGet:
+  - "Your enquiry forms writing straight to a Google Sheet, with the time and source of every row"
+  - "Email or WhatsApp alerts to the right person when a row is added or changes"
+  - "Owner, status and follow-up date columns your team can filter and sort"
+  - "Reminders and follow-ups sent from dates in the sheet"
+  - "Apps Script code or n8n, Zapier or Make workflows you own, with a short guide"
+  - "Monitoring and fixes when a form or sheet changes"
+measuredBy:
+  - "Enquiries reaching the sheet without manual copying"
+  - "Time from enquiry to alert"
+  - "Rows with an owner and a status"
+  - "Reminders and follow-ups sent on time"
+faqs:
+  - q: "Can Google Sheets be automated?"
+    a: "Yes. Apps Script, Google's built-in scripting, can add rows from a website form, send emails, run on a timer and react when a row changes. For connections to WhatsApp, ad platforms and other apps, we use n8n, Zapier or Make with the sheet in the middle."
+  - q: "Apps Script or n8n: which do you use?"
+    a: "Apps Script when everything happens inside Google: a form writing to a sheet and an email alert. n8n, Zapier or Make when other apps are involved, such as Meta lead ads or WhatsApp. Many setups use both, and the sheet looks the same to your team either way."
+  - q: "Can a Google Sheet be used as a database?"
+    a: "For a small business, often yes. A sheet can store enquiries, bookings or a product list, and an Apps Script web app protected by a secret key can let your website read from it and write to it. When volume grows past what a sheet handles comfortably, we tell you and plan a move."
+  - q: "Is our data safe in Google Sheets?"
+    a: "The sheet stays in your own Google account and you control who can open it. Scripts run under your account, web apps use a secret key, and we only ask for the access each workflow needs."
+  - q: "Do we need a CRM instead?"
+    a: "Not to start. A well-structured sheet with owner, status and date columns does what most small teams need from a CRM for a long time. If you already use a CRM, we check in the audit whether the same flows can write to it."
+  - q: "How much does Google Sheets automation cost?"
+    a: "Apps Script itself is free within Google's limits, and n8n can be self-hosted for free. You pay for WhatsApp messages if you send them, and our setup and monthly fee, which we quote after the free audit."
+sources:
+  - { title: "Apps Script overview", url: "https://developers.google.com/apps-script/overview", publisher: "Google for Developers", date: "2026-12-16" }
+---
+
+## What we automate in Google Sheets
+
+The sheet stays the one place your team looks. We automate the moving around it:
+
+- **Filling it.** Website forms, ad leads and enquiry emails become rows automatically, with the time and source.
+- **Telling people.** A new row, or a status change, sends an email or a WhatsApp alert to the person responsible.
+- **Keeping it tidy.** Owner, status and follow-up date columns are filled in or flagged, so nothing sits unassigned.
+- **Acting on dates.** A follow-up date or an appointment time in the sheet triggers the reminder or follow-up message.
+
+These are the same pieces behind our lead follow-up and appointment reminder flows, where the Google Sheet is the lead tracker.
+
+## How it works
+
+<Steps>
+
+<Step title="We map your sheet">
+
+We agree the columns with you: name, number, source, what they asked for, owner, status and dates. Your team keeps working in the sheet they know.
+
+</Step>
+
+<Step title="Forms and leads write to it">
+
+Website forms post to an Apps Script web app or a webhook, and ad leads and enquiry emails come in through n8n, Zapier or Make. Each becomes a new row.
+
+</Step>
+
+<Step title="New rows alert the right person">
+
+An email or WhatsApp alert goes to the owner of the row, or the whole team, within seconds.
+
+</Step>
+
+<Step title="Dates trigger messages">
+
+A scheduled run checks the dates in the sheet and sends reminders and follow-ups when they're due, then records what was sent.
+
+</Step>
+
+<Step title="You own it">
+
+The scripts and workflows sit in your accounts, with a short guide to what each one does.
+
+</Step>
+
+</Steps>
+
+## What it doesn't do
+
+It doesn't replace accounting or clinic software, scrape personal data or send messages to people who never contacted you. Automated messages are in English and written with you.
+
+## Getting started
+
+1. **Free audit.** We look at the sheets and forms you use today and where data is copied by hand.
+2. **Map and build.** We agree the columns, then build the scripts and workflows.
+3. **Test on real data.** Your team uses it for a week, and we adjust.
+4. **Run and report.** We maintain it and fix it when a form or app changes.
+
+<CTA to="audit" />

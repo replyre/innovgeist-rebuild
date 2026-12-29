@@ -1,0 +1,63 @@
+---
+title: "Contact form that saves to a Sheet and emails you"
+seoTitle: "n8n Contact Form to Google Sheets and Gmail Alert"
+description: "A ready contact form that saves each enquiry to Google Sheets and emails you instantly. Hit reply and you're answering the customer directly."
+primaryKeyword: "n8n contact form google sheets"
+secondaryKeywords: ["n8n form trigger", "contact form to google sheets"]
+ogHeadline: "Form to Sheet + email"
+answer: "This free n8n workflow gives you a ready contact form that saves each enquiry to Google Sheets and emails you the moment it arrives. The alert's reply-to is the customer, so pressing Reply answers them directly. It suits any business that wants a form without paying for a form tool."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: leads
+needs: ["n8n", "Google Sheets", "Gmail"]
+setupMinutes: 15
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: lead-follow-up-automation
+related: ["form-leads-to-whatsapp-alert", "contact-form-sorted-by-topic"]
+---
+
+## Who it's for
+
+Small businesses without a website form, or whose current form only sends to an inbox nobody checks.
+
+## What you need
+
+- An n8n account
+- A Google account for Sheets and Gmail
+
+**Cost:** Free apart from your n8n plan.
+
+## Google Sheet layout
+
+Row 1 headings: `Date`, `Name`, `Email`, `Phone`, `Message`.
+
+## Setup
+
+1. Import `workflow.json` in n8n (**Workflows → Import from file**).
+2. Create the Google Sheet with the headings above.
+3. Open **Save to Sheet**, connect Google Sheets, paste the Sheet link and choose the tab.
+4. Open **Email me the enquiry**, connect Gmail and replace `you@yourbusiness.com` with the address that should get alerts.
+5. Save and switch the workflow to **Active**.
+6. Open **Contact form**, copy the **Production URL** and put it on your website, Instagram bio or WhatsApp catalogue.
+
+## Test it
+
+Open the Production URL, fill the form with your own details and submit. Check the Sheet for the new row and your inbox for the alert.
+
+## Common problems
+
+- **Form says 'workflow not active'**: Switch the workflow to Active and use the Production URL, not the Test URL.
+- **Alert lands in spam**: Mark it as *Not spam* once. Gmail learns after that.
+- **Phone column empty**: Phone is optional on the form. Make it required in **Contact form** if you need it.
+
+## Make it yours
+
+- Add fields such as *Service needed* or *City* in **Contact form** and a matching column in the Sheet.
+- Send the alert to several people by separating addresses with commas.
+- Add a WhatsApp alert using the *Send every form lead to your WhatsApp* template.

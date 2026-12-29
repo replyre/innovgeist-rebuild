@@ -1,0 +1,16 @@
+import { ProductPage, productEntry } from "@/components/product/ProductPage";
+import { entryMetadata, slugParams } from "@/site/entry";
+
+export const dynamicParams = false;
+export const generateStaticParams = slugParams("products");
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props) {
+  const e = productEntry("products", (await params).slug);
+  return e ? entryMetadata(e) : {};
+}
+
+export default async function Page({ params }: Props) {
+  return <ProductPage e={productEntry("products", (await params).slug)} kicker="Product" />;
+}

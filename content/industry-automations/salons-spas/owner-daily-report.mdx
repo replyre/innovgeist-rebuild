@@ -1,0 +1,89 @@
+---
+title: "Salon owner's daily report: takings, bookings, no-shows and cash close every night"
+seoTitle: "Salon Daily Sales Report Sent to the Owner Every Night"
+description: "Every night the salon owner gets one message per branch: takings, services against retail, tomorrow's bookings, no-shows, new clients and any cash mismatch."
+primaryKeyword: "salon daily sales report"
+secondaryKeywords: ["salon daily cash report", "salon end of day report", "multi branch salon report", "salon cash reconciliation"]
+answer: "A salon owner's daily report sends one short summary per branch every night: takings, services against retail, tomorrow's bookings, no-shows, new clients, unanswered enquiries and whether the cash, UPI and card close matched the bills. It reads from your salon software export and a two-minute closing form, and a Monday email rolls up every branch for the week."
+markets: [in, ae, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Today's numbers, without calling the branch"
+ogBefore: "Calling the manager for numbers"
+industry: salons-spas
+category: "Money & reporting"
+basedOn: google-sheets-automation
+problem: "The owner finds out how the day went by calling the branch, and multi-branch figures arrive days late. Cash, UPI and card totals are matched against the bills only when someone has time, so a shortfall is noticed long after anyone remembers what happened."
+workflow:
+  - trigger: "The desk submits the closing form at the end of the day"
+  - action: "Counted cash, UPI and card compared with the day's bills"
+  - action: "Takings, bookings, no-shows and new clients pulled together"
+  - action: "Nightly summary per branch sent to the owner"
+  - action: "Mismatch alert if the close doesn't match"
+  - action: "Monday roll-up across branches by email"
+stack: ["Google Sheets", "Google Forms", "Apps Script", "n8n", "WhatsApp Business API", "Gmail", "AI"]
+demo:
+  contact: "Glow Salon · Reports"
+  side: "Meanwhile, at closing time"
+  steps:
+    - { log: "Desk submitted the closing form", at: "21:30" }
+    - { log: "Cash, UPI and card compared with 58 bills", at: "21:31" }
+    - { biz: "Tonight, Indiranagar: ₹86,400 takings, 58 bookings, 3 no-shows, 7 new clients. Cash close matches.", at: "21:32" }
+    - { log: "Koramangala close is ₹1,200 short", at: "21:40" }
+    - { biz: "Mismatch at Koramangala: counted cash is ₹1,200 less than billed.", buttons: ["Call the manager"], at: "21:40" }
+    - { them: "Found it, a refund wasn't entered. Fixed.", at: "21:58" }
+    - { log: "Monday roll-up for all branches by email", at: "09:00" }
+whatYouGet:
+  - "A closing form for each branch: cash counted, UPI total, card total, expenses paid from the till"
+  - "A daily sheet that pulls the bills from your software export or sales log and checks the close"
+  - "A nightly message to the owner per branch, on WhatsApp or email"
+  - "A same-night alert when the close doesn't match, with the difference and who closed"
+  - "A Monday email with every branch side by side and a short AI-written note on what changed"
+measuredBy:
+  - "Days the owner gets the numbers without calling"
+  - "Cash mismatches caught the same night"
+  - "Time spent on the weekly branch review"
+faqs:
+  - q: "Where do the numbers come from?"
+    a: "Takings, services and retail come from your salon software's daily export or a webhook if it offers one. Bookings and no-shows come from your booking sheet or software. The cash, UPI and card count comes from a short closing form the desk fills in. We check during the free audit what your software can send."
+  - q: "Does it replace our accountant?"
+    a: "No. It gives you the day's numbers and a clean history of every close, which makes your accountant's job and GST or VAT records easier. Accounting and tax filing stay with them."
+  - q: "What does the AI part do?"
+    a: "It writes two or three plain sentences on top of the Monday roll-up, such as which branch's retail dropped or where no-shows rose. The numbers themselves come straight from the sheet; the AI only summarises them."
+  - q: "Can managers see the report too?"
+    a: "Yes. Each branch manager can get their own branch's nightly summary, and only the owner gets the roll-up across all branches. Who sees what is set in one settings tab of the sheet, so you can change it any time."
+---
+
+## How it works
+
+At the end of the day the desk fills a short closing form for the branch: cash counted in the till, the UPI total from the payment app, the card total from the terminal and any expenses paid from cash. It takes about two minutes.
+
+The workflow then pulls the day's bills from your salon software export, or from a sales log if you don't use software, and checks the close: cash plus UPI plus card, less refunds, against what was billed. It adds the day's numbers from the booking sheet: appointments, no-shows, new clients, rebookings and any enquiries still unanswered.
+
+Shortly after closing, the owner gets one message per branch: today's takings split into services and retail, how that compares with the same day last week, tomorrow's bookings, no-shows, new clients, open enquiries and whether the close matched. If it didn't, the message says by how much and who closed, so the owner can ask the same evening while everyone still remembers.
+
+## The Monday roll-up
+
+Every Monday morning the owner gets one email with every branch side by side for the week: revenue, services against retail, average bill, new clients, rebook rate, no-shows and any cash mismatches. An AI step reads the numbers and writes a short note on what changed, so the owner knows where to look first.
+
+## What the desk and managers see
+
+A form instead of a notebook, and a close that is checked automatically rather than questioned a week later. Branch managers can get their own branch's summary, which helps them see their week the way the owner does.
+
+## Edge cases we handle
+
+A closing form that isn't submitted by a set time triggers a reminder to the branch and a note to the owner. Days the branch is closed are skipped. Refunds, gift card redemptions and package sessions are shown separately, so they don't look like missing cash. If the software export fails, the report says so instead of showing zeros. Small differences under a threshold you set can be logged without an alert.
+
+## Why this matters for salons and spas
+
+Salon money moves through several hands in a day: cash at the desk, UPI on a phone, card on a terminal, sometimes tips and product sales on top. Payment providers that work with Indian salons describe the same problem: without digital records, daily collections are hard to reconcile, and multiple staff handling cash leads to errors. Catching a mismatch on the night it happens is the difference between a quick question and a lasting doubt about someone on the team.
+
+For multi-branch owners the report is also about time. Instead of calling each manager, the numbers arrive on their own, in the same shape every day.
+
+## Getting started
+
+We start with the free lead-leak audit: how many branches you run, which salon software or billing you use and how the till is closed today. Then we build the closing form and the daily sheet, connect your software export, and run a fortnight of reports with you so the figures match what you see in your own books. It runs on the same [Google Sheets automation](/use-cases/google-sheets-automation) base as your other salon sheets. More automations are on the [salons and spas page](/automation/salons-spas), including [commission statements](/automation/salons-spas/commission-statements).
+
+<CTA to="audit" />

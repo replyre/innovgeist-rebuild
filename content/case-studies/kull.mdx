@@ -1,0 +1,50 @@
+---
+title: "Kull: five cloud vendors moved into one AWS setup with no downtime"
+seoTitle: "Kull: AWS Cloud Consolidation Case Study"
+description: "How Innovgeist moved Kull from five cloud vendors into one AWS setup with no downtime, cutting the cloud bill by 40% in the first full month."
+primaryKeyword: "aws consolidation case study"
+secondaryKeywords: ["cloud cost reduction", "aws migration no downtime", "multi vendor cloud consolidation"]
+answer: "Kull's stack was spread over five vendors: frontend hosting, a VPS backend, Cloudinary for media and an extra CDN, with five invoices and three deploy pipelines. Innovgeist mapped every request and billing line, then moved everything into one AWS setup while the site stayed live. The cloud bill fell 40% in the first full month."
+markets: [in]
+published: 2026-12-28
+updated: 2026-12-28
+reviewEvery: 180d
+status: published
+ogHeadline: "Five vendors, one AWS setup"
+client: "Kull"
+clientPermission: named
+permissionRef: "Client OK confirmed by Rahul Gupta, Dec 2026"
+sector: "Cloud infrastructure"
+logo: "/images/case-studies/kull-logo.webp"
+shot: { src: "/images/case-studies/kull.webp", alt: "Kull website home page: connecting communities, preserving heritage" }
+website: "https://www.kullapp.in"
+stack: ["AWS compute", "AWS storage", "AWS media delivery", "One deploy pipeline"]
+market: in
+results:
+  - { metric: "Monthly cloud bill", before: "-", after: "40% lower", unit: "", measuredHow: "First full month after the move, against the bill before" }
+  - { metric: "Vendors", before: 5, after: 1, unit: "", measuredHow: "Invoices before and after the move" }
+  - { metric: "Deploy pipelines", before: 3, after: 1, unit: "", measuredHow: "Pipelines in use before and after" }
+  - { metric: "Downtime during the move", before: "-", after: "None", unit: "", measuredHow: "Site monitored through the migration" }
+---
+
+## Where things stood
+
+Kull's stack had grown across several vendors over time: a hosting provider for the frontend, a separate VPS for the backend, Cloudinary for media and another CDN for static files.
+
+That meant five invoices, three deploy pipelines, and incidents where the first job was working out which vendor to contact. The team spent more effort on the seams between platforms than on the product.
+
+## What we did
+
+We mapped every request path, every vendor and every recurring billing line before touching any infrastructure. Then we designed one AWS setup that could take the whole stack: compute, storage, media and delivery.
+
+The migration was staged so live traffic never noticed the move happening underneath it.
+
+## What changed
+
+- The monthly cloud bill came down in the first full month after the move (see the results below).
+- The team now works from one console, one bill and one deploy pipeline.
+- There was no downtime during the migration.
+
+The work of keeping parallel platforms running is gone, and the setup has room to grow without adding complexity.
+
+For a different kind of move, see how we took [Juhi Choksi from offline to online](/case-studies/juhi-choksi).

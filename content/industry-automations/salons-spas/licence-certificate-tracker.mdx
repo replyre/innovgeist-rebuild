@@ -1,0 +1,90 @@
+---
+title: "Salon licence and certificate tracker: renewal reminders and an inspection-ready folder"
+seoTitle: "Salon Licence and Health Certificate Renewal Reminders"
+description: "Salon licences, staff health, training and fire certificates tracked in one sheet, with renewal reminders and one Drive folder ready for inspection."
+primaryKeyword: "salon licence renewal reminders"
+secondaryKeywords: ["salon health certificate renewal", "dubai salon inspection documents", "salon compliance checklist", "beauty salon licence tracking"]
+answer: "A salon licence and certificate tracker keeps every document an inspector can ask for in one Google Sheet: trade licence, staff health certificates, training certificates and the fire certificate, each with its expiry date and a scan in Google Drive. The owner is reminded well before anything expires, and the whole inspection pack is one shared folder."
+markets: [ae, in, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Nothing expires before you notice"
+ogBefore: "Expired health card at inspection"
+industry: salons-spas
+category: "Compliance & hygiene"
+basedOn: google-sheets-automation
+problem: "Licences, staff health certificates, training certificates and fire certificates each expire on their own date. They sit in a drawer or on someone's phone, and the first sign of a lapse is an inspector asking for a document the salon can't show."
+workflow:
+  - trigger: "A document's expiry date comes up in the register"
+  - action: "Reminder to the owner and manager well before expiry"
+  - action: "Second reminder closer to the date, then an overdue alert"
+  - action: "New scan uploaded by form and filed in Drive"
+  - action: "Register updated with the new expiry date"
+stack: ["Google Sheets", "Google Drive", "Google Forms", "Apps Script", "Gmail", "WhatsApp Business API"]
+demo:
+  contact: "Glow Salon · Admin"
+  side: "Meanwhile, in the document register"
+  steps:
+    - { log: "Trade licence expires in 60 days", at: "09:00" }
+    - { biz: "Reminder: the trade licence for Glow Salon, Indiranagar expires on 15 May. Please start the renewal.", at: "09:00" }
+    - { log: "Second reminder sent at 30 days", at: "09:00" }
+    - { them: "Renewed today, uploading the new copy.", at: "16:20" }
+    - { log: "New scan uploaded and filed in Drive", at: "16:25" }
+    - { log: "Register updated with the new expiry date", at: "16:25" }
+whatYouGet:
+  - "A document register: document, staff member or branch, issue date, expiry date and a Drive link"
+  - "Reminders to the owner and branch manager well before expiry, and again closer to the date"
+  - "An upload form that files each renewed document in the right staff or branch folder"
+  - "One Drive folder per branch that serves as the inspection pack"
+  - "A monthly email listing everything due in the next quarter"
+measuredBy:
+  - "Documents renewed before expiry"
+  - "Time to put the inspection pack together"
+  - "Lapsed documents found at inspection"
+faqs:
+  - q: "Which documents does it track?"
+    a: "Whatever your licensing authority asks for. In Dubai that includes the trade licence, a list of employees, professional health certificates for every service provider, training certificates and the Civil Defence fire certificate. Elsewhere it may be a local authority licence, insurance and product safety records. We set the list with you."
+  - q: "Do you renew the documents for us?"
+    a: "No. We remind you in good time and keep the records in order. The renewal itself, with the municipality, the health authority or your insurer, stays with you or your PRO."
+  - q: "Where are the scans stored?"
+    a: "In your own Google Drive, in a folder per branch and per staff member, shared only with the people you choose. Nothing is stored on our systems, and access can be removed by you at any time."
+  - q: "Can it track hygiene checklists too?"
+    a: "Yes. A short opening and closing checklist form with a photo can be added per branch, time-stamped in a sheet, with an alert to the manager if it hasn't been filled in by late morning."
+sources:
+  - { title: "Technical Guidelines for Compliance of Salons, Barbershops and Beauty Centers (DM-HSD-GU77-SBBCG2 V5)", url: "https://dmpmedia.dm.gov.ae/uploads/2021/05/DM-HSD-GU77-SBBCG2_Technical-Guidelines-for-Compliance-of-Salons-Barbershops-and-Beauty-Centers_V5.pdf", publisher: "Dubai Municipality", date: "2026-03-26" }
+  - { title: "Dubai ensures beauty meets safety in salons", url: "https://www.khaleejtimes.com/nation/dubai/dubai-ensures-beauty-meets-safety-in-salons", publisher: "Khaleej Times", date: "2018-08-31" }
+---
+
+## How it works
+
+Every document goes into one register: what it is, which branch or staff member it belongs to, when it was issued, when it expires and a link to the scan in Google Drive. We fill it with you from the documents you have today.
+
+The workflow checks the register every morning. Sixty days before a document expires, the owner and the branch manager get a reminder by email or WhatsApp naming the document and the person. Another reminder follows at thirty days and a last one a week before. If the date passes without a new document, the owner gets an overdue alert every few days until it is fixed.
+
+When a document is renewed, the manager uploads the new scan through a short form. It is filed in the right folder, named consistently, and the register updates the expiry date, so the reminders start again for the next cycle.
+
+## The inspection pack
+
+Each branch has one Drive folder holding the current version of every document, organised by type and by staff member. When an inspector visits, or a mall management or landlord asks for documents, the manager opens one folder instead of searching a drawer. Old versions are kept in an archive folder for the record.
+
+## Staff joining and leaving
+
+A new hire is added with a short form: name, role, start date and the documents they need. Missing documents show up as gaps in the register on day one. When someone leaves, their row is closed, so their certificates stop generating reminders and the staff list stays current, which inspectors also ask for.
+
+## Edge cases we handle
+
+Documents without an expiry date are tracked as present or missing. Where renewal takes weeks, such as a licence that needs a fresh inspection, the first reminder can be set earlier. Staff working across branches appear in each branch's pack. If a scan is unreadable or the wrong file, the manager can replace it through the same form.
+
+## Why this matters for salons and spas
+
+In Dubai the list is long and specific. The Municipality's technical guidelines for salons and beauty centres say owners must be able to present on request a business licence, an updated list of all employees, a valid professional health certificate for every service provider, professional and training certificates, the Civil Defence fire certificate and cleaning and disinfection records <Source id="1"/>. Dubai salon staff also need annual basic health and safety training, and hygiene is checked against a set checklist <Source id="2"/>.
+
+Each of those documents expires on its own schedule, and a salon with fifteen staff can have dozens of dates to watch. Missing one is rarely about carelessness; it's about nobody owning the calendar. A register with reminders gives it an owner.
+
+## Getting started
+
+We start with the free lead-leak audit, then go through the documents your licensing authority asks for and the ones you have today. We build the register and Drive folders, file your current scans, and set the reminders to go to the people who handle renewals. It runs on the same [Google Sheets automation](/use-cases/google-sheets-automation) base as your other salon sheets. More automations, including a daily hygiene checklist, are on the [salons and spas page](/automation/salons-spas), next to [no-show reminders](/automation/salons-spas/no-show-reminders).
+
+<CTA to="audit" />

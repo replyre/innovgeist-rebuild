@@ -1,0 +1,135 @@
+.root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card,
+.line,
+.item,
+.tick,
+.pending,
+.path,
+.out,
+.bar,
+.note {
+  transition-timing-function: var(--ease);
+}
+
+.root[data-state="wait"] .card {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.card {
+  transition: opacity 0.7s, transform 0.7s;
+  transition-delay: calc(var(--c) * 180ms);
+}
+
+.line {
+  transform-origin: left center;
+  transition: transform 1.4s 0.2s;
+}
+.root[data-state="wait"] .line {
+  transform: scaleX(0);
+}
+
+.dot {
+  position: relative;
+}
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--accent);
+  opacity: 0;
+}
+.root[data-state="in"] .dot::after {
+  animation: ping 1.1s var(--ease) both;
+  animation-delay: calc(var(--c) * 180ms + 350ms);
+}
+@keyframes ping {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3.2); }
+}
+
+.item {
+  transition: opacity 0.5s, transform 0.5s;
+  transition-delay: calc(var(--c) * 180ms + 300ms + var(--k) * 140ms);
+}
+.root[data-state="wait"] .item {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.tick {
+  display: inline-flex;
+  transition: opacity 0.35s, transform 0.35s;
+  transition-delay: calc(var(--c) * 180ms + 900ms + var(--k) * 450ms);
+}
+.pending {
+  transition: opacity 0.3s;
+  transition-delay: calc(var(--c) * 180ms + 900ms + var(--k) * 450ms);
+}
+.root[data-state="wait"] .tick {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.root[data-state="in"] .pending {
+  opacity: 0;
+}
+.swap {
+  display: grid;
+  justify-items: end;
+}
+.swap > * {
+  grid-area: 1 / 1;
+}
+
+.path {
+  stroke-dasharray: 60;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s;
+  transition-delay: calc(var(--c) * 180ms + 750ms);
+}
+.root[data-state="wait"] .path {
+  stroke-dashoffset: 60;
+}
+
+.out {
+  transition: opacity 0.5s, transform 0.5s;
+  transition-delay: calc(var(--c) * 180ms + 1300ms + var(--k) * 160ms);
+}
+.root[data-state="wait"] .out {
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.bar {
+  transform-origin: left center;
+  transition: transform 1.1s;
+  transition-delay: calc(var(--c) * 180ms + 500ms + var(--k) * 700ms);
+}
+.root[data-state="wait"] .bar {
+  transform: scaleX(0);
+}
+
+.note {
+  transition: opacity 0.5s;
+  transition-delay: calc(var(--c) * 180ms + 2000ms);
+}
+.root[data-state="wait"] .note {
+  opacity: 0;
+}
+
+.live {
+  animation: live 1.6s ease-in-out infinite;
+}
+@keyframes live {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

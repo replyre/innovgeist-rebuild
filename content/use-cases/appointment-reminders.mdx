@@ -1,0 +1,138 @@
+---
+title: "WhatsApp appointment reminders with Confirm, Reschedule and Stop buttons"
+seoTitle: "WhatsApp Appointment Reminders to Reduce No-Shows"
+description: "Automatic WhatsApp appointment reminders the day before and on the day, with Confirm and Reschedule buttons, sent from your own number and logged in a sheet."
+primaryKeyword: "appointment reminder"
+secondaryKeywords: ["whatsapp appointment reminder", "appointment reminder text", "how to reduce no shows", "automated appointment reminders"]
+answer: "Automated appointment reminders send each customer a WhatsApp message the day before and on the day of their booking, with buttons to confirm or reschedule. Reschedule requests alert your team at once, so the slot can be filled. Reminders come from your own business number on Meta's official API, every message has a Stop button, and each reply is logged in a Google Sheet."
+markets: [ae, in, uk, ca, us]
+published: 2026-12-16
+updated: 2026-12-16
+reviewEvery: 90d
+status: published
+ogHeadline: "Reminders that get a reply"
+video:
+  src: "/videos/appointment-reminders.mp4"
+  poster: "/videos/appointment-reminders.webp"
+  title: "Appointment reminders, step by step"
+  srcMobile: "/videos/appointment-reminders-m.mp4"
+  posterMobile: "/videos/appointment-reminders-m.webp"
+  durationSec: 37
+  transcript: "Silent animation. It opens with \"Appointment reminders: fewer no-shows, without a single call.\"\n\nStep 1, Scheduling: Every booking gets its reminders scheduled automatically. Booking made (calendar or software) → Added to sheet (name, time, number) → Reminders set (day before, same day).\n\nStep 2, Confirm: Customers confirm with one tap and the reply is logged. Reminder sent (from your number) → Reply logged (confirmed) → Ready (desk sees who's coming). The message has Confirm and Reschedule buttons.\n\nStep 3, Reschedule: A reschedule alerts your team so the slot can be filled. Can't make it (reschedule tapped) → Team alerted (straight away) → Slot refilled (from the waitlist).\n\nStep 4, Morning list: The desk starts the day knowing who is coming. The morning list (to the desk, 8 am) lists appointments, confirmed, rescheduled, no reply yet, opted out. The figures are sample data.\n\nIt ends with \"Reminders that get a reply. Meta's official WhatsApp API, with a Stop button on every message.\" and \"Get a free audit at innovgeist.com\"."
+ogBefore: "Empty slots, no warning"
+problem: "Customers book days or weeks ahead and forget. Reminder calls take hours of staff time and stop when the desk gets busy, so the first sign of a no-show is an empty chair, an empty viewing or an empty seat."
+industries: [clinics, real-estate, salons-spas, schools]
+relatedUseCases: [whatsapp-automation, lead-follow-up-automation]
+tool: whatsapp-link-generator
+workflow:
+  - trigger: "Appointment added to your Google Sheet"
+  - action: "Reminder the day before, with Confirm and Reschedule"
+  - action: "Reminder on the day"
+  - action: "Team alerted on a reschedule request"
+  - action: "Reply logged in the sheet"
+stack: ["WhatsApp Business API", "Google Sheets", "n8n", "Zapier", "Make"]
+ogThread:
+  message: "Reminder: your appointment is tomorrow at 11:00. Confirm?"
+  reply: "Confirmed, see you tomorrow."
+  log: ["Reminder sent", "Confirmed in sheet"]
+  buyer: "Arjun"
+  agent: "Front desk"
+  interest: "Tomorrow, 11:00"
+demo:
+  contact: "Glow Salon"
+  side: "Meanwhile, at the desk"
+  steps:
+    - { log: "Tomorrow's 26 bookings read from the sheet", at: "18:00" }
+    - { biz: "Hi Priya, a reminder of your hair colour appointment with Neha tomorrow at 4:00 pm at Glow Salon.", buttons: ["Confirm", "Reschedule", "Stop"], at: "18:01" }
+    - { them: "Confirm", at: "18:05" }
+    - { biz: "Thanks Priya, see you tomorrow at 4:00 pm.", at: "18:05" }
+    - { log: "Confirmed in the sheet", at: "18:05" }
+    - { log: "Ravi tapped Reschedule, desk alerted", at: "18:30" }
+    - { log: "Morning list: 2 bookings still unconfirmed", at: "08:00" }
+whatYouGet:
+  - "Reminder templates written with you and approved by Meta, with Confirm, Reschedule and Stop buttons"
+  - "A workflow on n8n, Zapier or Make that reads appointments from your Google Sheet and sends reminders on time"
+  - "An instant WhatsApp alert to your team when someone asks to reschedule"
+  - "Every reminder, confirmation, reschedule and opt-out logged in the sheet"
+  - "A weekly report on reminders sent, confirmed and rescheduled"
+  - "Monitoring and fixes when a template or sheet changes"
+measuredBy:
+  - "Reminders delivered and read"
+  - "Share of appointments confirmed in advance"
+  - "Reschedule requests caught before the slot"
+  - "No-shows before and after, from your own records"
+faqs:
+  - q: "Do appointment reminders reduce no-shows?"
+    a: "Yes, according to the strongest evidence available. A Cochrane review of randomised trials found attendance rose from 67.8% with no reminder to 78.6% with a text reminder, and text reminders worked as well as phone calls. We send the same kind of reminder on WhatsApp, with buttons that show you who is coming."
+  - q: "When should an appointment reminder be sent?"
+    a: "We usually send one the day before and one a few hours before the appointment. A meta-analysis of randomised trials found reminders worked whether they were sent 24, 48 or 72 hours ahead, so we set the timing with you around how far ahead people book."
+  - q: "What does a WhatsApp appointment reminder say?"
+    a: "Only what's needed: the customer's first name, your business name, the date, the time and the address, with Confirm, Reschedule and Stop buttons. It's written with you and approved by Meta as a utility template, which keeps it in the cheaper message category."
+  - q: "Where do the appointments come from?"
+    a: "From a Google Sheet that your team or your booking form fills in. If your booking or practice software can export appointments or send them to a webhook, we check during the audit whether the reminders can read from it directly."
+  - q: "What happens when someone taps Reschedule?"
+    a: "The sheet is updated and your team gets a WhatsApp alert straight away, so they can offer a new time and give the slot to someone else. The automation doesn't rebook on its own; a person handles the new time."
+  - q: "How much do WhatsApp reminders cost to send?"
+    a: "Meta charges per delivered reminder, by country. On the rate card effective 1 October 2026, a utility message costs AED 0.0576 to a UAE number and ₹0.115 to an Indian number. Our setup and monthly fee are quoted after the free audit."
+sources:
+  - { title: "Mobile phone messaging reminders for attendance at healthcare appointments (Cochrane review)", url: "https://pubmed.ncbi.nlm.nih.gov/24310741/", publisher: "Cochrane Database of Systematic Reviews", date: "2013-12-05" }
+  - { title: "How effective are short message service reminders at increasing clinic attendance? A meta-analysis and systematic review", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3419880/", publisher: "Health Services Research", date: "2012-04-01" }
+  - { title: "Pricing on the WhatsApp Business Platform", url: "https://developers.facebook.com/docs/whatsapp/pricing", publisher: "Meta", date: "2026-12-16" }
+---
+
+## Why reminders work
+
+Most no-shows aren't decisions; people forget. That's why reminders are one of the best-tested fixes in any service business. In a Cochrane review of eight randomised trials with 6,615 patients, 67.8% attended when they got no reminder and 78.6% when they got a text message <Source id="1"/>. A second meta-analysis found the effect held in primary care and hospital clinics alike, and whether the reminder went 24, 48 or 72 hours before <Source id="2"/>.
+
+The research comes from healthcare, but the same problem shows up anywhere people book ahead: property viewings, consultations, classes and events.
+
+## How it works
+
+<Steps>
+
+<Step title="Appointments go into one sheet">
+
+Your team, or your booking form, adds each appointment to a Google Sheet: name, number, date, time and who it's with.
+
+</Step>
+
+<Step title="A reminder the day before">
+
+The workflow sends a WhatsApp reminder with Confirm, Reschedule and Stop buttons. A confirmation is ticked in the sheet automatically.
+
+</Step>
+
+<Step title="A reminder on the day">
+
+A short second reminder goes out a few hours before, with the address.
+
+</Step>
+
+<Step title="Reschedules reach a person">
+
+If someone taps Reschedule, your team gets a WhatsApp alert straight away and can offer a new time and fill the slot.
+
+</Step>
+
+<Step title="Stop means stop">
+
+Anyone who taps Stop gets no more reminders, and the opt-out is logged.
+
+</Step>
+
+</Steps>
+
+We already run this pattern for our own events: approved reminder templates on the WhatsApp Business API, sent by n8n from a sheet, with a Stop button on every message.
+
+## What it doesn't do
+
+It doesn't rebook appointments on its own, send promotional messages to past customers or chat with people. Every reminder is in English, approved by you and by Meta, and goes only to people who booked.
+
+## Getting started
+
+1. **Free audit.** We look at how bookings are made and reminded today, and how many people don't turn up.
+2. **Set up and write.** We connect your WhatsApp number and sheet and write the reminders with you.
+3. **Test on real bookings.** Your team watches the first reminders go out, and we adjust the timing.
+4. **Run and report.** We run and maintain it and send a weekly report.
+
+<CTA to="audit" />

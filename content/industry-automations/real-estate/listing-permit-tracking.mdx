@@ -1,0 +1,106 @@
+---
+title: "Listing permit tracking: Trakheesi permits, Form A and live listings in one register"
+seoTitle: "Listing Permit and Form A Tracking for Agencies"
+description: "One listing register that tracks every permit number, Form A and portal listing, warns before anything expires and flags listings to take down."
+primaryKeyword: "listing permit tracking"
+secondaryKeywords: ["trakheesi permit expiry", "form a expiry reminder", "rera advertising permit", "unpublish sold listings"]
+answer: "Listing permit tracking keeps every unit your agency advertises in one Google Sheet with its owner form, advertising permit number, expiry dates and portal listing IDs. A daily check warns the listings team before a permit or Form A expires, flags missing or duplicate permit numbers, blocks publishing until the permit is filled in, and sends a take-down checklist when a unit is sold or let."
+markets: [ae, in]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "No listing goes live without a permit"
+ogBefore: "Permit dates tracked in someone's head"
+industry: real-estate
+category: "Listings"
+problem: "Agencies advertise hundreds of units across several portals, each needing a valid owner form and advertising permit. Expiry dates sit in emails and the portal dashboards, so listings run on expired permits or stay online after the unit is let, and the agency only finds out from a fine or a complaint."
+workflow:
+  - trigger: "New unit added to the listing register"
+  - action: "Permit and Form A fields checked before publishing"
+  - action: "Daily check for upcoming expiries"
+  - action: "Listings team and agent alerted before expiry"
+  - action: "Take-down checklist when a unit is sold or let"
+  - action: "Weekly still-available check to owners"
+stack: ["Google Sheets", "Apps Script", "n8n", "Gmail", "WhatsApp Business API"]
+demo:
+  contact: "Skyline Realty · Listings"
+  side: "Meanwhile, in the listing register"
+  steps:
+    - { log: "New unit added: 1-bed, Business Bay", at: "09:00" }
+    - { log: "Permit and Form A fields checked", at: "09:01" }
+    - { log: "Daily check: 3 permits expire this week", at: "08:00" }
+    - { biz: "The permit for unit BB-1207 expires in 5 days. Renew it, or the listing comes down.", buttons: ["Renewing", "Take it down"], at: "08:01" }
+    - { them: "Renewing", at: "08:20" }
+    - { log: "Unit JLT-0904 let, take-down checklist sent", at: "12:15" }
+    - { log: "Still-available check sent to 18 owners", at: "09:00" }
+whatYouGet:
+  - "A listing register with unit, owner, Form A dates, permit number and expiry, portal IDs and status"
+  - "A publish gate: a unit can't move to ready to publish until the permit and form fields are valid"
+  - "Daily checks for missing, duplicate and soon-to-expire permit numbers"
+  - "Alerts to the listings team and the agent ahead of each expiry"
+  - "A take-down checklist per portal when a deal is marked sold or let"
+  - "A weekly still-available check sent to owners with live listings, with Yes and No buttons"
+measuredBy:
+  - "Live listings with a valid permit and owner form"
+  - "Expiries renewed before the date"
+  - "Days a sold or let unit stays online"
+faqs:
+  - q: "Does this apply for the permit on our behalf?"
+    a: "No. Your team applies for permits and signs owner forms in the official systems as today. The register records the numbers and dates, checks them every day and tells the right person before anything lapses, so renewals happen on time."
+  - q: "Can it read our listings from Property Finder or Bayut?"
+    a: "Where your plan includes a listings API or a feed we can read, the register can pull portal listing IDs and status automatically. Otherwise the listings team adds the IDs when they publish, and the checks still run on the dates in the sheet."
+  - q: "Does it work for India?"
+    a: "Yes. In Maharashtra, for example, the register can hold each project's RERA registration number and QR code and stop an advert from being approved until both are attached. The same publish gate applies to any market where adverts need a registration number."
+  - q: "Who gets the weekly still-available message?"
+    a: "Only owners who have signed with you to market the unit. They get one short message a week with Yes and No buttons. A No alerts the listing agent and starts the take-down checklist. Owners can tap Stop at any time."
+sources:
+  - { title: "DLD fines 10 real estate companies and warns another 30 for not adhering to advertising requirements", url: "https://mediaoffice.ae/en/news/2020/october/20-10/dld-fines-10-real-estate-companies-and-warns-another-30-for-not-adhering-to-advertising-requirements", publisher: "Dubai Media Office", date: "2020-10-20" }
+  - { title: "Removal of fake property listings to offer clarity on supply", url: "https://www.khaleejtimes.com/business/real-estate/removal-of-fake-property-listings-to-offer-clarity-on-supply", publisher: "Khaleej Times", date: "2019-01-29" }
+  - { title: "Guide to RERA forms in Dubai", url: "https://www.bayut.com/mybayut/guide-rera-forms-dubai/", publisher: "Bayut", date: "2026-12-24" }
+  - { title: "MahaRERA: registered agents to display QR code in real estate promotions", url: "https://taxguru.in/corporate-law/maharera-registered-agents-display-qr-code-real-estate-promotions.html", publisher: "TaxGuru", date: "2023-08-21" }
+---
+
+## How it works
+
+The listing register is one Google Sheet, one row per unit. It holds the owner, the agent, the owner form and its dates, the advertising permit number and expiry, the asking price or rent, and the listing ID on each portal. Your listings team may already keep something like this; we tidy it into a fixed layout and add the checks.
+
+When a new unit is added, the row starts in a draft status. It can only move to ready to publish when the permit number and owner form fields are filled in, valid in format and not expired. If a permit number already appears on another row, the row is flagged as a likely copy-paste mistake.
+
+Every morning the register is checked. Permits and owner forms close to expiry trigger an email or WhatsApp alert to the listings team and the agent, with enough notice to renew. Rows with missing data are listed in the same morning summary.
+
+When a deal is marked sold or let in your deals sheet, the unit's row changes status and the listings team gets a take-down checklist with each portal ID, so nothing is left online.
+
+## What the listings team and owners see
+
+**The listings team** sees one morning summary: expiring permits, missing fields, units to take down, and listings without a portal ID. Each item links to the row.
+
+**Agents** get an alert only for their own units, when something needs their action.
+
+**Owners** with a signed agreement get one message a week asking if the unit is still available, with Yes and No buttons. A No starts the take-down checklist and alerts the agent, which catches units the owner sold privately.
+
+## Why this matters in Dubai
+
+The rules are strict and enforced. In Dubai, an owner must sign Form A before an agent can advertise a unit online, and an owner can have only a limited number of these forms active with different brokers at once <Source id="3"/>. Portals were told to remove listings without a valid permit number <Source id="2"/>. The land department has fined agencies for advertising without a permit, using expired permits and manipulating permit numbers, with progressive fines of AED 50,000 and a risk to the licence <Source id="1"/>.
+
+In Maharashtra, registered agents must show their registration number on all marketing material and a QR code on every project advert <Source id="4"/>. The same publish gate can stop an advert leaving the office until both are attached.
+
+## Edge cases we handle
+
+**Renewed permit.** The listings team enters the new number and date; the old one is kept in a history column.
+
+**Unit relisted.** A unit that comes back on the market reopens its row and keeps its history.
+
+**Owner says No by mistake.** The agent sees the alert and can override the status in the sheet before anything is taken down.
+
+**Portal APIs.** Where your portal plan includes listings access, the register reads IDs and status automatically. Without it, the checks still run on the sheet.
+
+## What it connects to
+
+The register links to the rest of the agency's flows. Deals marked sold or let in the deals sheet change the listing's status automatically. New listings can start from one intake form where the agent enters the unit facts and uploads photos to Drive, and AI drafts the portal description and social caption in English for the listings team to approve, so the unit is typed once. The weekly owner report can read viewing counts and portal enquiries for each live listing from the same row. Because everything sits in a Google Sheet you own, the listings team can filter, sort and export it like any other spreadsheet.
+
+## Getting started
+
+We start with the free lead-leak audit, which for listing-heavy agencies includes a look at the listing register. We set up the sheet from your current data, agree who gets which alerts, and run the daily checks for two weeks with your listings team. Then we report how many listings were missing data, how many permits were renewed early and how fast sold units came down.
+
+<CTA to="audit" />

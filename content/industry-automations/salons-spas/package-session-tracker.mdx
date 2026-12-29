@@ -1,0 +1,93 @@
+---
+title: "Salon package and membership tracker with a session balance after every visit"
+seoTitle: "Salon Package and Membership Session Tracker"
+description: "Prepaid salon and spa packages tracked in one sheet: clients get their sessions left after every visit, expiry reminders, and the owner sees what's still owed."
+primaryKeyword: "salon package tracking"
+secondaryKeywords: ["spa membership tracking", "salon prepaid package", "salon membership software", "package sessions left"]
+answer: "A salon package tracker keeps every prepaid package and membership in one Google Sheet: sessions bought, sessions used and the expiry date. After each visit the client gets a message with their balance, such as 3 of 10 sessions used and the expiry date, a reminder goes out before the package expires, and the owner sees the total value of services still owed."
+markets: [in, ae, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "No more how-many-sessions-left arguments"
+ogBefore: "Package register nobody updates"
+industry: salons-spas
+category: "Packages & gift cards"
+basedOn: google-sheets-automation
+problem: "Prepaid packages and memberships are tracked in a register, on cards or in a spreadsheet that falls behind. Clients and staff disagree about how many sessions are left, packages expire unused and the owner has no idea how much service is still owed."
+workflow:
+  - trigger: "A package is sold or a package session is used"
+  - action: "Package row created or session deducted in the sheet"
+  - action: "Client gets their balance and expiry date"
+  - action: "Reminder before the package expires"
+  - action: "Monthly outstanding-value report to the owner"
+stack: ["Google Sheets", "Google Forms", "Apps Script", "WhatsApp Business API", "Gmail"]
+ogThread:
+  message: "Thanks Meera. 4 of 10 hydra facials used, valid till 30 Mar."
+  reply: "Great, can I book the next one for the 12th?"
+  log: ["Session 4 deducted", "Desk alerted to book"]
+  buyer: "Meera"
+  agent: "Front desk"
+  interest: "Hydra facial package"
+demo:
+  contact: "Glow Salon"
+  side: "Meanwhile, at the front desk"
+  steps:
+    - { log: "Meera used session 4 of her facial package", at: "13:00" }
+    - { log: "Session deducted in the package sheet", at: "13:00" }
+    - { biz: "Thanks Meera. 4 of 10 hydra facials used, valid till 30 Mar.", at: "13:01" }
+    - { them: "Great, can I book the next one for the 12th?", at: "13:20" }
+    - { log: "Desk alerted to book the 12th", at: "13:20" }
+    - { log: "Expiry reminder set for 2 weeks before", at: "13:20" }
+    - { log: "Monthly report: unused sessions by value", at: "09:00" }
+whatYouGet:
+  - "A package register sheet: client, package, sessions bought and used, price paid, sale date and expiry"
+  - "A two-tap form or software export the desk uses to record a sale or a session"
+  - "A balance message to the client after every session, written with you and approved by Meta"
+  - "Reminders before a package expires, to the client and to the desk"
+  - "A monthly email to the owner with sessions owed, their value and packages expiring soon"
+measuredBy:
+  - "Package disputes raised at the desk"
+  - "Packages used before expiry"
+  - "Repeat package sales after the last session"
+faqs:
+  - q: "Our salon software already has packages. Do we need this?"
+    a: "If your software tracks packages well and tells the client their balance, you may not. Many salons use the software for bookings and keep packages on paper or a sheet. We check in the free audit and, if your software can export package data, the messages can read from it instead."
+  - q: "Can it handle memberships with monthly allowances?"
+    a: "Yes. A membership is a package that refills each month. The sheet resets the allowance on the renewal date, tells the client what's included that month and flags unpaid renewals to the desk."
+  - q: "What if the desk forgets to record a session?"
+    a: "The client's balance message is the check: if a client was served and no message went out, the day's sessions won't match the bookings. A short end-of-day list shows package clients who visited without a deduction, so the desk can fix it the same evening."
+  - q: "Can it take the payment for a package?"
+    a: "It can send a payment link you already use, and log the payment when your payment provider confirms it. The money still goes straight to your account; we don't handle it."
+---
+
+## How it works
+
+Every package or membership becomes a row in a package register: the client, the package (for example ten laser sessions or a six-month hair spa membership), the price paid, sessions bought, sessions used, the sale date and the expiry date.
+
+When the desk sells a package, they fill a short form or the sale arrives from your salon software's export. When a package client is served, the desk records the session with two taps, or the workflow picks it up from the day's bills. The sheet deducts the session, and the client gets a message from the salon: the service, how many sessions are used, how many are left and when the package expires.
+
+A month before expiry, and again a week before, the client gets a reminder to book their remaining sessions. The desk gets the same list, so they can offer times when the client next calls. When the last session is used, the desk is alerted so someone can talk to the client about a renewal in person.
+
+## What the owner sees
+
+On the first of each month the owner gets an email: how many package sessions are still owed, their value at the price paid, which packages expire this month and which clients are close to finishing. Prepaid packages are money already received for work not yet done, and this is the number that shows it.
+
+## What the client sees
+
+A short message after each visit that settles the question before it is asked. Clients trust a salon more when the balance arrives on its own, and disputes at the counter stop because both sides see the same record.
+
+## Edge cases we handle
+
+Sessions shared between family members are recorded against the package, with the name of who used it. If the owner extends a package as goodwill, the new expiry date is used for the reminders. Refunds and cancelled packages are closed in the sheet and drop out of reports. Clients who tapped Stop still have their balance kept, but get no messages. Branch transfers are handled by a branch column, so a client can use a package at any branch.
+
+## Why this matters for salons and spas
+
+In India and the UAE, prepaid packages and memberships bring in a large share of revenue: facials, hair spa, laser and slimming courses are sold in bundles. Owners who track them by hand often tell the same story: the register stopped being updated months ago, and the first sign of trouble is a client who says they have sessions left when the staff think they don't. A balance message after each visit is the simplest fix, because it puts the record in front of both sides every time.
+
+## Getting started
+
+We start with the free lead-leak audit: which packages and memberships you sell, where they are recorded today and how your salon software handles them. Then we build the package register, import your existing packages, write the balance and expiry messages with you and run the first month with your desk. It runs on the same [Google Sheets automation](/use-cases/google-sheets-automation) base as the rest of your salon's sheets. More automations are on the [salons and spas page](/automation/salons-spas), including the [owner's daily report](/automation/salons-spas/owner-daily-report).
+
+<CTA to="audit" />

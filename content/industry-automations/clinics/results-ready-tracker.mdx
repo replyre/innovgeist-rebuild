@@ -1,0 +1,101 @@
+---
+title: "Results-ready tracker: every test chased, reviewed and passed on"
+seoTitle: "Test Results Tracker for Clinics: Reviewed and Passed On"
+description: "Every test logged, lab reports filed and the doctor alerted to review, patients told their report is ready, and unreviewed results chased."
+primaryKeyword: "test results tracking for clinics"
+secondaryKeywords: ["pending lab results tracker", "report ready message", "lab report follow-up", "results management in general practice"]
+answer: "A results-ready tracker logs every test a clinic sends out, files the lab report when it arrives by email, and alerts the doctor to review it. Once reviewed, the patient gets a message that their report is ready to collect or discuss, with no result in it. Reports not reviewed within two days, and tests with no report back, are chased automatically."
+markets: [in, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "No test result left unread"
+ogBefore: "Is my report ready? calls all day"
+industry: clinics
+category: "Front desk & records"
+problem: "Tests go out to labs every day, and the reports come back by email, portal or courier. Nobody has one list of what is still pending, doctors review reports between patients, and the desk spends the day answering calls asking whether a report is ready."
+workflow:
+  - trigger: "A test is sent to the lab and logged"
+  - action: "Lab report email arrives and the attachment is filed"
+  - action: "Doctor alerted to review the report"
+  - action: "Patient told the report is ready, with no result in the message"
+  - action: "Unreviewed reports and missing results chased"
+stack: ["Gmail", "Google Drive", "Google Sheets", "n8n", "WhatsApp Business API"]
+demo:
+  contact: "Smile Family Clinic"
+  side: "Meanwhile, behind the scenes"
+  steps:
+    - { log: "Blood test for Priya sent to the lab and logged", at: "09:20" }
+    - { log: "Lab report email received, PDF filed", at: "16:05" }
+    - { log: "Dr. Iyer alerted to review the report", at: "16:05" }
+    - { log: "Report reviewed by Dr. Iyer", at: "17:30" }
+    - { biz: "Hi Priya, your report is ready. Please book a short call or visit with Dr. Iyer to go through it.", buttons: ["Book a call", "Visit the clinic"], at: "17:31" }
+    - { them: "Book a call", at: "17:50" }
+    - { log: "2 tests still waiting on the lab, chased", at: "18:00" }
+whatYouGet:
+  - "A pending-tests sheet with patient reference, test date, lab and status, no result values"
+  - "Lab report emails matched to the pending row and the attachment filed in the right folder"
+  - "A review alert to the ordering doctor, and a chase if a report is unreviewed after two days"
+  - "A report-ready message to the patient once the doctor marks it reviewed"
+  - "A daily list of tests with no report back past the lab's usual time"
+measuredBy:
+  - "Reports reviewed within two days of arrival"
+  - "Tests with no report back past the expected date"
+  - "Report-ready calls to the desk, before and after"
+faqs:
+  - q: "Does any result go into the WhatsApp message?"
+    a: "No. The patient is told only that their report is ready and how to get it: collect it, log in to your portal or book a review. Results, values and diagnoses never go into automated messages, which keeps the flow within WhatsApp's policy and keeps the doctor in charge of explaining them."
+  - q: "How does a lab email get matched to the right patient?"
+    a: "Most labs send reports with a reference number, patient name or sample ID in the subject or attachment name. The workflow matches that to the pending row. Anything it can't match with confidence goes to a review list for the desk instead of being filed by guess."
+  - q: "Do you offer this for clinics in the UAE?"
+    a: "Not in this form. UAE law restricts health data from being stored or processed outside the country without approval, so for UAE clinics we keep automations to booking and admin details and leave results inside your licensed clinic system."
+  - q: "What if the doctor wants to call the patient first?"
+    a: "The doctor can mark a report as call patient instead of reviewed. The report-ready message is then held, the desk gets a task to book a call or review, and the patient is only messaged once that is arranged."
+sources:
+  - { title: "Frequency of failure to inform patients of clinically significant outpatient test results", url: "https://psnet.ahrq.gov/issue/frequency-failure-inform-patients-clinically-significant-outpatient-test-results", publisher: "AHRQ PSNet", date: "2009-06-22" }
+  - { title: "WhatsApp Business Messaging Policy", url: "https://whatsappbusiness.com/policy/", publisher: "WhatsApp", date: "2026-12-24" }
+  - { title: "New UAE law regulates healthcare data", url: "https://www.lw.com/thoughtLeadership/lw-new-uae-law-regulates-healthcare-data", publisher: "Latham & Watkins", date: "2019-06-19" }
+---
+
+## How it works
+
+When a doctor sends a test to a lab, the desk or the doctor adds one row to a pending-tests sheet: patient reference, test date, lab and the doctor who ordered it. If your clinic software can export orders, the row is created for you. The sheet holds no result values; it is a list of what is outstanding.
+
+Most labs send reports by email. The workflow watches the inbox you use for lab reports, matches each email to the pending row using the reference, patient name or sample ID, and files the attachment in the right folder. The row moves to received, and the ordering doctor gets an alert to review it.
+
+When the doctor marks the report as reviewed, the patient gets a short message from your clinic's WhatsApp number: your report is ready, please collect it, log in to the portal or book a review. Nothing about the result is in the message.
+
+Two chases run every day. Reports received but not reviewed within two days go back to the doctor, then to the clinic manager. Tests with no report back after the lab's usual turnaround go to the desk to call the lab.
+
+## What the people involved see
+
+The patient sees one message when their report is ready, with no result and no test name, and a button to book a review if the doctor wants one. They stop calling the desk to ask.
+
+The doctor sees a review alert for each report and a short morning list of anything still waiting. The doctor can mark a report reviewed, or mark it call patient so the desk books a conversation first.
+
+The desk sees a daily list of tests still missing from labs, and far fewer calls asking about reports.
+
+## Edge cases we handle
+
+- **Unmatched reports:** any lab email the workflow can't match with confidence goes to a review list, never filed by guess.
+- **Reports that need a conversation:** if the doctor marks call patient, the report-ready message is held until the call or visit is booked.
+- **Portal or courier reports:** the desk marks them received in the sheet and the same review and chase steps follow.
+- **Opt-out:** patients who tapped Stop on any clinic message are told in person or by phone instead.
+- **Several tests per visit:** the patient gets one message when the last report for that visit is reviewed, not one per test.
+
+## Why this matters for clinics
+
+Missed results are a known patient-safety gap, not only an admin one. A study of more than 5,400 records across 23 US primary-care practices found that in 7.1% of cases with clinically significant abnormal results, there was no record of the patient being told, and the rate ranged from zero to 26% between practices <Source id="1"/>. The gap between the best and worst practices shows how much depends on the process, not the doctors.
+
+A tracker doesn't change the medicine. It makes sure every test has an owner, every report is seen, and every patient hears back, without any result going through WhatsApp, whose policy restricts health information in business messages <Source id="2"/>.
+
+## Where it runs
+
+For clinics in India and the UK, the tracker runs in your own Google Workspace and your own n8n server. For UAE clinics we don't offer this flow, because UAE law restricts health data from being stored or processed outside the country without approval <Source id="3"/>; results stay in your licensed clinic system there.
+
+## Getting started
+
+We start with the free lead-leak audit: which labs you use, how reports arrive, and how many are pending at any time. Then we set up the pending-tests sheet, connect the lab inbox, write the report-ready message with you and get it approved by Meta. We run the first month alongside your current process and report reports reviewed on time and tests still missing.
+
+<CTA to="audit" />

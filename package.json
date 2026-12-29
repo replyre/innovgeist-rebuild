@@ -2,32 +2,50 @@
   "name": "website",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
+    "content:check": "tsx scripts/content-check.ts",
+    "prebuild": "tsx scripts/content-check.ts",
     "build": "next build",
+    "postbuild": "tsx scripts/og-size-check.ts && tsx scripts/link-check.ts && tsx scripts/budget-check.ts",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "content:selftest": "tsx scripts/content-selftest.ts",
+    "indexnow": "tsx scripts/indexnow.ts",
+    "leads:retry": "tsx --env-file=.env.local scripts/leads-retry.ts",
+    "admin:password": "tsx scripts/admin-password.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
-    "canvas-confetti": "^1.9.4",
+    "@mdx-js/mdx": "^3.1.1",
+    "@xyflow/react": "^13.1.0",
     "clsx": "^2.1.1",
     "gsap": "^3.14.2",
-    "mongodb": "^6.22.0",
+    "mongodb": "^7.10.0",
     "next": "16.1.6",
+    "qrcode": "^1.5.4",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "tailwind-merge": "^3.5.0"
+    "remark-gfm": "^4.0.1",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.5.0",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/canvas-confetti": "^1.9.0",
+    "@types/mdast": "^4.0.4",
     "@types/node": "^20",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

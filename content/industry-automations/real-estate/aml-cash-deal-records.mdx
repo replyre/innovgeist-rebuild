@@ -1,0 +1,106 @@
+---
+title: "AML cash-deal records for real estate brokers: flagged for your compliance officer"
+seoTitle: "AML Cash-Deal Flags and Records for Real Estate Brokers"
+description: "Deals paid in cash or virtual assets flagged for your compliance officer, with the deal's documents in one folder and a retention date on every record."
+primaryKeyword: "real estate aml record keeping"
+secondaryKeywords: ["goaml real estate uae", "aml compliance real estate brokers", "real estate cash transaction report", "fintrac receipt of funds record"]
+answer: "AML cash-deal records add a payment question to every deal. When a sale is paid in cash above your threshold, or in virtual assets, your compliance officer is alerted with a checklist and a link to the deal's folder holding IDs, contracts and receipts. Every folder gets a retention date. Your compliance officer reviews and files on goAML; the automation never files anything itself."
+markets: [ae, uk, ca]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Cash deals flagged, records kept, nothing missed"
+ogBefore: "AML checks pieced together at audit time"
+industry: real-estate
+category: "Compliance"
+problem: "Brokers must spot deals that need a report, check the parties and keep records for years. In a busy agency those checks depend on one person noticing how a deal was paid, and the records sit across chats, inboxes and folders when an inspector asks for them."
+workflow:
+  - trigger: "Deal recorded with payment method and amount"
+  - action: "Cash or virtual-asset deals over the threshold flagged"
+  - action: "Compliance officer alerted with a checklist"
+  - action: "Deal documents linked from the deal folder"
+  - action: "Retention date stamped on the record"
+  - action: "Reminders until the officer marks the review done"
+stack: ["Google Forms", "Google Sheets", "Apps Script", "Google Drive", "Gmail"]
+demo:
+  contact: "Skyline Realty · Compliance"
+  side: "Meanwhile, in the deal file"
+  steps:
+    - { log: "Deal recorded: villa sale, paid in cash", at: "11:00" }
+    - { log: "Over the cash threshold, deal flagged", at: "11:00" }
+    - { biz: "Compliance check needed: deal D-214, cash payment over the threshold. The checklist and documents are in the deal folder.", buttons: ["Open checklist"], at: "11:01" }
+    - { log: "IDs, title deed and receipts linked", at: "11:01" }
+    - { log: "Retention date stamped on the record", at: "11:01" }
+    - { biz: "Reminder: the review for deal D-214 is still open.", at: "10:00" }
+    - { them: "Reviewed and filed. Marking it done.", at: "15:40" }
+    - { log: "Officer marked the review done", at: "15:40" }
+whatYouGet:
+  - "A deal form that always asks payment method and cash total, so no deal skips the question"
+  - "Rules that flag deals by your thresholds and payment types, set by your compliance officer"
+  - "An alert to the compliance officer with a pre-filled checklist and the deal folder link"
+  - "A compliance log in a sheet: deal, flag reason, reviewer, decision and date"
+  - "A retention date on every deal record and folder"
+  - "Reminders for flagged deals not yet reviewed"
+measuredBy:
+  - "Deals with a recorded payment method"
+  - "Flagged deals reviewed within your internal deadline"
+  - "Deal folders complete with IDs, contracts and receipts"
+faqs:
+  - q: "Do you file the report on goAML for us?"
+    a: "No. We flag the deal, gather the records and remind your compliance officer. The decision to report, and the filing on goAML, stay with your compliance officer, who is the person registered and responsible for it. The automation never logs in to goAML."
+  - q: "Who sets the thresholds?"
+    a: "Your compliance officer. The rules sit in a settings tab of the sheet: the cash amount, payment types such as virtual assets, and any other red flags you want checked. If the rules change, the officer edits the tab and the next deal uses the new rule."
+  - q: "Where are the records kept?"
+    a: "In your own Google Drive and sheets, with access limited to the people who need it. We don't keep copies. Each deal folder carries a retention date so you know when a record may be deleted under your policy."
+  - q: "Does it work outside the UAE?"
+    a: "Yes. The checklists change per market: customer due diligence on both buyer and seller in the UK, or a receipt-of-funds record with the source account in Canada. The flag, the folder and the reminder work the same way."
+sources:
+  - { title: "Ministry of Economy obligates real estate brokers and agents to maintain records of transactions for at least five years", url: "https://www.moet.gov.ae/en/-/ministry-of-economy-obligates-real-estate-brokers-agents-in-the-country-to-maintain-records-transactions-data-for-at-least-five-years", publisher: "UAE Ministry of Economy", date: "2022-07-07" }
+  - { title: "Over 250 agents fined for AML non-compliance", url: "https://propertymark.co.uk/resource/over-250-agents-fined-for-aml-non-compliance.html", publisher: "Propertymark", date: "2024-04-17" }
+  - { title: "Seven misconceptions REALTORS may have about FINTRAC", url: "https://www.crea.ca/cafe/seven-misconceptions-realtors-may-have-about-fintrac/", publisher: "CREA", date: "2026-12-24" }
+---
+
+## How it works
+
+Every deal is recorded through a short deal form or a row in your deals sheet. Alongside the unit, parties and price, the form always asks how the deal is being paid: bank transfer, mortgage, cheque, cash or virtual assets, and the total paid in cash. The question can't be skipped, so no deal slips through because someone forgot to ask.
+
+The rules your compliance officer sets live in a settings tab. When a deal matches, for example cash over your threshold or any virtual-asset payment, the deal is flagged. The compliance officer gets an email with the deal's details, the reason it was flagged, a pre-filled checklist of what to review, and a link to the deal's Google Drive folder.
+
+That folder is the same one filled by our [deal document collection](/automation/real-estate/deal-document-collection): IDs for buyer and seller, the contract, receipts, and ownership records for company buyers. If something is missing, the checklist shows it.
+
+The officer records the review in the compliance log: decision, date and, if they filed a report, the reference. Until a flagged deal is marked reviewed, a reminder goes out every few days. Every deal record and folder is stamped with a retention date.
+
+## What we do and what we don't
+
+We flag deals, gather the records, remind the right person and keep a dated log. **We never file on goAML ourselves**, and the automation has no access to it. Whether a deal needs a report is your compliance officer's decision, and they file it. This keeps responsibility where the law puts it, with the registered person at your agency.
+
+## What the people involved see
+
+**Agents** see one extra question on the deal form. Nothing else changes for them.
+
+**The compliance officer** sees only the deals that need attention, each with the records already in one place, and a log they can show an inspector.
+
+**The owner** sees a monthly summary: deals recorded, deals flagged, reviews done and any overdue.
+
+## Why this matters for brokers
+
+In the UAE, brokers must report freehold sales paid with single or multiple cash payments of AED 55,000 or more, or paid in virtual assets, through goAML, and keep transaction records and client IDs for at least five years <Source id="1"/>. In the UK, HMRC fined more than 250 agents over £1.6m for anti-money-laundering failures, with fines from £1,500 to £50,000, and missing documents and incomplete due diligence among the causes <Source id="2"/>. In Canada, a receipt-of-funds record needs details such as the source account for non-cash payments <Source id="3"/>. In each case the hard part is not knowing the rule; it is making sure every deal is checked and every record can be found years later.
+
+## Edge cases we handle
+
+**Payment method changes.** If a deal is updated from transfer to cash, the rules run again and the deal is flagged.
+
+**Split payments.** Several cash payments on one deal are added together before the threshold is checked.
+
+**Staff override.** Only the compliance officer can clear a flag, and the log records who cleared it and why.
+
+## What it connects to
+
+The deal form can be a Google Form, a tab in your deals sheet or a step in your CRM, as long as the payment fields are always filled in. The deal folder links to the document collection flow, so the IDs and contracts the officer needs are already there when the flag arrives. The compliance log is a plain sheet your officer owns, which makes it easy to export for an inspection or an internal audit. If your agency uses a separate AML screening service, the checklist can include a link to it and a field for the screening result, so the review sits in one record. Training records and the officer's own periodic reviews can be logged in the same sheet, with reminders when they fall due.
+
+## Getting started
+
+We start with the free lead-leak audit, then sit down with your compliance officer to write the rules and checklists for your markets. We set up the deal form, the compliance log and the folder structure, and run the next month of deals through it. Then we report how many deals were recorded, flagged and reviewed on time.
+
+<CTA to="audit" />

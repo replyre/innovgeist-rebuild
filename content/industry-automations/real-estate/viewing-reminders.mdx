@@ -1,0 +1,104 @@
+---
+title: "Property viewing reminders with Confirm and Reschedule buttons"
+seoTitle: "Property Viewing Reminders on WhatsApp"
+description: "Buyers and tenants get a WhatsApp reminder before each viewing with Confirm and Reschedule buttons, and the agent is told straight away if plans change."
+primaryKeyword: "property viewing reminders"
+secondaryKeywords: ["viewing no show real estate", "whatsapp viewing reminder", "property viewing confirmation message"]
+answer: "Property viewing reminders read each booked viewing from your Google Sheet or calendar and send the buyer or tenant a WhatsApp reminder the day before and on the morning of the viewing, with Confirm, Reschedule and Stop buttons. The agent is alerted the moment someone reschedules, the occupant can be told the time, and every answer is logged."
+markets: [ae, in, uk, ca]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "No more waiting at the building alone"
+ogBefore: "Agent waiting at an empty viewing"
+industry: real-estate
+category: "Viewings & owners"
+basedOn: appointment-reminders
+problem: "A viewing is agreed days in advance and nobody reminds the buyer. The agent drives across town, the tenant in occupation has tidied up, and the buyer has forgotten or booked something else."
+workflow:
+  - trigger: "Viewing booked in your sheet or calendar"
+  - action: "Reminder to the buyer the day before"
+  - action: "Second reminder on the morning of the viewing"
+  - action: "Agent alerted if the buyer taps Reschedule"
+  - action: "Occupant told the confirmed time"
+  - action: "Feedback form after the viewing"
+stack: ["WhatsApp Business API", "Google Sheets", "Google Calendar", "n8n", "Google Forms"]
+demo:
+  contact: "Skyline Realty"
+  side: "Meanwhile, in your sales team"
+  steps:
+    - { log: "Viewing booked: Sara, 2-bed JVC, Sat 11:00", at: "15:00" }
+    - { biz: "Hi Sara, a reminder of your viewing of the 2-bed in JVC tomorrow at 11:00 with Omar.", buttons: ["Confirm", "Reschedule"], at: "18:00" }
+    - { them: "Confirm", at: "18:12" }
+    - { log: "Confirmed, occupant told the time", at: "18:12" }
+    - { biz: "Good morning Sara. See you at 11:00, Omar will meet you in the lobby.", at: "08:30" }
+    - { log: "Viewing done, feedback form sent", at: "11:45" }
+    - { log: "Feedback: interested, wants to talk price", at: "12:10" }
+whatYouGet:
+  - "A viewings sheet or calendar the agents already use, with buyer, unit, time and agent"
+  - "Reminder templates with Confirm, Reschedule and Stop buttons, written with you and approved by Meta"
+  - "An instant alert to the agent when a buyer reschedules or doesn't confirm"
+  - "An optional message to the tenant or owner in occupation with the confirmed time"
+  - "A one-question feedback form after each viewing, logged against the listing"
+  - "Every reminder, button tap and reply written back to the sheet"
+measuredBy:
+  - "Viewings confirmed, rescheduled and missed"
+  - "Agent trips saved by early reschedules"
+  - "Feedback collected per listing"
+faqs:
+  - q: "Do agents have to change how they book viewings?"
+    a: "No. If they book in a shared Google Calendar, we read the calendar. If they use a sheet or a CRM, we read that. The only rule is that the buyer's number, the unit and the time are in the booking, which most agencies already record."
+  - q: "What happens when a buyer taps Reschedule?"
+    a: "The agent gets a WhatsApp alert straight away with the buyer's name and the unit, and the viewing is marked in the sheet. The agent then agrees a new time personally, so nobody is pushed into a slot by a bot."
+  - q: "Can the tenant living in the unit be told?"
+    a: "Yes, if the tenant or owner has agreed to receive viewing notices. They get the confirmed time and the agent's name, and a cancellation notice if the buyer drops out. This saves the agent a separate call."
+  - q: "What if the buyer doesn't answer the reminder?"
+    a: "The agent sees an unconfirmed flag on the morning of the viewing and can call before setting off. We don't send a string of extra messages; one reminder the day before and one on the day is enough."
+sources:
+  - { title: "Pricing on the WhatsApp Business Platform", url: "https://developers.facebook.com/docs/whatsapp/pricing", publisher: "Meta", date: "2026-12-14" }
+---
+
+## How it works
+
+Agents keep booking viewings the way they do now: in a shared Google Calendar, a viewings sheet or the CRM. Each booking holds the buyer's name and number, the unit, the date and time, and the agent. Every morning the workflow reads the next day's viewings.
+
+The day before, the buyer gets a short WhatsApp message from your agency's number: the unit, the address or building, the time, the agent's name, and three buttons, Confirm, Reschedule and Stop. On the morning of the viewing they get one more reminder with the same buttons and a map link.
+
+Taps are written back to the booking straight away. A Confirm turns the row green. A Reschedule alerts the agent on WhatsApp so they can call and agree a new time. A Stop marks the number and ends all automated messages to it.
+
+## What the people involved see
+
+**The buyer or tenant** sees two short messages from a real agency number, with the details they need and one tap to answer. No app, no login.
+
+**The agent** sees an alert only when something changes, plus a morning list of their viewings with who has confirmed. Unconfirmed viewings stand out, so the agent can call before setting off rather than after waiting at the lobby.
+
+**The occupant** of a tenanted unit, if they agreed to it, gets the confirmed time and a cancellation notice if the viewing drops. **The owner** can see viewing counts in their weekly report.
+
+## After the viewing
+
+An hour after the viewing, the buyer gets a one-question form: how interested are they, and is anything stopping them. The answer lands on the listing's row. Warm replies alert the agent, and the answers feed the owner's weekly report, so the seller hears what buyers said without chasing the agent.
+
+## Edge cases we handle
+
+**Booked for today.** A viewing booked for the same day gets one confirmation message instead of two reminders.
+
+**Buyer already messaged the agent.** If the buyer wrote within the last day, the agent's chat is open and the reminder can be a normal message rather than a template. Outside that window WhatsApp allows only approved templates, and that is what we use <Source id="1"/>.
+
+**Staff override.** An agent can mark a viewing as handled by phone, and the automation skips it.
+
+**Opt-out.** A Stop tap is honoured on every flow, not just viewing reminders.
+
+## Why this matters in real estate
+
+An agent's working day is mostly travel. A missed viewing wastes the trip, the slot that could have gone to another buyer, and the occupant's goodwill. Reminders with a Reschedule button turn many no-shows into early reschedules, which the agent can fill. The feedback form adds something owners value: proof that their listing is being shown and what buyers think of it.
+
+## What it connects to
+
+Viewings can come straight from our lead routing flow: when an agent books a viewing for a lead, the booking carries the buyer's details and the reminders start without anyone typing them again. The calendar can be one shared Google Calendar with a colour per agent, or each agent's own calendar shared with the office. Feedback from the post-viewing form feeds the owner's weekly report, which summarises viewings, enquiries per portal and buyer comments in plain English. If your CRM has an API, confirmations and feedback can be written there too, so agents keep working from the screen they already know, and nothing is entered twice.
+
+## Getting started
+
+We start with the free lead-leak audit. We look at how viewings are booked today, connect the calendar or sheet, write the reminder and feedback messages with you, get the templates approved and run a two-week trial with your agents. Then we report confirmations, reschedules and missed viewings, before and after.
+
+<CTA to="audit" />

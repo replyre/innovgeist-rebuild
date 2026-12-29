@@ -1,0 +1,54 @@
+---
+title: "Mail merge from Google Sheets"
+seoTitle: "Free Mail Merge for Gmail from Google Sheets"
+description: "Send a personalised Gmail to every row of a Google Sheet, using a Gmail draft as the template. Free, with a setup guide."
+primaryKeyword: "mail merge google sheets gmail"
+secondaryKeywords: ["gmail mail merge", "send bulk personalised email gmail"]
+ogHeadline: "Mail merge from Sheets"
+answer: "This free Google Apps Script sends a personalised Gmail to every row of a Google Sheet. You write one Gmail draft with placeholders like {{First Name}}, click Send from the Innovgeist menu, and each person gets their own email. Sent rows are marked, so you can add people and run it again."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: apps-script
+category: email
+needs: ["Google account", "Google Sheets", "Gmail"]
+setupMinutes: 10
+difficulty: easy
+license: "Apache-2.0"
+credit: "Martin Hawksey (googleworkspace/apps-script-samples), modified by Innovgeist"
+sourceUrl: "https://github.com/googleworkspace/apps-script-samples/tree/main/solutions/automations/mail-merge"
+related: ["lead-follow-up-reminders", "payment-reminder-emails"]
+---
+
+## What you need
+
+- A Google account (free Gmail or Google Workspace)
+- Bound to a Google Sheet
+
+## Settings (`CONFIG` at the top of `Code.gs`)
+
+| Setting | What it does | Default |
+|---|---|---|
+| `RECIPIENT_COL` | Column that holds the email address | Email |
+| `EMAIL_SENT_COL` | Column where the script writes the send time | Email Sent |
+| `SENDER_NAME` | Name people see in their inbox | Your Business Name |
+| `REPLY_TO` | Optional address for replies | (blank) |
+
+## Setup
+
+1. Create a new Google Sheet. Open **Extensions → Apps Script**, delete the sample code, paste `Code.gs`, change the `CONFIG` values and click **Save**.
+2. Reload the sheet. A new **Innovgeist** menu appears. Click **Innovgeist → 1. Set up this sheet** and allow the permissions Google asks for.
+3. Add one row per person. Add any extra columns you want to use, for example `Company` or `Amount`.
+4. In Gmail, write a **draft** with a unique subject. Use `{{Column Name}}` anywhere in the subject or body, for example `Hi {{First Name}}`. Attachments and inline images in the draft are sent too.
+5. Click **Innovgeist → 2. Send a test to myself**, type the draft's subject, and check the test email.
+6. Click **Innovgeist → 3. Send emails** and type the same subject. Each row gets its email and the time is written in **Email Sent**.
+
+The first time, Google shows **"Google hasn't verified this app"**. That is normal for your own scripts: click **Advanced → Go to (project name) → Allow**. The script runs only inside your account; nothing is sent to Innovgeist.
+
+## Good to know
+
+- Rows that already have something in **Email Sent** are skipped, so you can add rows and run it again.
+- Free Gmail accounts can send about 100 emails a day by script; Google Workspace accounts about 1,500. When the limit is reached the row says so; run again the next day.
+- Placeholders must match the column header exactly, including capitals.

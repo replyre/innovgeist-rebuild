@@ -1,0 +1,64 @@
+---
+title: "Save every new email to a Google Sheet"
+seoTitle: "n8n Workflow: Save Every Gmail Email to Google Sheets"
+description: "Every new Gmail email is added as a row in Google Sheets with date, sender, subject and preview, so you have one searchable log of all enquiries."
+primaryKeyword: "n8n gmail to google sheets"
+secondaryKeywords: ["n8n gmail trigger google sheets", "log emails to spreadsheet"]
+ogHeadline: "Every email in a Sheet"
+answer: "This free n8n workflow adds a row to a Google Sheet for every new Gmail email, with the date, sender, subject and the first lines of the message. You get one searchable log of every enquiry that you can sort, filter and share, and no AI or paid service is needed."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: email
+needs: ["n8n", "Gmail", "Google Sheets"]
+setupMinutes: 10
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: google-sheets-automation
+related: ["contact-form-to-sheet-and-email", "gmail-ai-draft-replies"]
+---
+
+## Who it's for
+
+Anyone who gets enquiries by email and wants a simple log of them: shop owners, clinics, consultants, agencies.
+
+## What you need
+
+- An n8n account (n8n Cloud or your own n8n server)
+- A Gmail or Google Workspace account
+- A Google Sheet (free)
+
+**Cost:** Free apart from your n8n plan. No AI is used.
+
+## Google Sheet layout
+
+Row 1 of your Sheet must have exactly these headings: `Date`, `From`, `Subject`, `Snippet`.
+
+## Setup
+
+1. In n8n, click **Workflows → Import from file** and choose `workflow.json`.
+2. Open the **New email** node and connect your Gmail account (Create new credential → Sign in with Google).
+3. Create a Google Sheet and type the four headings above in row 1.
+4. Open **Add row to Sheet**, connect your Google account, paste the Sheet link into *Document* and choose the tab in *Sheet*.
+5. Click **Save**, then switch the workflow to **Active** (top right).
+
+## Test it
+
+Send an email to your Gmail address from another account. Within about a minute a new row should appear in the Sheet. You can also click **Test workflow** to pull in your latest email straight away.
+
+## Common problems
+
+- **No rows appear**: Check the workflow is **Active**. Test runs don't keep checking for new mail.
+- **Columns are empty**: The headings in row 1 must match exactly, including capital letters.
+- **Too many emails (newsletters, notifications)**: In **New email** add a filter, for example *Search* `-category:promotions -category:social`, or only a label like `label:enquiries`.
+- **Google sign-in error**: Reconnect the credential. Google asks you to sign in again if the password changed.
+
+## Make it yours
+
+- Add more columns such as `To` or `Labels` and map them in **Add row to Sheet**.
+- Only log emails sent to a certain address by adding `to:sales@yourbusiness.com` in the Gmail filter.
+- Combine with the *Follow up every lead by email until they reply* template to mark leads as replied.

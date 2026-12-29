@@ -1,0 +1,107 @@
+---
+title: "The owner's daily clinic report: enquiries, bookings, no-shows and collections"
+seoTitle: "Daily Clinic Report for Owners, Sent Automatically"
+description: "One evening report for the clinic owner: enquiries, bookings, no-shows, recalls due, collections and pending approvals, per branch, with a weekly AI summary."
+primaryKeyword: "clinic daily report automation"
+secondaryKeywords: ["clinic kpi dashboard", "dental practice daily report", "multi branch clinic reporting", "clinic owner report"]
+answer: "Clinic daily report automation pulls the day's numbers from your sheets and clinic software exports and sends the owner one short evening report: new enquiries, bookings, no-shows, recalls due, collections against bills and anything pending, with a tab per branch. Every Monday an AI summary explains what changed week on week and what needs a decision."
+markets: [ae, in, uk]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Your clinic's day in one message"
+ogBefore: "Numbers only at month-end"
+industry: clinics
+category: "Stock & reports"
+basedOn: google-sheets-automation
+problem: "Clinic owners find out how the day went only when they ask, and each branch answers differently. Enquiries, bookings, no-shows, collections and pending insurance approvals sit in different places, so problems like a rise in no-shows or a cash mismatch are noticed weeks late."
+workflow:
+  - trigger: "Clinic closes for the day"
+  - action: "Numbers pulled from your sheets and software exports"
+  - action: "Collections checked against the day's bills"
+  - action: "Evening report sent to the owner, per branch"
+  - action: "Weekly AI summary of what changed and why"
+stack: ["Google Sheets", "n8n", "Apps Script", "AI", "WhatsApp Business API", "Gmail"]
+demo:
+  contact: "Smile Dental · Reports"
+  side: "Meanwhile, behind the scenes"
+  steps:
+    - { log: "Clinic closed, today's sheets and exports read", at: "21:00" }
+    - { log: "Collections checked against 64 bills", at: "21:02" }
+    - { biz: "Daily report, Marina branch: 41 booked, 37 seen, 4 no-shows, 6 new enquiries. Collected AED 18,400.", buttons: ["See full report"], at: "21:05" }
+    - { log: "Mismatch found: 1 card payment not billed", at: "21:05" }
+    - { biz: "Check needed: an AED 350 card payment at 17:40 has no matching bill.", at: "21:05" }
+    - { them: "Desk forgot to close the bill, fixing it now.", at: "21:12" }
+    - { log: "Note added to tonight's report", at: "21:12" }
+whatYouGet:
+  - "A report sheet with one tab per branch and one row per day"
+  - "Daily numbers pulled from your enquiry log, appointment feed, recall list, billing export and approval tracker"
+  - "A short evening report to the owner on WhatsApp or email"
+  - "A flag when collections don't match the day's bills, or when a number moves sharply"
+  - "A Monday AI summary of the week, written in plain English for the owner"
+measuredBy:
+  - "Days the report arrived on time"
+  - "Issues spotted within a day instead of at month-end"
+  - "Owner time spent asking branches for numbers"
+faqs:
+  - q: "Where do the numbers come from?"
+    a: "From the sheets your other automations already keep, such as enquiries, reminders, recalls and approvals, plus exports from your clinic and billing software. Where a number only exists at the counter, like cash collected, the desk fills a short closing form that feeds the report."
+  - q: "Does the report include patient details?"
+    a: "No. It carries counts and totals only: how many enquiries, bookings, no-shows, recalls due and approvals pending, and how much was collected. Names and clinical details stay in the source systems, which also keeps UAE clinics within the rule to keep flows to booking and admin data."
+  - q: "What does the AI summary do?"
+    a: "Each Monday it reads the week's numbers next to the week before and writes a short note: what went up or down, which branch or doctor it came from, and what might need a decision. It works only from your figures and says when it doesn't know why something changed."
+  - q: "Can managers get their own branch only?"
+    a: "Yes. Each branch manager can get their own branch's report, and the owner gets all branches side by side. Who receives which report is a setting we agree with you during setup."
+---
+
+## How it works
+
+At closing time the workflow gathers the day's numbers from wherever they already live. New enquiries come from the enquiry log. Bookings, attendances and no-shows come from your appointment feed or clinic software export. Recalls due come from the recall list. Collections come from the billing export and a one-minute closing form the desk fills with cash, card, UPI and refunds. Pending insurance approvals come from the approval tracker.
+
+Those numbers land in a report sheet with one tab per branch and one row per day. A short evening message then goes to the owner on WhatsApp or by email: the day's headline numbers for each branch, and anything flagged.
+
+Flags are simple rules agreed with you. Collections that don't match the day's bills. A no-show count well above the branch's usual. Approvals past their deadline. Enquiries with no reply by close. Each flag names where to look.
+
+Every Monday morning an AI step reads the past week next to the week before and writes a short summary in plain English: what changed, which branch or doctor it came from, and what may need a decision. It works only from your numbers and says so when the cause isn't clear.
+
+## What goes in the evening report
+
+The list is agreed with you, but most owners start with the same short set:
+
+- New enquiries, and how many were still unanswered at close
+- Appointments booked, attended, cancelled and missed, per doctor
+- Recalls that fell due and recalls booked
+- Collections by payment method against the day's bills
+- Insurance approvals pending and overdue
+- Stock items flagged low or near expiry
+
+Anything else your clinic tracks in a sheet or export can be added later.
+
+## What the people involved see
+
+The owner sees one message each evening and one summary each Monday, without asking anyone for numbers.
+
+Branch managers can get their own branch's report, so they see the same figures the owner sees.
+
+The desk fills one short closing form. Everything else is read from systems they already use.
+
+## Edge cases we handle
+
+- **Missing closing form:** if a branch hasn't submitted it by a set time, the branch manager gets a reminder and the report marks the gap instead of showing zero.
+- **Holidays and half days:** closed days are skipped and half days are labelled, so comparisons stay fair.
+- **New branches:** a new tab is added and the branch joins the report and the weekly summary.
+- **Software export fails:** the report says which number couldn't be read rather than guessing.
+- **Privacy:** the report holds counts and totals only, never patient names or clinical details.
+
+## Why this matters for clinics
+
+Most of the other clinic automations produce numbers as a side effect: reminders know who confirmed, recalls know who booked, the approval tracker knows what is overdue. The daily report puts those numbers in front of the person who pays for the chairs and the staff. Problems that used to surface at month-end, such as a run of no-shows with one doctor, a desk that stopped sending recalls or cash that doesn't add up, show up the next day.
+
+For owners with more than one branch it also ends the evening round of calls asking each manager how the day went, and it puts every branch on the same definitions.
+
+## Getting started
+
+We start with the free lead-leak audit: which numbers you want each evening, where each one lives today and which branches report in which way. Then we set up the report sheet, connect the sources, agree the flags with you and send the first report within the first week of setup. After a month we review which flags were useful and tune them.
+
+<CTA to="audit" />

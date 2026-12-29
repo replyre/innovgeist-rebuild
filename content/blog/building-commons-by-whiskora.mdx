@@ -1,0 +1,103 @@
+---
+title: "From Airtable to one app: how we built Commons by Whiskora"
+seoTitle: "From Airtable to One App: How We Built Commons"
+description: "How we moved a women's community off Airtable into one app for approvals, subscriptions, invites and reminders, and what we learned about member experience."
+primaryKeyword: "community management app"
+secondaryKeywords: ["airtable alternative for communities", "membership approval workflow", "event invites and reminders automation"]
+answer: "We moved Commons by Whiskora, a curated community for women, from hand-run Airtable admin to one application. Applications, approvals, subscriptions, event invites and reminders now run in a single place, and the team manages all 300 members from one dashboard. The biggest lesson: design the member's path first, then automate the admin behind it."
+markets: [ae, in, uk, ca, us]
+published: 2026-12-24
+updated: 2026-12-27
+reviewEvery: 365d
+status: published
+ogHeadline: "From Airtable to one app"
+postType: opinion
+moneyPage: membership-and-community-automation
+tags: { industry: [], useCase: [membership-and-community-automation], tool: [] }
+hero: { type: image, src: "/images/blog/building-commons-by-whiskora-site.webp", alt: "The Commons by Whiskora website home page, a curated community for women" }
+faqs:
+  - q: "When should a community move off Airtable?"
+    a: "When the team spends more time keeping the base up to date than running the community. Signs: approvals sit in a view nobody checks, invites go out by copy and paste, and nobody is sure who has paid. Airtable is a fine start; it gets heavy once every step needs a person."
+  - q: "What does a community management app need first?"
+    a: "An application form, an approval step the team can act on in one click, member records, subscriptions, event invites and reminders. A member directory and a dashboard come next. Build the path a new member takes before anything else."
+  - q: "Can the invites and reminders run without the team?"
+    a: "Yes. Once a member is approved, the app sends the welcome, the event invite and the reminders before the event on its own, by email and WhatsApp. The team only steps in for exceptions, such as a member asking to change their plan."
+  - q: "Does the community own the system?"
+    a: "Yes. The website, the application, the workflows and the member data all sit in accounts the client owns. If they ever stop working with us, everything keeps running and stays with them."
+---
+
+Commons by Whiskora is a curated community for women. Members meet at hosted experiences, join interest circles and stay in touch between events. When Commons came to us, the community side was working well. The admin side was not.
+
+This is what we built for them, and what we learned about making a members' community feel good to join while keeping it light to run.
+
+## Where it started: Airtable doing everything
+
+Like many young communities, Commons ran its admin in Airtable. Applications came in, someone read them, and approvals were tracked in a view. Member details, subscriptions and event invites each lived in their own tables. Every step needed someone to open the base, check a row and send a message by hand. Approving a new member was a long process, and managing members meant jumping between several places with no single dashboard that showed it all.
+
+That works while a community is small. It gets heavy quickly:
+
+- **Approvals wait.** If nobody opens the right view that day, an applicant hears nothing.
+- **Invites are copy and paste.** Each event means building the list again and sending it out one by one.
+- **Reminders depend on memory.** Members forget dates; the team forgets to remind them.
+- **Nobody has one picture.** Who is active, who has paid and who came to the last event sit in different places.
+
+None of this is Airtable's fault. It's a database, and it was being asked to be an app.
+
+## What we built
+
+We built two things that work as one: the website people see, and the application the team runs the community from.
+
+**The website.** A calm, editorial site that shows what Commons is: the circles, past experiences, the founders' story and a journal. It carries the brand, and it gives a new visitor two clear actions: join the waitlist, or log in as a member.
+
+**The application behind it.** One place for the whole member lifecycle:
+
+1. **Apply.** A visitor fills in one application form.
+2. **Approve.** The team sees every application on one screen and approves or declines it in a click.
+3. **Welcome and subscribe.** Approval triggers the welcome message and the subscription step, with no one sending it by hand.
+4. **Invite.** Each experience gets an invite the team can share in one step, and members can respond from it.
+5. **Remind.** Reminders go out on their own before each meeting or event.
+6. **Manage.** A dashboard shows every member, their plan and their activity, so the team can see and manage the community from one screen.
+
+The Airtable work, in other words, became the app's job.
+
+## How it's built
+
+- **Next.js** for both the public website and the members' application, so visitors and the team use one product.
+- **MongoDB** holds applications, members, plans and event responses in one database.
+- **n8n** runs the workflows behind the scenes: approval steps, welcome messages, invites and reminders.
+- **WhatsApp Business API** for the messages members actually read, and **SendGrid** for email.
+- **AWS** for hosting and deployment.
+
+Each piece does one job. The app is where people act; n8n does the chasing; WhatsApp and email carry the messages.
+
+## The result
+
+Approving a member used to be a long process across several places. Now it is one screen and one click, and the welcome, subscription step and first invite follow on their own. Today Commons manages **300 members** from that one dashboard, with the team spending its time on the community rather than the admin.
+
+## What we learned about member experience
+
+### Design the member's path before the admin
+
+It's tempting to start by rebuilding the old tables. We started instead with the path a new member takes: first visit, application, approval, welcome, first event. Once that path was clear, the admin screens almost designed themselves, because each one exists to move a member to the next step.
+
+### The admin should be invisible to members
+
+A member should never feel the spreadsheet behind the community. They should get a warm welcome and a clear invite at the right time. When a reminder arrives, it should read like a note from the hosts, not a system alert. Automation is what makes that consistent, but the member only sees the care.
+
+### Let the system do the chasing
+
+The most hours went into chasing: approvals nobody had acted on, people who hadn't replied to an invite, reminders the day before. These are exactly the jobs software never forgets. Moving them into the app freed the team to spend time on the part only people can do: curating the room.
+
+### One screen beats five tables
+
+The single biggest change for the team was seeing everything in one place. A dashboard with every member, their status and their activity replaced the habit of cross-checking several tables. Fewer places to look means fewer things falling through the gaps.
+
+### A beautiful site is part of the product
+
+For a curated community, the website does more than inform. It sets the tone for the whole experience. We treated design as part of the system, not decoration. The same care runs from the first visit to the event reminder.
+
+## Is it time to move your community off Airtable?
+
+If your team spends more time updating the base than running the community, it probably is. The [Commons case study](/case-studies/commons-by-whiskora) shows the before and after in short. The good news is that you don't need a big platform. Most communities need one clear member path, an approval step, invites and reminders that send themselves, and a dashboard. That's a focused build, and it stays yours.
+
+If you run a community, a club or a membership business and the admin is starting to drown the fun part, tell us how it works today. We'll show you what to move first.

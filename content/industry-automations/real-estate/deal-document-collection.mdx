@@ -1,0 +1,104 @@
+---
+title: "Deal document collection: IDs, title deeds and signed forms filed per deal"
+seoTitle: "Real Estate Deal Document Collection, Automated"
+description: "One upload link per deal for IDs, title deeds, forms and cheque copies, filed into the deal's Drive folder, with reminders for what's still missing."
+primaryKeyword: "real estate document collection"
+secondaryKeywords: ["kyc document collection real estate", "property deal checklist", "real estate document management google drive"]
+answer: "Real estate document collection gives every deal a checklist and one upload link. Buyers, sellers, landlords and tenants upload their IDs, title deeds, signed forms and cheque copies, each file is renamed and saved in the deal's own Google Drive folder, the checklist ticks itself, reminders go out for anything missing, and the back office is alerted when the file is complete."
+markets: [ae, in, uk, ca]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Every deal file complete, without the chasing"
+ogBefore: "Passport photos lost in chat threads"
+industry: real-estate
+category: "Deals & documents"
+basedOn: google-sheets-automation
+problem: "Every sale or lease needs IDs, title deeds, signed forms, receipts and cheque copies from several people. They arrive one by one in personal chats and inboxes, and the back office spends days working out what is still missing and where the latest copy is."
+workflow:
+  - trigger: "Deal created in your deals sheet"
+  - action: "Checklist built for the deal type and parties"
+  - action: "Upload link sent to each party"
+  - action: "Files renamed and saved in the deal's Drive folder"
+  - action: "Reminders for missing items every two days"
+  - action: "Back office alerted when the file is complete"
+stack: ["Google Forms", "Google Drive", "Google Sheets", "Apps Script", "Gmail", "WhatsApp Business API"]
+demo:
+  contact: "Skyline Realty"
+  side: "Meanwhile, in the back office"
+  steps:
+    - { log: "New deal: apartment sale, Dubai Marina", at: "10:00" }
+    - { log: "Checklist built: 7 documents from 2 parties", at: "10:00" }
+    - { biz: "Hi Mr Patel, please upload your passport, Emirates ID and the signed sale agreement using this link.", buttons: ["Upload documents"], at: "10:01" }
+    - { them: "Uploaded the passport and ID.", at: "12:30" }
+    - { log: "Files renamed and saved in the deal folder", at: "12:30" }
+    - { biz: "Thank you. One item left: the signed sale agreement.", at: "12:31" }
+    - { log: "Reminder sent for the missing agreement", at: "10:00" }
+    - { log: "File complete, back office alerted", at: "15:10" }
+whatYouGet:
+  - "Document checklists per deal type: sale, off-plan, lease, company buyer"
+  - "One upload link per party, with each item named so nobody sends the wrong file"
+  - "A Drive folder per deal with files renamed by party and document type"
+  - "Missing-item reminders by email or WhatsApp until the checklist is complete"
+  - "An alert to the back office and the agent when a deal file is ready"
+  - "Email attachments sent to a deals inbox filed into the same folder"
+measuredBy:
+  - "Days from deal created to file complete"
+  - "Reminders needed per deal"
+  - "Deals held up by a missing document"
+faqs:
+  - q: "Where are the documents stored?"
+    a: "In your own Google Drive, in a folder per deal, shared only with the people in your office who need it. We don't keep copies. Access, retention and deletion stay under your control, as your records rules require."
+  - q: "Do clients need to create an account?"
+    a: "No. Each party gets a link to a short upload form listing exactly what we need from them. They upload from their phone, and can come back to the same link to add anything they missed."
+  - q: "What if a client sends a document by WhatsApp or email anyway?"
+    a: "Attachments sent to a deals inbox are filed automatically into the right folder when the email names the deal. Files that arrive in an agent's chat can be forwarded to that inbox. The checklist updates once someone in the office confirms the item."
+  - q: "Can the checklist be different for each country?"
+    a: "Yes. Checklists live in a tab of the sheet, one per deal type and market. A Dubai resale, an off-plan sale, a UK purchase with due diligence on both parties, or a Canadian deposit record each get their own list."
+sources:
+  - { title: "Ministry of Economy obligates real estate brokers and agents to maintain records of transactions for at least five years", url: "https://www.moet.gov.ae/en/-/ministry-of-economy-obligates-real-estate-brokers-agents-in-the-country-to-maintain-records-transactions-data-for-at-least-five-years", publisher: "UAE Ministry of Economy", date: "2022-07-07" }
+  - { title: "Guide to RERA forms in Dubai", url: "https://www.bayut.com/mybayut/guide-rera-forms-dubai/", publisher: "Bayut", date: "2026-12-24" }
+  - { title: "Over 250 agents fined for AML non-compliance", url: "https://propertymark.co.uk/resource/over-250-agents-fined-for-aml-non-compliance.html", publisher: "Propertymark", date: "2024-04-17" }
+  - { title: "Seven misconceptions REALTORS may have about FINTRAC", url: "https://www.crea.ca/cafe/seven-misconceptions-realtors-may-have-about-fintrac/", publisher: "CREA", date: "2026-12-24" }
+---
+
+## How it works
+
+A deal starts as a row in your deals sheet: unit, deal type, buyer, seller or landlord and tenant, agent. Adding the row creates a Google Drive folder for the deal and builds its checklist from the deal type. A Dubai resale might need both parties' IDs, the title deed, Form F and cheque copies; a lease needs the tenant's ID, the tenancy contract and the cheques; a company buyer adds the trade licence and ownership records.
+
+Each party gets one link by email or WhatsApp. The upload form lists only the items that person owes, in plain words, so a seller is never asked for the tenant's cheque. Every file uploaded is renamed with the deal, the party and the document type, and saved in the deal folder. The checklist in the sheet ticks itself.
+
+Every two days, anyone with missing items gets a short reminder listing only what is still outstanding. When every item is in, the back office and the agent get an alert that the file is complete and ready for the next step.
+
+## What the people involved see
+
+**Clients** see one short message with a link, and a form that tells them exactly what to upload. They can come back to it later.
+
+**Agents** stop chasing documents in their own chats. They see the deal's progress in the sheet and get an alert when it is complete.
+
+**The back office** sees one checklist per deal, with the latest copy of each file in a predictable place, instead of searching inboxes and phones.
+
+## Edge cases we handle
+
+**Wrong file uploaded.** The back office marks the item rejected with a reason, and the client gets a message asking for it again.
+
+**Document already on file.** A repeat client's valid ID can be linked from an earlier deal folder instead of requested again.
+
+**Staff override.** Someone in the office can tick an item received by hand, for example when an original was seen in person.
+
+**Opt-out.** Reminders stop if a client asks, and the agent is told so they can follow up personally.
+
+## Why this matters in real estate
+
+The paperwork is a legal requirement, not just admin. UAE brokers must keep buyer and seller IDs, receipts, contracts and sales agreements, and ownership records for company buyers, for at least five years <Source id="1"/>. Dubai deals also run on a set of RERA forms, from the owner's listing agreement to the sale memorandum <Source id="2"/>. In the UK, more than 250 agents were fined over £1.6m for anti-money-laundering failures that included missing documents and incomplete due diligence <Source id="3"/>. In Canada, a receipt-of-funds record needs details such as the source account for non-cash payments <Source id="4"/>. A deal folder that fills itself, with a dated record of what arrived when, makes all of these easier to show.
+
+## What it connects to
+
+The deals sheet can be a Google Sheet or your CRM, if it exposes deals through an API or a webhook. The folder for each deal sits in your shared Drive under one structure, for example by year, then by unit, so anyone in the office can find a file without asking. The same flow feeds our compliance checks: when a deal is flagged for review, the compliance officer opens the folder that this flow already filled. It can also start the next step automatically, such as drafting the sale memorandum or tenancy contract from a Google Docs template once the parties' details are complete, for a person in the office to check before it is sent for signing.
+
+## Getting started
+
+We start with the free lead-leak audit. We list the documents your deals need by type and market, set up the deals sheet and Drive folders, write the upload forms and reminders with you, and run the next few deals through it with your back office. Then we report how long files took to complete and how many reminders they needed.
+
+<CTA to="audit" />

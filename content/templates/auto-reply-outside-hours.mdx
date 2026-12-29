@@ -1,0 +1,53 @@
+---
+title: "Gmail auto-reply outside business hours"
+seoTitle: "Gmail Auto-Reply Outside Business Hours, Free Script"
+description: "Reply automatically to emails that arrive at night, on weekly offs and holidays, once per sender per day, skipping newsletters."
+primaryKeyword: "gmail auto reply outside business hours"
+secondaryKeywords: ["gmail out of office script", "after hours email auto reply"]
+ogHeadline: "Auto-reply after hours"
+answer: "This free Apps Script replies automatically to emails that arrive after closing time, on your weekly off and on holidays you list. Each sender gets at most one reply a day, newsletters and no-reply senders are skipped, and emails during working hours are left for you to answer."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: apps-script
+category: email
+needs: ["Google account", "Gmail"]
+setupMinutes: 5
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: lead-follow-up-automation
+related: ["gmail-to-sheet-log", "form-responses-email-alert"]
+---
+
+## What you need
+
+- A Google account (free Gmail or Google Workspace)
+- Standalone script (script.google.com)
+
+## Settings (`CONFIG` at the top of `Code.gs`)
+
+| Setting | What it does | Default |
+|---|---|---|
+| `OPEN_HOUR / CLOSE_HOUR` | Working hours (24h) | 9 / 19 |
+| `WEEKLY_OFF` | Closed days | Sun |
+| `HOLIDAYS` | Closed dates, yyyy-MM-dd | national holidays |
+| `BUSINESS_NAME` | Sender name | Your Business Name |
+| `REPLY_TEXT` | Reply wording; `{{hours}}` and `{{business}}` are filled in | (edit, add your WhatsApp number) |
+| `SKIP_SENDERS` | Addresses containing these words get no reply | noreply, no-reply, … |
+
+## Setup
+
+1. Go to [script.google.com](https://script.google.com) → **New project**. Paste `Code.gs`, change `CONFIG`, **Save**.
+2. In **Project Settings**, set the time zone to yours (for India: Asia/Kolkata).
+3. Choose `setup` and click **Run**. Allow permissions. From now on, emails that arrive outside hours get your reply within 5 minutes.
+
+The first time, Google shows **"Google hasn't verified this app"**. That is normal for your own scripts: click **Advanced → Go to (project name) → Allow**. The script runs only inside your account; nothing is sent to Innovgeist.
+
+## Good to know
+
+- Only emails in the Primary inbox are answered: promotions, social, updates, mailing lists and automatic emails are skipped.
+- Each sender gets at most one auto-reply per day.
+- To stop it, open the project → **Triggers** (clock icon) and delete the `autoReply` trigger.

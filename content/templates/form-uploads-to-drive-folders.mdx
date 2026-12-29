@@ -1,0 +1,52 @@
+---
+title: "Google Form uploads into tidy Drive folders"
+seoTitle: "Organise Google Form Uploads into Drive Folders"
+description: "Move files uploaded through a Google Form into one Drive folder per person (and per date), renamed with the person's name."
+primaryKeyword: "google form file upload folder"
+secondaryKeywords: ["google form upload rename file", "google forms drive folder script"]
+ogHeadline: "Form uploads, sorted"
+answer: "This free Apps Script moves files uploaded through a Google Form into one Google Drive folder per person, and optionally per date, and renames each file with the person's name. It suits admissions, hiring and CA firms that collect ID proofs, resumes or bills through a form."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: apps-script
+category: files
+needs: ["Google account", "Google Forms", "Google Drive", "Gmail"]
+setupMinutes: 5
+difficulty: easy
+license: "Apache-2.0"
+credit: "Google LLC (googleworkspace/apps-script-samples), modified by Innovgeist"
+sourceUrl: "https://github.com/googleworkspace/apps-script-samples/tree/main/solutions/automations/upload-files"
+related: ["form-responses-email-alert", "gmail-attachments-to-drive"]
+---
+
+## What you need
+
+- A Google account (free Gmail or Google Workspace)
+- Bound to a Google Form
+
+## Settings (`CONFIG` at the top of `Code.gs`)
+
+| Setting | What it does | Default |
+|---|---|---|
+| `ROOT_FOLDER_NAME` | Main Drive folder | Form uploads |
+| `FOLDER_BY_QUESTION` | Question whose answer names the sub-folder (blank = none) | Name |
+| `ADD_DATE_FOLDER` | Add a yyyy-MM-dd folder level | true |
+| `RENAME_FILES` | Prefix each file with the person's name | true |
+| `ALERT_EMAIL` | Optional email with the folder link | (blank) |
+
+## Setup
+
+1. Your form needs at least one **File upload** question and a short-answer question for the name.
+2. In the form editor click **⋮ → Apps Script**, paste `Code.gs`, change `CONFIG`, **Save**.
+3. Run `setup` once and allow the permissions. The log shows the link to the main folder.
+4. Submit a test response with a file. It appears in `Form uploads / <date> / <name>`.
+
+The first time, Google shows **"Google hasn't verified this app"**. That is normal for your own scripts: click **Advanced → Go to (project name) → Allow**. The script runs only inside your account; nothing is sent to Innovgeist.
+
+## Good to know
+
+- Google first stores uploads in the form's own response folder; the script moves them, so they no longer appear there.
+- Only the form owner's Drive is used. Uploaders need a Google account (a Google Forms rule for file uploads).

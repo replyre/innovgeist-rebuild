@@ -1,0 +1,78 @@
+---
+title: "School fee reminders that stop when paid, sent from your fee sheet"
+seoTitle: "School Fee Reminder Automation That Stops When Paid"
+description: "Polite fee reminders to parents on WhatsApp or email before and on the due date, sent from your fee sheet and stopped the moment a fee is marked paid."
+primaryKeyword: "school fee reminder automation"
+secondaryKeywords: ["fee reminder message to parents", "whatsapp fee reminder", "automatic fee reminder for school"]
+answer: "School fee reminder automation reads each family's amount and due date from a Google Sheet and sends the parent a polite WhatsApp or email reminder before the due date and on the day, with your payment details. Reminders stop the moment the office marks the fee paid, and overdue fees alert the office instead of sending harsher messages automatically."
+markets: [in, ae]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Fee reminders that stop when paid"
+ogBefore: "Calling parents one by one"
+industry: schools
+category: "Fees & accounts"
+basedOn: google-sheets-automation
+problem: "Every term the office calls or messages parents one by one about fees. It takes days, the tone depends on who is calling, and reminders stop as soon as admissions or exams make the office busy. Parents who already paid still get chased because the list was out of date."
+workflow:
+  - trigger: "Fee due date comes up in your fee sheet"
+  - action: "Polite reminder to the parent before the due date"
+  - action: "Reminder on the due date, with payment details"
+  - action: "Reminders stop when the fee is marked paid"
+  - action: "Office alerted about overdue fees"
+stack: ["Google Sheets", "n8n", "WhatsApp Business API", "Gmail", "Google Docs"]
+demo:
+  contact: "Green Valley School"
+  side: "Meanwhile, in the fee sheet"
+  steps:
+    - { log: "Term 2 fee due in 5 days: 214 students", at: "09:00" }
+    - { biz: "Dear Mr Mehta, a reminder that Aarav's Term 2 fee of ₹28,500 is due on 10 Jan.", buttons: ["Pay online", "Payment details"], at: "09:00" }
+    - { biz: "Today is the last date for Aarav's Term 2 fee. You can pay online or at the school office.", buttons: ["Pay online"], at: "09:00" }
+    - { them: "Paid just now, reference ending 4821.", at: "11:15" }
+    - { log: "Marked paid by the office, reminders stopped", at: "11:40" }
+    - { log: "Office alerted: 17 fees overdue", at: "17:00" }
+whatYouGet:
+  - "A fee sheet with one row per student: parent, class, term, amount, due date and paid status"
+  - "Reminder messages written with you and approved by Meta, with a Stop button"
+  - "A workflow that sends reminders before and on the due date and stops when a row is marked paid"
+  - "An alert to the office for each overdue fee, so a person decides the next step"
+  - "Every reminder and reply logged next to the student's row"
+  - "Optional: payments marked from your gateway or bank export, with a PDF receipt emailed to the parent"
+measuredBy:
+  - "Reminders delivered and read"
+  - "Fees paid by the due date, before and after"
+  - "Overdue fees flagged to the office"
+faqs:
+  - q: "Does it connect to our school management software?"
+    a: "It works from a Google Sheet by default, which the office can update or paste an export into. If your school software can export fee dues or send them to a webhook, we check during the free audit whether the reminders can read from it directly instead."
+  - q: "What happens when a parent has already paid?"
+    a: "The office marks the row as paid and the reminders for that student stop straight away. If a parent replies saying they have paid, the office is alerted to check and update the sheet, so nobody gets chased for a fee that is already settled."
+  - q: "Will parents get harsh or repeated messages?"
+    a: "No. Parents get a polite reminder before the due date and one on the day. After that, overdue fees alert your office rather than sending more messages, so a person decides how to follow up with each family."
+  - q: "Can parents stop the messages?"
+    a: "Yes. Every reminder is an approved WhatsApp template with a Stop button. If a parent taps it, they are marked in the sheet and get no more automated messages, and the office can follow up in person."
+---
+
+## How it works
+
+Your fee sheet is the single source of truth. Each row holds the student's name and class, the parent's WhatsApp number, the term, the amount, the due date and a paid column. The office keeps working the way it does today: when a payment comes in, someone marks the row as paid.
+
+The workflow checks the sheet every morning. A few days before a fee is due, the parent gets a friendly reminder with the student's name, the term, the amount and how to pay. On the due date they get one more. The moment a row is marked paid, that student drops out of the reminders.
+
+## What the parent sees
+
+A short, polite message from the school's own WhatsApp number. It names the student and the term, shows the amount and due date, and explains how to pay. It never threatens late fees or uses a harsh tone, because the message is written and approved with you before anything goes out.
+
+## What the office sees
+
+Every reminder sent, every reply and every opt-out is written back into the sheet, next to the student's row. When a fee goes overdue, the office gets an alert instead of the parent getting another message. A person then decides whether to call, send a personal note or wait.
+
+## Why a sheet and not a new system
+
+Most schools already track fees in a spreadsheet or can export them from their school software. Starting from a sheet means nothing changes for the office, there is no new login to learn, and the data stays in your own Google account. If your school software can send fee data directly, we can read from it during setup.
+
+## Getting started
+
+We start with the free lead-leak audit. We look at how fees are tracked today, set up the fee sheet with your office, write the reminder messages with you, get them approved, and run the first term's reminders with your team watching. Then we report what was sent, read and paid.

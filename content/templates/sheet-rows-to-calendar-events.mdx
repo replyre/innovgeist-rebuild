@@ -1,0 +1,65 @@
+---
+title: "Turn Google Sheet rows into Google Calendar events"
+seoTitle: "n8n Google Sheets to Google Calendar Events"
+description: "Add a row to a Google Sheet and it becomes a Google Calendar event with title, time, place and notes. The row is then marked Added."
+primaryKeyword: "google sheets to google calendar"
+secondaryKeywords: ["n8n google calendar create event", "spreadsheet to calendar"]
+ogHeadline: "Sheet rows to events"
+answer: "This free n8n workflow turns each new row in a Google Sheet into a Google Calendar event with the title, date, start and end time, place and notes, then marks the row Added. Staff can plan visits, classes or bookings in a Sheet and see them in everyone's calendar."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: calendar
+needs: ["n8n", "Google Sheets", "Google Calendar"]
+setupMinutes: 15
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: appointment-reminders
+related: ["meeting-reminder-before-event", "emails-to-google-sheet"]
+---
+
+## Who it's for
+
+Teams that plan in a Sheet but live in their calendar: coaching classes, clinics, event planners, field teams.
+
+## What you need
+
+- An n8n account
+- A Google account (Sheets and Calendar)
+
+**Cost:** Free apart from your n8n plan.
+
+## Google Sheet layout
+
+Row 1 headings: `Title`, `Date`, `Start time`, `End time`, `Location`, `Description`, `Status`. Write dates as `2026-12-30` and times as `14:30` (24-hour). Leave *Status* empty; the workflow fills it.
+
+## Setup
+
+1. Import `workflow.json` in n8n.
+2. Create the Sheet with the headings above.
+3. Open **New row in Sheet**, connect Google Sheets (Trigger credential), paste the Sheet link and pick the tab.
+4. Open **Create calendar event**, connect Google Calendar and choose the calendar.
+5. Open **Mark row as added**, connect Google Sheets and select the same Sheet and tab.
+6. In **Workflow settings** set *Timezone* to yours (e.g. Asia/Kolkata or Asia/Dubai).
+7. Save and switch to **Active**.
+
+## Test it
+
+Add a row for tomorrow at 11:00. Within a minute or two it should appear in Google Calendar and the row's Status should read *Added*.
+
+## Common problems
+
+- **Event at the wrong time**: Set the workflow time zone (Workflow settings → Timezone) to match your calendar.
+- **Event not created, date error**: Use the date format 2026-12-30. Make the Date column *Plain text* in Sheets (Format → Number → Plain text).
+- **Old rows were not added**: The trigger only picks up rows added after you activate it.
+- **Status not updated**: Check the *Status* heading is spelled exactly and **Mark row as added** points to the same tab.
+
+## Make it yours
+
+- Add guests: in **Create calendar event** add *Attendees* mapped to an `Email` column.
+- Add a Google Meet link with the *Conference Data* option.
+- Use a different colour per type by adding a `Type` column and the *Color* option.

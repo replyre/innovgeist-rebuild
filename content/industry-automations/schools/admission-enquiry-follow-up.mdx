@@ -1,0 +1,85 @@
+---
+title: "Admission enquiry follow-up for schools: every parent answered"
+seoTitle: "Admission Enquiry Follow-up Automation for Schools"
+description: "Every admission enquiry logged, the admissions office alerted on WhatsApp, an instant reply to the parent and a follow-up when nobody has called back yet."
+primaryKeyword: "admission enquiry follow-up"
+secondaryKeywords: ["school admission enquiry management", "admission enquiry whatsapp reply", "school lead follow-up"]
+answer: "Admission enquiry follow-up logs every parent enquiry from your website, ads and directories in one Google Sheet, alerts the admissions office on WhatsApp, and sends the parent an instant reply from your school's number. If nobody has called the parent back by the next day, the office is reminded and the parent gets a polite follow-up, so no enquiry is lost in admission season."
+markets: [in, ae]
+published: 2026-12-24
+updated: 2026-12-24
+reviewEvery: 90d
+status: published
+ogHeadline: "Every admission enquiry answered"
+ogBefore: "Parents waiting for a call back"
+industry: schools
+category: "Admissions"
+basedOn: lead-follow-up-automation
+problem: "In admission season, enquiries arrive from the website, ads and directories faster than the office can call back. Parents enquire at several schools the same evening, and the school that replies first usually gets the campus visit."
+workflow:
+  - trigger: "Parent enquires on your website, an ad or a directory"
+  - action: "Enquiry logged in your Google Sheet"
+  - action: "Admissions office alerted on WhatsApp"
+  - action: "Instant reply to the parent"
+  - action: "Follow-up if nobody has called back"
+stack: ["WhatsApp Business API", "Google Sheets", "n8n"]
+leadSources:
+  - { name: "Website forms", via: "Your admission enquiry form" }
+  - { name: "Facebook & Instagram lead ads", via: "Meta's lead ads API" }
+  - { name: "Google Ads lead forms", via: "Webhook from your Google Ads account" }
+  - { name: "Enquiry emails", via: "Lead emails from school directories" }
+ogThread:
+  message: "Hi, are admissions open for Class 3 for next year?"
+  reply: "Thanks Mrs Sharma, we've got your enquiry. Our admissions team will message you shortly."
+  log: ["Enquiry added to sheet", "Admissions alerted"]
+  buyer: "Mrs Sharma"
+  agent: "Admissions"
+  interest: "Class 3 admission"
+demo:
+  contact: "Green Valley School"
+  side: "Meanwhile, in the admissions office"
+  steps:
+    - { log: "Mrs Sharma enquired on the website: Class 3", at: "19:05" }
+    - { log: "Enquiry added to the sheet", at: "19:05" }
+    - { log: "Admissions alerted on WhatsApp", at: "19:05" }
+    - { biz: "Thanks Mrs Sharma, we've got your enquiry for Class 3. Our admissions team will message you shortly.", at: "19:05" }
+    - { them: "Thank you. Is there a school visit this Saturday?", at: "19:12" }
+    - { log: "Follow-up set if nobody calls back by noon", at: "19:12" }
+whatYouGet:
+  - "Every admission enquiry from every source in one Google Sheet, with the class and source"
+  - "A WhatsApp alert to the admissions office for each new enquiry"
+  - "An instant reply to the parent from your school's number, approved by Meta"
+  - "A follow-up to the parent and a reminder to the office when nobody has called back"
+  - "A weekly report of enquiries, replies and campus visits booked"
+measuredBy:
+  - "Time to first reply"
+  - "Enquiries answered, as a share of all enquiries"
+  - "Campus visits booked from enquiries"
+faqs:
+  - q: "Which enquiry sources can it handle?"
+    a: "Your website enquiry form, Facebook and Instagram lead ads, Google Ads lead forms and enquiry emails from school directories. Each one lands in the same sheet and triggers the same alert and reply, so the office works from one list instead of several inboxes."
+  - q: "Does the parent know it is an automatic reply?"
+    a: "The first reply is short and honest: it thanks the parent, confirms the enquiry was received and says the admissions team will be in touch. The real conversation happens with your staff, and the automation just makes sure the parent is never left waiting."
+  - q: "What does the follow-up say?"
+    a: "If nobody from the office has marked the enquiry as contacted by the next day, the parent gets a polite note asking a good time to talk or offering a campus visit, and the office gets a reminder. The wording is agreed with you and approved before it goes live."
+---
+
+## How it works
+
+A parent fills in your website form, taps a lead ad or enquires through a school directory. Within seconds the enquiry is added to a Google Sheet with the parent's name, number, the class they asked about and where they came from. The admissions office gets a WhatsApp alert with a one-tap link to reply, and the parent gets a short reply from the school's own number.
+
+## When nobody calls back
+
+Admission season is busy. If an enquiry is still not marked as contacted the next day, the office gets a reminder and the parent gets a polite follow-up offering a call or a campus visit. Once a counsellor speaks to the parent and updates the row, the follow-ups stop.
+
+## Why speed matters for schools
+
+Parents research schools in the evening and enquire at several at once. The school that answers first, clearly and politely, is the one that gets the visit. An instant reply means your school is first in the parent's WhatsApp, even when the office is closed.
+
+## What stays the same
+
+Your admissions team keeps talking to parents the way they do today. The automation only makes sure every enquiry is captured, every parent hears back at once, and nobody slips through when the office is busy. Everything sits in a sheet your team already knows how to use.
+
+## Getting started
+
+We start with the free lead-leak audit: we send a test enquiry through each of your sources and time the reply. Then we connect the sources, write the reply and follow-up messages with you, get them approved and go live with your team watching the first week.
