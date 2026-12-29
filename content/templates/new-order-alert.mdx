@@ -1,0 +1,59 @@
+---
+title: "Get a Slack alert for every new store order"
+seoTitle: "n8n WooCommerce New Order Alert to Slack"
+description: "Each new WooCommerce order is posted to a Slack channel with customer, total and items. Big orders are flagged so the team handles them first."
+primaryKeyword: "woocommerce order notification slack"
+secondaryKeywords: ["n8n woocommerce slack", "shopify order alert slack"]
+ogHeadline: "New order alerts"
+answer: "This free n8n workflow posts every new WooCommerce order to a Slack channel with the customer, total and items, and flags high-value orders so the team packs them first. A note inside the workflow shows how to swap the trigger for Shopify if that is your store."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: ecommerce
+needs: ["n8n", "WooCommerce (or Shopify)", "Slack"]
+setupMinutes: 20
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+related: ["form-leads-to-whatsapp-alert", "emails-to-google-sheet"]
+---
+
+## Who it's for
+
+Online stores where the team works in Slack and needs to see orders without logging into the store admin.
+
+## What you need
+
+- An n8n account
+- A WooCommerce store with REST API keys (or a Shopify store)
+- A Slack workspace
+
+**Cost:** Free apart from your n8n plan.
+
+## Setup
+
+1. Import `workflow.json` in n8n.
+2. In WordPress go to **WooCommerce → Settings → Advanced → REST API** and create a key with *Read* access.
+3. Open **New WooCommerce order** and create a WooCommerce credential with the key, secret and your store URL.
+4. Open both Slack nodes, connect Slack and choose the channel (e.g. #orders). Invite the n8n app to that channel.
+5. In **Order summary** change `5000` in *highValue* to your own limit.
+6. Save and switch to **Active**. n8n registers the webhook in WooCommerce for you.
+
+## Test it
+
+Place a test order in your store (or use a coupon that makes it free). A message should appear in the Slack channel within seconds.
+
+## Common problems
+
+- **No message after an order**: Check **WooCommerce → Settings → Advanced → Webhooks**: there should be an *Active* webhook pointing to n8n. Your store must be reachable on https.
+- **Slack error 'not_in_channel'**: Invite the n8n Slack app to the channel.
+- **High-value flag never shows**: WooCommerce sends totals as text; the template converts it, but check the limit in **Order summary** is in the same currency as your store.
+
+## Make it yours
+
+- Use Shopify: follow the Shopify note inside the workflow.
+- Send to WhatsApp instead of Slack by swapping the Slack nodes for WhatsApp nodes.
+- Add every order to a Google Sheet with a Sheets *Append* node after **Order summary**.

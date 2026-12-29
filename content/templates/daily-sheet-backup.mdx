@@ -1,0 +1,50 @@
+---
+title: "Nightly Google Sheet backup"
+seoTitle: "Automatic Daily Backup of a Google Sheet, Free Script"
+description: "A dated copy of your important Google Sheet (and other files) saved to a backup folder every night, keeping the last 30."
+primaryKeyword: "google sheets automatic backup"
+secondaryKeywords: ["backup google sheet daily", "google sheets version backup script"]
+ogHeadline: "Nightly Sheet backup"
+answer: "This free Apps Script saves a dated copy of your important Google Sheet, and any other files you list, into a backup folder every night. It keeps the last 30 copies and deletes older ones, so a wrong edit or a deleted tab can be recovered from yesterday's copy in a minute."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: apps-script
+category: admin
+needs: ["Google account", "Google Sheets", "Google Drive"]
+setupMinutes: 3
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+related: ["gmail-attachments-to-drive", "form-uploads-to-drive-folders"]
+---
+
+## What you need
+
+- A Google account (free Gmail or Google Workspace)
+- Bound to a Google Sheet
+
+## Settings (`CONFIG` at the top of `Code.gs`)
+
+| Setting | What it does | Default |
+|---|---|---|
+| `BACKUP_FOLDER_NAME` | Drive folder for copies | Sheet backups |
+| `EXTRA_FILE_IDS` | Other files to back up (the ID from their URL) | [] |
+| `KEEP_LAST` | How many copies to keep per file | 30 |
+| `BACKUP_HOUR` | Hour of the night (24h) | 23 |
+| `ALSO_SAVE_EXCEL` | Also save an .xlsx copy | false |
+
+## Setup
+
+1. Open the Sheet to protect. **Extensions → Apps Script**, paste `Code.gs`, change `CONFIG`, **Save**.
+2. Reload the sheet. Click **Innovgeist → 1. Turn on nightly backup** and allow permissions.
+3. Click **Innovgeist → 2. Back up now** once to see the first copy in Drive.
+
+The first time, Google shows **"Google hasn't verified this app"**. That is normal for your own scripts: click **Advanced → Go to (project name) → Allow**. The script runs only inside your account; nothing is sent to Innovgeist.
+
+## Good to know
+
+- Old copies go to Drive's trash (kept 30 days by Google), not deleted for ever.
+- To restore, open a backup copy and use **File → Make a copy**, or copy the tab you need back.

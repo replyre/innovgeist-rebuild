@@ -1,0 +1,52 @@
+---
+title: "Lead follow-up reminder digest"
+seoTitle: "Lead Follow-up Reminder Sheet with Daily Email"
+description: "A simple lead tracker in Google Sheets that emails you every morning with who to call today and who you forgot. Free, with a setup guide."
+primaryKeyword: "lead follow up reminder google sheets"
+secondaryKeywords: ["sales follow up tracker google sheets", "lead tracker google sheets"]
+ogHeadline: "Who to call today"
+answer: "This free Apps Script turns a Google Sheet into a simple lead tracker that emails you every morning with the leads to call today and the ones you missed. You set a next follow-up date on each row, and the digest makes sure nobody waits days for a call back."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: apps-script
+category: leads
+needs: ["Google account", "Google Sheets", "Gmail"]
+setupMinutes: 5
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: lead-follow-up-automation
+related: ["payment-reminder-emails", "website-enquiry-to-sheet"]
+---
+
+## What you need
+
+- A Google account (free Gmail or Google Workspace)
+- Bound to a Google Sheet
+
+## Settings (`CONFIG` at the top of `Code.gs`)
+
+| Setting | What it does | Default |
+|---|---|---|
+| `DIGEST_EMAIL` | Who gets the daily list | you@yourbusiness.com |
+| `SEND_HOUR` | Hour of the day (24h) | 8 |
+| `SKIP_DAYS` | Days with no email | Sun |
+| `CLOSED_STATUSES` | Statuses that are never listed | Won, Lost |
+
+## Setup
+
+1. Create a Google Sheet. **Extensions → Apps Script**, paste `Code.gs`, change `CONFIG`, **Save**.
+2. Reload the sheet. Click **Innovgeist → 1. Set up this sheet**. A `Leads` tab with a status drop-down is created and the morning email is switched on.
+3. Add leads. Always fill **Next follow-up** with the date you should call next.
+4. Each morning you get one email: **Call today** and **Overdue**, with tap-to-call phone numbers.
+5. After each call, change **Status** or **Notes** and set a new **Next follow-up**. **Last contacted** fills in by itself.
+
+The first time, Google shows **"Google hasn't verified this app"**. That is normal for your own scripts: click **Advanced → Go to (project name) → Allow**. The script runs only inside your account; nothing is sent to Innovgeist.
+
+## Good to know
+
+- No email is sent on days with nothing due.
+- Want leads added automatically from your website, Meta ads or WhatsApp? That's the done-for-you version we build.

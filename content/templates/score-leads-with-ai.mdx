@@ -1,0 +1,65 @@
+---
+title: "Score every new lead in your Google Sheet with AI"
+seoTitle: "n8n AI Lead Scoring in Google Sheets (Free Template)"
+description: "When a lead lands in your Google Sheet, AI scores it 1 to 10 against your own criteria and writes the score and a one-line reason back to the row."
+primaryKeyword: "ai lead scoring google sheets"
+secondaryKeywords: ["n8n lead scoring", "openai lead qualification"]
+ogHeadline: "AI scores your leads"
+answer: "This free n8n workflow scores each new lead in your Google Sheet from 1 to 10 with OpenAI, using criteria you write in plain English, and writes the score and a one-line reason back to the row. Your team can sort by score and call the best leads first."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: sales
+needs: ["n8n", "Google Sheets", "OpenAI API"]
+setupMinutes: 20
+difficulty: medium
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: lead-follow-up-automation
+related: ["lead-follow-up-until-reply", "contact-form-sorted-by-topic"]
+---
+
+## Who it's for
+
+Anyone whose leads come into a Google Sheet (Google Forms, ad lead forms, website forms) and who has more leads than time.
+
+## What you need
+
+- An n8n account
+- A Google account
+- An OpenAI API key
+
+**Cost:** OpenAI charges per use; the template uses the low-cost gpt-4o-mini model. Check OpenAI's pricing page.
+
+## Google Sheet layout
+
+Keep your existing lead columns (e.g. `Name`, `Phone`, `Company`, `Message`) and add two empty columns: `Score` and `Reason`.
+
+## Setup
+
+1. Import `workflow.json` in n8n.
+2. Add the `Score` and `Reason` columns to your leads Sheet.
+3. Open **New lead in Sheet**, connect Google Sheets, paste the Sheet link and choose the tab.
+4. Open **OpenAI** and create a credential with your API key.
+5. Open **Score the lead** and replace the *YOUR CRITERIA* line with what a good lead means for you.
+6. Open **Write score to Sheet**, connect Google Sheets and choose the same Sheet and tab.
+7. Save and switch to **Active**.
+
+## Test it
+
+Add a test lead row with a clear need and phone number, then one with only a name. Within a minute both rows should get a Score and Reason, and the first should score higher.
+
+## Common problems
+
+- **Score not written**: The *Score* and *Reason* headings must match exactly, and both nodes must point to the same tab.
+- **All leads get similar scores**: Make your criteria more specific (city, budget range, service).
+- **OpenAI quota or rate-limit error**: Add billing credit to your OpenAI account.
+
+## Make it yours
+
+- Get a WhatsApp or email alert for leads scoring 8 or more by adding an IF node after **Write score to Sheet**.
+- Ask for a suggested first message too: add a `firstMessage` field to **Score format** and a column in the Sheet.
+- Run it on Google Forms responses by pointing the trigger at the form's response Sheet.

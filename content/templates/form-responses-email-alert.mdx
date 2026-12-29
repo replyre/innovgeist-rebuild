@@ -1,0 +1,55 @@
+---
+title: "Google Form response email alert + auto-reply"
+seoTitle: "Google Form Email Alert and Auto-Reply Script"
+description: "Get every Google Form answer in your inbox the moment it arrives, and send the person an automatic thank-you email. Free, with a setup guide."
+primaryKeyword: "google form email notification"
+secondaryKeywords: ["google form auto reply email", "google forms notification script"]
+ogHeadline: "Form answers in your inbox"
+answer: "This free Apps Script emails you every Google Form answer the moment it arrives and sends the person who filled the form an automatic thank-you email. It works on any Google Form, needs no add-on and runs inside your own Google account, so customer answers never pass through anyone else."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: apps-script
+category: leads
+needs: ["Google account", "Google Forms", "Gmail"]
+setupMinutes: 5
+difficulty: easy
+license: "Apache-2.0"
+credit: "Google LLC (googleworkspace/apps-script-samples), modified by Innovgeist"
+sourceUrl: "https://github.com/googleworkspace/apps-script-samples/tree/main/forms/notifications/notification.gs"
+leadsTo: lead-follow-up-automation
+related: ["form-uploads-to-drive-folders", "website-enquiry-to-sheet"]
+---
+
+## What you need
+
+- A Google account (free Gmail or Google Workspace)
+- Bound to a Google Form
+
+## Settings (`CONFIG` at the top of `Code.gs`)
+
+| Setting | What it does | Default |
+|---|---|---|
+| `OWNER_EMAILS` | Who gets the alert (comma separated) | you@yourbusiness.com |
+| `BUSINESS_NAME` | Sender name on both emails | Your Business Name |
+| `EMAIL_QUESTION_TITLE` | Exact title of the form question that asks for email | Email |
+| `NAME_QUESTION_TITLE` | Exact title of the name question | Name |
+| `SEND_AUTO_REPLY` | Send the thank-you email | true |
+| `AUTO_REPLY_SUBJECT / AUTO_REPLY_TEXT` | Thank-you email. `{{name}}` and `{{business}}` are filled in | (edit) |
+
+## Setup
+
+1. Open your Google Form in edit mode. Click the **⋮** menu → **Apps Script**.
+2. Delete the sample code, paste `Code.gs`, change the `CONFIG` values and click **Save**.
+3. Choose `setup` in the function list at the top and click **Run**. Allow the permissions Google asks for.
+4. Submit the form once yourself. You should get the alert, and the thank-you email if you gave an email.
+
+The first time, Google shows **"Google hasn't verified this app"**. That is normal for your own scripts: click **Advanced → Go to (project name) → Allow**. The script runs only inside your account; nothing is sent to Innovgeist.
+
+## Good to know
+
+- If the form collects email addresses automatically (Settings → Responses → Collect email addresses), that address is used for the reply.
+- Hit **Reply** on the alert email to answer the person directly.
+- Running `setup` again does not create a second trigger.

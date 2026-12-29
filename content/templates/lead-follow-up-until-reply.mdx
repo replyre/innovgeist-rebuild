@@ -1,0 +1,64 @@
+---
+title: "Follow up every lead by email until they reply"
+seoTitle: "n8n Lead Follow-up Emails Until They Reply"
+description: "Every morning it emails leads due for a follow-up from your Google Sheet, up to 3 polite messages 2 days apart, and stops once they reply."
+primaryKeyword: "automated lead follow up email"
+secondaryKeywords: ["n8n follow up email sequence", "email follow up automation google sheets"]
+ogHeadline: "Follow up until they reply"
+answer: "This free n8n workflow sends up to three polite follow-up emails, two days apart, to leads in your Google Sheet, every morning at ten. It counts each follow-up, sets the next date and stops when the lead's status is Replied, so no enquiry is dropped after one unanswered email."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: leads
+needs: ["n8n", "Google Sheets", "Gmail"]
+setupMinutes: 20
+difficulty: easy
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: lead-follow-up-automation
+related: ["score-leads-with-ai", "emails-to-google-sheet"]
+---
+
+## Who it's for
+
+Anyone who sends quotes or details and then forgets to follow up: agencies, real estate, coaching, B2B sellers.
+
+## What you need
+
+- An n8n account
+- A Google account (Sheets and Gmail)
+
+**Cost:** Free apart from your n8n plan. Gmail's normal daily sending limits apply.
+
+## Google Sheet layout
+
+Row 1 headings: `Name`, `Email`, `Status`, `FollowUpCount`, `NextFollowUp`, `LastFollowUp`. For each new lead set Status = `Waiting`, FollowUpCount = `0`, NextFollowUp = the date of the first follow-up (e.g. `2026-12-30`). Format the NextFollowUp column as *Plain text*.
+
+## Setup
+
+1. Import `workflow.json` in n8n.
+2. Create the Sheet with the headings above and add a test lead with your own email.
+3. Open **Get waiting leads**, connect Google Sheets, paste the link and choose the tab.
+4. Open **Pick leads due today**: replace `YOUR BUSINESS NAME` and edit the three messages if you like.
+5. Open **Send follow-up email** and connect Gmail.
+6. Open **Update lead row**, connect Google Sheets and choose the same Sheet and tab.
+7. In **Workflow settings** set your time zone. Save and switch to **Active**.
+
+## Test it
+
+Add a lead with your own email, Status `Waiting`, FollowUpCount `0`, NextFollowUp = today. Click **Test workflow**: you should get email 1, and the row should show FollowUpCount 1 and a NextFollowUp 2 days later.
+
+## Common problems
+
+- **Nobody gets an email**: Status must be exactly `Waiting` and NextFollowUp must be today or earlier, written as 2026-12-30.
+- **Lead keeps getting emails after replying**: Change their Status to `Replied`. To do it automatically, combine with the *Save every new email to a Google Sheet* template and match on the sender.
+- **Row not updated**: **Update lead row** must point to the same tab; the headings must match exactly.
+
+## Make it yours
+
+- Change the gap: edit `days: 2` in **Update lead row**.
+- Add a fourth message: add it to the `messages` list in **Pick leads due today**.
+- Send the follow-up on WhatsApp instead with a WhatsApp node and an approved template.

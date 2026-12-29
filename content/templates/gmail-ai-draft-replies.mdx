@@ -1,0 +1,59 @@
+---
+title: "AI drafts replies to emails that need one (Gmail)"
+seoTitle: "n8n Gmail AI Draft Replies Workflow (Free Template)"
+description: "AI reads each new Gmail email, skips newsletters and notifications, and writes a draft reply in the thread. You review it and press send."
+primaryKeyword: "n8n gmail ai reply"
+secondaryKeywords: ["ai email reply gmail", "n8n openai gmail draft"]
+ogHeadline: "AI drafts your replies"
+answer: "This free n8n workflow reads each new Gmail email with OpenAI, skips newsletters and notifications, and writes a draft reply inside the same thread. Nothing is sent automatically: you open Gmail, check the draft, edit if needed and press Send. It needs an OpenAI API key, which is paid by usage."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: email
+needs: ["n8n", "Gmail", "OpenAI API"]
+setupMinutes: 20
+difficulty: medium
+license: "MIT"
+credit: "Innovgeist"
+related: ["emails-to-google-sheet", "contact-form-sorted-by-topic"]
+---
+
+## Who it's for
+
+Owners and small teams who answer many similar emails (prices, availability, timings, order status).
+
+## What you need
+
+- An n8n account
+- A Gmail or Google Workspace account
+- An OpenAI API key (platform.openai.com)
+
+**Cost:** OpenAI charges per use. The template uses the low-cost gpt-4o-mini model; check current prices on OpenAI's pricing page.
+
+## Setup
+
+1. Import `workflow.json` in n8n.
+2. Connect Gmail in **New email** and in **Save reply as draft** (the same account).
+3. Create an OpenAI credential with your API key and select it in **OpenAI (check)** and **OpenAI (write)**.
+4. Open **Write a reply** and replace `YOUR BUSINESS NAME`. Add facts the AI may use (opening hours, address, standard prices) to the instruction text.
+5. Save and switch the workflow to **Active**.
+
+## Test it
+
+Send yourself a question from another email account, e.g. 'Are you open on Sunday?'. Within a minute or two, open that thread in Gmail: a draft reply should be waiting. Send yourself a newsletter-style email too; it should get no draft.
+
+## Common problems
+
+- **No drafts appear**: Check the workflow is Active and the OpenAI key has credit. Open **Executions** in n8n to see where it stopped.
+- **Drafts for emails that don't need one**: Make the instruction in **Needs a reply?** stricter, or narrow the Gmail filter (e.g. only `label:enquiries`).
+- **Reply invents details**: Add the real facts to **Write a reply** and keep the 'don't invent' line.
+- **Wrong reply address**: Some emails come via forms with a no-reply sender; edit *To* in the draft before sending.
+
+## Make it yours
+
+- Change the tone (formal, friendly, Hinglish) in **Write a reply**.
+- Use it for one label only, e.g. `label:support`, in the **New email** filter.
+- Swap OpenAI for another model node (Gemini, Claude) if you prefer.

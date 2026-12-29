@@ -1,0 +1,66 @@
+---
+title: "Send every form lead to your WhatsApp"
+seoTitle: "n8n Form Lead to WhatsApp Alert (Cloud API)"
+description: "Each new form lead is sent to your own WhatsApp within seconds through the WhatsApp Business API, with name, phone and what they need."
+primaryKeyword: "n8n whatsapp lead alert"
+secondaryKeywords: ["whatsapp cloud api n8n", "lead alert on whatsapp"]
+ogHeadline: "Leads on your WhatsApp"
+answer: "This free n8n workflow sends each new form lead to your own WhatsApp within seconds through the WhatsApp Business API (Meta's Cloud API), with the name, phone and what they need. The guide explains the 24-hour rule and includes a switched-off node for an approved template message when that window has closed."
+markets: [in, ae, uk, ca, us]
+published: 2026-12-23
+updated: 2026-12-23
+reviewEvery: 180d
+status: published
+platform: n8n
+category: leads
+needs: ["n8n", "WhatsApp Business API (Meta)"]
+setupMinutes: 30
+difficulty: medium
+license: "MIT"
+credit: "Innovgeist"
+leadsTo: whatsapp-automation
+related: ["contact-form-to-sheet-and-email", "lead-follow-up-until-reply", "new-order-alert"]
+---
+
+## Who it's for
+
+Businesses that live on WhatsApp: real estate, clinics, salons, coaching, home services.
+
+## What you need
+
+- An n8n account
+- A Meta Business account with WhatsApp Business API set up (a phone number added in WhatsApp Manager)
+- A permanent access token for the Cloud API
+
+**Cost:** The n8n part is free on your plan. Meta charges for template messages in many countries; check Meta's WhatsApp pricing page for yours.
+
+## Setup
+
+1. Import `workflow.json` in n8n.
+2. In Meta's WhatsApp Manager, copy your **Phone number ID** and create a permanent access token.
+3. In n8n create a **WhatsApp Business API** credential with the access token and Business Account ID.
+4. Open **Send WhatsApp alert**: choose the credential, paste the Phone number ID, and replace `+91XXXXXXXXXX` with your own WhatsApp number (with country code).
+5. Read the 24-hour rule below and decide between the text node and the template node.
+6. Save, switch to **Active** and share the form's Production URL.
+
+### The 24-hour rule (important)
+WhatsApp only delivers a normal text message from a business if the person has messaged that business number in the last 24 hours. For alerts to arrive at any time, use an **approved message template**:
+1. In WhatsApp Manager create a *Utility* template named `new_lead_alert` with a body like: `New lead: {{1}}, phone {{2}}. Needs: {{3}}`.
+2. Once Meta approves it, activate **Send alert (approved template)** (right-click → Activate) and deactivate **Send WhatsApp alert**.
+
+## Test it
+
+Open the form's Production URL, submit a test lead with your details and check WhatsApp. If nothing arrives, open **Executions** in n8n and read the error from WhatsApp.
+
+## Common problems
+
+- **Message not delivered, error about the 24-hour window**: You're outside the 24-hour window. Use the template node.
+- **Error about the template**: The template name and language (`new_lead_alert|en`) must match Meta exactly, and it must be approved.
+- **Recipient not allowed**: With a Meta test number you must first add your own number as a test recipient in WhatsApp Manager.
+- **Nothing happens**: Make sure the workflow is Active and you used the Production URL.
+
+## Make it yours
+
+- Also save leads to Google Sheets by adding the Sheets node from the *Contact form* template.
+- Send to two team members by duplicating the WhatsApp node with another number.
+- Use your website's own form instead: replace **Lead form** with a Webhook node and post the form to it.
