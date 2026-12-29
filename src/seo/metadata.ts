@@ -13,12 +13,15 @@ export type PageMeta = {
   absoluteTitle?: boolean;
 };
 
+const TITLE_MAX = 60;
+const SUFFIX = ` | ${site.name}`;
+
 export function pageMetadata(p: PageMeta): Metadata {
   const url = absoluteUrl(p.path);
   const index = isIndexable() && !p.noindex;
   const images = p.ogImage ? [{ url: absoluteUrl(p.ogImage), width: 1200, height: 630, alt: p.seoTitle }] : undefined;
   return {
-    title: p.absoluteTitle ? { absolute: p.seoTitle } : p.seoTitle,
+    title: p.absoluteTitle || p.seoTitle.length + SUFFIX.length > TITLE_MAX ? { absolute: p.seoTitle } : p.seoTitle,
     description: p.description,
     alternates: { canonical: url },
     robots: index ? { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } : { index: false, follow: false },
@@ -38,7 +41,7 @@ export function pageMetadata(p: PageMeta): Metadata {
 
 export const rootMetadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: ${site.tagline}`, template: `%s | ${site.name}` },
+  title: { default: `${site.name}: ${site.tagline}`, template: `%s${SUFFIX}` },
   description: site.shortDescription,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],

@@ -4,9 +4,10 @@ import { absoluteUrl, site } from "./site";
 import { CODED, publishedEntries } from "./routes";
 
 const GROUPS: [string, Entry["collection"][]][] = [
-  ["Automation by industry", ["industries", "locations"]],
+  ["Automation by industry", ["industries", "industry-automations", "locations"]],
   ["Use cases", ["use-cases"]],
   ["Case studies", ["case-studies"]],
+  ["Free automation templates", ["templates"]],
   ["Free tools", ["tools"]],
   ["Software and products", ["software", "products"]],
   ["Blog", ["blog"]],

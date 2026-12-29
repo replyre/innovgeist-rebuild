@@ -28,12 +28,19 @@ function readCollection<C extends CollectionName>(name: C, issues: LoadIssue[]):
   const dir = path.join(contentDir(), name);
   if (!fs.existsSync(dir)) return [];
   const out: Entry<C>[] = [];
-  for (const fileName of fs.readdirSync(dir).sort()) {
+  const nested = (collections[name] as { nested?: boolean }).nested;
+  const files = nested
+    ? fs
+        .readdirSync(dir, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .flatMap((d) => fs.readdirSync(path.join(dir, d.name)).map((f) => `${d.name}/${f}`))
+    : fs.readdirSync(dir);
+  for (const fileName of files.sort()) {
     if (!fileName.endsWith(".mdx")) continue;
     const file = path.relative(process.cwd(), path.join(dir, fileName)).replace(/\\/g, "/");
     const slug = fileName.slice(0, -4);
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-      issues.push({ file, path: "(file name)", message: "file name must be a lowercase slug" });
+    if (!slug.split("/").every((part) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(part))) {
+      issues.push({ file, path: "(file name)", message: nested ? "folder and file names must be lowercase slugs" : "file name must be a lowercase slug" });
       continue;
     }
     const parts = splitFrontmatter(fs.readFileSync(path.join(dir, fileName), "utf8"));

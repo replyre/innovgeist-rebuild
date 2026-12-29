@@ -34,7 +34,8 @@ export function shortHeadline(title: string, keyword?: string) {
   return keyword ? cap(keyword) : fit(title, 48);
 }
 
-export const ogPath = (e: Entry) => `/og/${e.collection}/${e.slug}.png?v=${OG_VERSION}`;
+export const ogFile = (slug: string) => `${slug.replace(/\//g, "__")}.png`;
+export const ogPath = (e: Entry) => `/og/${e.collection}/${ogFile(e.slug)}?v=${OG_VERSION}`;
 export const hubOgPath = (hub: string) => `/og/hub/${hub.replace(/^\//, "")}.png?v=${OG_VERSION}`;
 
 function workflowOf(slug: string) {
@@ -55,19 +56,27 @@ export async function ogCard(e: Entry): Promise<OgCard> {
       const visual: OgVisual = { kind: "thread", message: t?.message ?? "Hi, can I get more details?", reply: t?.reply ?? "Hi! Happy to help. What would you like to know?", log };
       return { kicker: `Automation · ${name}`, headline: d.ogHeadline ?? `${name} automation`, visual };
     }
+    case "industry-automations": {
+      const ind = getEntry("industries", d.industry as string);
+      const wf = d.workflow as Step[];
+      const trigger = wf.find((s) => "trigger" in s);
+      const action = wf.find((s) => "action" in s);
+      const before = (d.ogBefore as string | undefined) ?? fit(String(d.problem).split(/(?<=\.)\s/)[0], 60);
+      return { kicker: `${ind?.data.industryName.split(/[:,]/)[0] ?? "Automation"} · ${d.category as string}`, headline, visual: { kind: "process", before, trigger: fit(trigger ? stepText(trigger) : "", 40), action: fit(action ? stepText(action) : "", 40) } };
+    }
     case "use-cases": {
       const wf = d.workflow as Step[];
       const trigger = wf.find((s) => "trigger" in s);
       const action = wf.find((s) => "action" in s);
       const before = (d.ogBefore as string | undefined) ?? fit(String(d.problem).split(/(?<=\.)\s/)[0], 60);
-      return { kicker: "Use case", headline, sub: "What we can build", visual: { kind: "process", before, trigger: fit(trigger ? stepText(trigger) : "", 40), action: fit(action ? stepText(action) : "", 40) } };
+      return { kicker: "Use case", headline, sub: "Automation we build", visual: { kind: "process", before, trigger: fit(trigger ? stepText(trigger) : "", 40), action: fit(action ? stepText(action) : "", 40) } };
     }
     case "case-studies": {
       const r = (d.results as R[])[0];
-      const ind = getEntry("industries", d.industry as string);
-      const who = d.clientPermission === "named" ? (d.client as string) : `${ind?.data.industryName ?? "Client"} business`;
+      const ind = d.industry ? getEntry("industries", d.industry as string) : undefined;
+      const who = d.clientPermission === "named" ? (d.client as string) : `${ind?.data.industryName ?? (d.sector as string | undefined) ?? "Client"} business`;
       const visual: OgVisual | undefined = r
-        ? { kind: "metric", label: r.metric, value: `${num(r.before)}${unitOf(r.unit)} → ${num(r.after)}${unitOf(r.unit)}`, source: r.measuredHow.length <= 70 ? r.measuredHow : `Measured ${d.period as string}` }
+        ? { kind: "metric", label: r.metric, value: `${num(r.before)}${unitOf(r.unit)} → ${num(r.after)}${unitOf(r.unit)}`, source: r.measuredHow.length <= 70 ? r.measuredHow : d.period ? `Measured ${d.period as string}` : "Client records" }
         : undefined;
       return { kicker: `Case study · ${MARKET[d.market as string]}`, headline, sub: `${who}, ${MARKET[d.market as string]}`, visual };
     }
@@ -101,6 +110,10 @@ export async function ogCard(e: Entry): Promise<OgCard> {
         sub: d.ogHeadline ?? fit(d.audience as string, 70),
         visual: src ? { kind: "ui", src } : { kind: "list", title: "What it does", items: features },
       };
+    }
+    case "templates": {
+      const platform = d.platform === "n8n" ? "n8n workflow" : "Google Apps Script";
+      return { kicker: `Free template · ${platform}`, headline, badge: "Free", visual: { kind: "list", title: "What you need", items: (d.needs as string[]).slice(0, 4).map((n) => fit(n, 34)) } };
     }
     case "tools": {
       let visual: OgVisual;
@@ -161,10 +174,10 @@ export const homeCard = (tagline: string): OgCard => ({
   visual: {
     kind: "thread",
     message: "Hi, is the 2BHK in JVC still available?",
-    reply: "Hi Sara, yes it is. Are you buying or renting?",
+    reply: "Thanks Sara, we've got your enquiry. Omar will message you shortly.",
     log: [
-      { time: "10:42", text: "Added to CRM" },
-      { time: "10:45", text: "Viewing booked, Sat 11 am" },
+      { time: "10:42", text: "Lead added to sheet" },
+      { time: "10:42", text: "Agent Omar alerted" },
     ],
   },
 });

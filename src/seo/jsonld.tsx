@@ -1,7 +1,7 @@
 import { getData } from "@/content/data";
 import type { Entry } from "@/content/load";
 import { getEntry } from "@/content/load";
-import type { Blog, CaseStudy, Industry, Location, Page, Person, Product, Research, Tool, UseCase } from "@/content/schema";
+import type { Blog, CaseStudy, Industry, IndustryAutomation, Location, Page, Person, Product, Research, Template, Tool, UseCase } from "@/content/schema";
 import { absoluteUrl, ORG_ID, site, SITE_URL, WEBSITE_ID } from "./site";
 import fs from "node:fs";
 import path from "node:path";
@@ -14,6 +14,7 @@ type Thing = Record<string, unknown>;
 const COUNTRY: Record<string, string> = { ae: "AE", in: "IN", uk: "GB", ca: "CA", us: "US" };
 const SECTION: Partial<Record<Entry["collection"], [string, string]>> = {
   industries: ["Automation", "/automation"],
+  templates: ["Automation", "/automation"],
   "use-cases": ["Use cases", "/use-cases"],
   "case-studies": ["Case studies", "/case-studies"],
   tools: ["Free tools", "/free-tools"],
@@ -81,6 +82,11 @@ export function offersFor(planId: string | undefined, markets: string[]): Thing[
 export function breadcrumbsFor(e: Entry): { name: string; path: string }[] {
   const d = e.data as { title?: string; name?: string; industryName?: string; place?: string; productName?: string };
   const name = d.industryName ?? d.place ?? d.productName ?? d.name ?? d.title ?? e.slug;
+  if (e.collection === "industry-automations") {
+    const ind = getEntry("industries", (e.data as IndustryAutomation).industry);
+    const short = (d.title ?? e.slug).split(":")[0].split(" with ")[0];
+    return [{ name: "Home", path: "/" }, { name: "Automation", path: "/automation" }, ...(ind ? [{ name: ind.data.industryName.split(/[:,]/)[0], path: ind.url }] : []), { name: short, path: e.url }];
+  }
   const sec = SECTION[e.collection];
   return [{ name: "Home", path: "/" }, ...(sec ? [{ name: sec[0], path: sec[1] }] : []), { name, path: e.url }];
 }
@@ -100,7 +106,7 @@ export function entryJsonLd(e: Entry): Thing[] {
   }
 
   const p = e.data as Page;
-  const author = getEntry("people", p.author);
+  const author = getEntry("people", p.author ?? "");
   const authorRef = author ? { "@id": personId(author.slug) } : { "@id": ORG_ID };
   const webPage: Thing = {
     "@type": "WebPage",
@@ -118,7 +124,17 @@ export function entryJsonLd(e: Entry): Thing[] {
   };
   const faq = faqLd(e.url, p.faqs);
   const video = p.video
-    ? { "@type": "VideoObject", name: p.video.title, description: p.description, thumbnailUrl: `https://i.ytimg.com/vi/${p.video.youtubeId}/hqdefault.jpg`, uploadDate: p.published, duration: `PT${p.video.durationSec}S`, embedUrl: `https://www.youtube-nocookie.com/embed/${p.video.youtubeId}`, transcript: p.video.transcript }
+    ? {
+        "@type": "VideoObject",
+        name: p.video.title,
+        description: p.description,
+        uploadDate: p.published,
+        duration: `PT${p.video.durationSec}S`,
+        transcript: p.video.transcript,
+        ...(p.video.src
+          ? { thumbnailUrl: absoluteUrl(p.video.poster ?? ""), contentUrl: absoluteUrl(p.video.src) }
+          : { thumbnailUrl: `https://i.ytimg.com/vi/${p.video.youtubeId}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${p.video.youtubeId}` }),
+      }
     : null;
   const out: (Thing | null)[] = [webPage, crumbs];
   const authorNode: Thing | null = author ? { "@type": "Person", "@id": personId(author.slug), name: author.data.name, url: absoluteUrl(author.url), jobTitle: author.data.role, worksFor: { "@id": ORG_ID } } : null;
@@ -126,9 +142,10 @@ export function entryJsonLd(e: Entry): Thing[] {
 
   switch (e.collection) {
     case "industries":
+    case "industry-automations":
     case "use-cases":
     case "locations": {
-      const d = e.data as Industry | UseCase | Location;
+      const d = e.data as Industry | IndustryAutomation | UseCase | Location;
       const offer = "offer" in d ? d.offer : "follow-up-engine";
       const offers = offersFor(offer, p.markets);
       out.push({
@@ -151,6 +168,24 @@ export function entryJsonLd(e: Entry): Thing[] {
         d.toolType === "templates"
           ? { "@type": "CreativeWork", "@id": `${url}#tool`, name: p.title, description: p.answer, isAccessibleForFree: true, author: { "@id": ORG_ID }, url }
           : { "@type": "SoftwareApplication", "@id": `${url}#tool`, name: p.title, description: p.answer, applicationCategory: "BusinessApplication", operatingSystem: "Web", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" }, url: d.externalUrl ?? url, publisher: { "@id": ORG_ID } },
+        faq,
+      );
+      break;
+    }
+    case "templates": {
+      const d = e.data as Template;
+      out.push(
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": `${url}#template`,
+          name: p.title,
+          description: p.answer,
+          programmingLanguage: d.platform === "n8n" ? "n8n workflow (JSON)" : "Google Apps Script (JavaScript)",
+          license: d.license === "MIT" ? "https://opensource.org/licenses/MIT" : "https://www.apache.org/licenses/LICENSE-2.0",
+          isAccessibleForFree: true,
+          author: { "@id": ORG_ID },
+          url,
+        },
         faq,
       );
       break;

@@ -13,7 +13,7 @@ export const CODED: CodedPage[] = [
   { path: "/free-tools", name: "Free tools", sitemap: "tools", updated: "2026-12-13", live: true, requires: "tools" },
   { path: "/blog", name: "Blog", sitemap: "blog", updated: "2026-12-14", live: true, requires: "blog" },
   { path: "/pricing", name: "Pricing", sitemap: "pages", updated: "2026-12-14", live: true, needsPrices: true },
-  { path: "/audit", name: "Free lead-leak audit", sitemap: "pages", updated: "2026-12-13", live: true },
+  { path: "/audit", name: "Free audit", sitemap: "pages", updated: "2026-12-13", live: true },
   { path: "/case-studies", name: "Case studies", sitemap: "pages", updated: "2026-12-14", live: true, requires: "case-studies" },
   { path: "/software", name: "Software", sitemap: "pages", updated: "2026-12-14", live: true, requires: "software" },
   { path: "/products", name: "Products", sitemap: "pages", updated: "2026-12-14", live: true, requires: "products" },
@@ -25,6 +25,8 @@ export const CODED: CodedPage[] = [
 const SITEMAP_OF: Record<CollectionName, SitemapName> = {
   industries: "automation",
   locations: "automation",
+  templates: "automation",
+  "industry-automations": "automation",
   "use-cases": "use-cases",
   tools: "tools",
   blog: "blog",

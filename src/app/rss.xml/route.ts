@@ -9,7 +9,7 @@ export function GET() {
     .filter((e) => e.data.status === "published")
     .sort((a, b) => b.data.published.localeCompare(a.data.published));
   const items = posts.map((e) => {
-    const author = getEntry("people", e.data.author)?.data.name ?? site.name;
+    const author = getEntry("people", e.data.author ?? "")?.data.name ?? site.name;
     return [
       "    <item>",
       `      <title>${esc(e.data.title)}</title>`,

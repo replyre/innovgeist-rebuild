@@ -6,13 +6,16 @@ type Collection = {
   url: (slug: string) => string;
   hub?: string;
   words?: [number, number];
+  nested?: boolean;
 };
 
 export const collections = {
   industries: { schema: s.industry, url: (x) => `/automation/${x}`, hub: "/automation", words: [1200, 2000] },
+  "industry-automations": { schema: s.industryAutomation, url: (x) => `/automation/${x}`, hub: "/automation", words: [600, 2000], nested: true },
   "use-cases": { schema: s.useCase, url: (x) => `/use-cases/${x}`, hub: "/use-cases", words: [1200, 2000] },
   locations: { schema: s.location, url: (x) => `/${x}`, words: [900, 2000] },
   "case-studies": { schema: s.caseStudy, url: (x) => `/case-studies/${x}`, hub: "/case-studies" },
+  templates: { schema: s.template, url: (x) => `/automation/templates/${x}`, hub: "/automation", words: [250, 2500] },
   tools: { schema: s.tool, url: (x) => `/free-tools/${x}`, hub: "/free-tools", words: [500, 900] },
   software: { schema: s.product, url: (x) => `/software/${x}`, hub: "/software" },
   products: { schema: s.product, url: (x) => `/products/${x}`, hub: "/products" },

@@ -23,6 +23,8 @@ export const ALLOWED_COMPONENTS: Record<string, { attrs: string[]; required?: st
   CTA: { attrs: ["to"], required: ["to"] },
   ToolEmbed: { attrs: ["name"], required: ["name"] },
   Stat: { attrs: ["value", "unit", "source"], required: ["value", "source"] },
+  Chart: { attrs: ["id"], required: ["id"] },
+  Comparison: { attrs: ["id"], required: ["id"] },
 };
 
 export const CODED_PAGES = [
@@ -82,6 +84,10 @@ export function refsOf(e: Entry): { field: string; collection: CollectionName[];
       add("relatedUseCases", ["use-cases"], d.relatedUseCases);
       add("tool", ["tools"], d.tool);
       break;
+    case "industry-automations":
+      add("industry", ["industries"], d.industry);
+      add("basedOn", ["use-cases"], d.basedOn);
+      break;
     case "locations":
       add("industries", ["industries"], d.industries);
       add("useCases", ["use-cases"], d.useCases);
@@ -92,6 +98,10 @@ export function refsOf(e: Entry): { field: string; collection: CollectionName[];
       break;
     case "tools":
       add("leadsTo", ["use-cases"], d.leadsTo);
+      break;
+    case "templates":
+      add("leadsTo", ["use-cases"], d.leadsTo);
+      add("related", ["templates"], d.related);
       break;
     case "blog": {
       add("moneyPage", ["industries", "use-cases"], d.moneyPage);
@@ -182,6 +192,7 @@ export function validate(opts: { write?: boolean } = {}): { issues: Issue[]; ent
       if (e.collection === "industries" && !(p as { ogThread?: unknown }).ogThread) warn(e.file, "no ogThread: the share image uses a generic WhatsApp exchange");
       if (e.collection === "use-cases" && !(p as { ogBefore?: unknown }).ogBefore) warn(e.file, "no ogBefore: the share image uses the first sentence of problem");
       if ((e.collection === "industries" || e.collection === "use-cases") && !p.video) warn(e.file, "no video (recommended on industry and use-case pages)");
+      for (const f of [p.video?.src, p.video?.poster, p.video?.srcMobile, p.video?.posterMobile]) if (f && !fs.existsSync(path.join(publicDir(), f))) err(e.file, `video file not found: public${f}`);
       if (pub && addDays(p.updated, DAYS[p.reviewEvery]) < t) warn(e.file, `review overdue (updated ${p.updated}, reviewEvery ${p.reviewEvery})`);
       if (typeof d.offer === "string" && !planIds.has(d.offer)) err(e.file, `offer "${d.offer}" is not a plan id in data/pricing.json`);
 
@@ -200,6 +211,32 @@ export function validate(opts: { write?: boolean } = {}): { issues: Issue[]; ent
       if (pub && r.field !== "author" && r.field !== "reviewedBy") addInbound(target.url, e.url);
     }
 
+    if (e.collection === "industry-automations") {
+      const folder = e.slug.split("/")[0];
+      if (d.industry !== folder) err(e.file, `industry: "${String(d.industry)}" must match the folder name "${folder}"`);
+      const ind = byKey.get(`industries/${folder}`);
+      if (pub && ind && status(ind) === "published") addInbound(e.url, ind.url);
+      const base = typeof d.basedOn === "string" ? byKey.get(`use-cases/${d.basedOn}`) : undefined;
+      if (pub && base && status(base) === "published") addInbound(e.url, base.url);
+    }
+    if (e.collection === "blog") {
+      const n = ((d.sources as unknown[]) ?? []).length;
+      const hero = d.hero as { type: string; src?: string; sources?: number[] } | undefined;
+      const blocks = [...((d.charts as { id: string; sources: number[] }[]) ?? []).map((c) => ({ kind: "chart", ...c })), ...((d.comparisons as { id: string; sources: number[] }[]) ?? []).map((c) => ({ kind: "comparison", ...c }))];
+      for (const b of [...blocks, ...(hero?.type === "bars" ? [{ kind: "hero", id: "bars", sources: hero.sources ?? [] }] : [])])
+        for (const i of b.sources) if (i > n) err(e.file, `${b.kind} "${b.id}" points to source ${i}, but the page has ${n} source(s)`);
+      const ids = blocks.map((b) => b.id);
+      for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) err(e.file, `id "${id}" is used by more than one chart or comparison`);
+      if ((hero?.type === "html" || hero?.type === "image") && hero.src && !fs.existsSync(path.join(publicDir(), hero.src))) err(e.file, `hero file not found: public${hero.src}`);
+      if (hero?.type === "flow" && !d.moneyPage) err(e.file, "hero type flow needs a moneyPage");
+    }
+    if (e.collection === "industries") {
+      const n = ((d.sources as unknown[]) ?? []).length;
+      for (const f of (d.keyFacts as { source: number; value: string }[]) ?? []) if (f.source > n) err(e.file, `keyFacts "${f.value}" points to source ${f.source}, but the page has ${n} source(s)`);
+      for (const t of (d.dayTimeline as { automation?: string; time: string }[]) ?? [])
+        if (t.automation && !byKey.get(`industry-automations/${e.slug}/${t.automation}`)) err(e.file, `dayTimeline ${t.time}: no automation page "${e.slug}/${t.automation}"`);
+    }
+    if (e.collection === "industries" && ["templates"].includes(e.slug)) err(e.file, `"${e.slug}" is a reserved path under /automation`);
     if (e.collection === "use-cases") {
       for (const ind of (d.industries as string[]) ?? []) {
         const target = byKey.get(`industries/${ind}`);
@@ -267,6 +304,12 @@ export function validate(opts: { write?: boolean } = {}): { issues: Issue[]; ent
           const plan = attr(n, "plan");
           if (plan && !planIds.has(plan)) err(e.file, `<PriceTable plan="${plan}">: no such plan in data/pricing.json`);
         }
+        if (name === "Chart" || name === "Comparison") {
+          const key = name === "Chart" ? "charts" : "comparisons";
+          const id = attr(n, "id");
+          const list = ((e.data as Record<string, unknown>)[key] as { id: string }[] | undefined) ?? [];
+          if (id && !list.some((x) => x.id === id)) err(e.file, `<${name} id="${id}">: no ${key} entry with that id in the frontmatter`);
+        }
         if (name === "Callout" && !["note", "warning"].includes(attr(n, "type") ?? "")) err(e.file, `<Callout type> must be "note" or "warning"`);
         if (name === "CTA" && !["audit", "pricing", "tool"].includes(attr(n, "to") ?? "")) err(e.file, `<CTA to> must be "audit", "pricing" or "tool"`);
         if (name === "Video" && isPage(e) && !pageData(e).video) err(e.file, "<Video/> used but the frontmatter has no video");
@@ -277,10 +320,11 @@ export function validate(opts: { write?: boolean } = {}): { issues: Issue[]; ent
         const txt = plainText(n, (c) => isJsx(c) && (c as JsxNode).name === "Stat");
         bodyWords += words(txt);
         let hasSource = false;
-        walk(n as RootContent, (c) => {
+        const table = n.type === "tableCell" ? anc.find((a) => a.type === "table") : undefined;
+        walk((table ?? n) as RootContent, (c) => {
           if (isJsx(c) && c.name === "Source") hasSource = true;
         });
-        if (NUMBER_CLAIM.test(txt) && !hasSource) err(e.file, `unsourced number in "${txt.trim().slice(0, 80)}" (wrap it in <Stat> or add <Source id="…"/>)`);
+        if (e.collection !== "templates" && NUMBER_CLAIM.test(txt) && !hasSource) err(e.file, `unsourced number in "${txt.trim().slice(0, 80)}" (wrap it in <Stat> or add <Source id="…"/>)`);
         const low = txt.toLowerCase();
         for (const b of banned) if (low.includes(b)) err(e.file, `banned phrase "${b}" in "${txt.trim().slice(0, 60)}"`);
         for (const g of data.glossary ?? [])
