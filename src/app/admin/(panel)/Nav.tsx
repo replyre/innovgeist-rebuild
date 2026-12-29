@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 const LIVE = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/leads", label: "Leads" },
+  { href: "/admin/templates", label: "Template requests" },
 ];
 const LATER = ["Blog", "Team", "Settings"];
 

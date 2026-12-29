@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { CONSENT_TEXT, COUNTRY_CODES, INDUSTRIES, SOURCES } from "@/leads/options";
 import type { LeadResponse } from "@/leads/schema";
 import { track } from "@/lib/analytics";
+import type { IndustryForm } from "@/leads/industryForms";
 
 type Turnstile = {
   render: (el: HTMLElement, opts: Record<string, unknown>) => string;
@@ -48,7 +49,7 @@ function safeJson<T>(raw: string | null): T | undefined {
   }
 }
 
-function loadTurnstile() {
+export function loadTurnstile() {
   if (window.turnstile) return Promise.resolve();
   const existing = document.querySelector<HTMLScriptElement>("script[data-turnstile]");
   return new Promise<void>((resolve, reject) => {
@@ -64,20 +65,25 @@ function loadTurnstile() {
   });
 }
 
-const label = "mb-1.5 block text-small font-[560]";
-const control =
+export const label = "mb-1.5 block text-small font-[560]";
+export const control =
   "h-11 w-full rounded-m bg-surface px-3 text-[16px] shadow-[inset_0_0_0_1px_var(--color-line-strong)] transition-shadow focus:outline-none focus:shadow-[inset_0_0_0_1px_var(--color-accent),0_0_0_3px_var(--color-a-100)]";
-const controlErr = "shadow-[inset_0_0_0_1px_var(--color-bad)]";
+export const controlErr = "shadow-[inset_0_0_0_1px_var(--color-bad)]";
 
 export function LeadForm({
   whatsapp,
   form = "audit",
   submitLabel = "Request my free audit",
+  preset,
+  automation,
 }: {
   whatsapp: string;
-  form?: "audit" | "contact";
+  form?: "audit" | "contact" | "automation";
   submitLabel?: string;
+  preset?: IndustryForm;
+  automation?: string;
 }) {
+  const strict = form === "automation";
   const [state, setState] = useState<State>({ kind: "idle" });
   const [fields, setFields] = useState<Fields>({});
   const [token, setToken] = useState("");
@@ -133,7 +139,9 @@ export function LeadForm({
     const errs: Fields = {};
     if (get("name").length < 2) errs.name = "Enter your name";
     if (!/^\d{6,13}$/.test(get("phone").replace(/[\s()-]/g, "").replace(/^0+/, ""))) errs.phone = "Enter a WhatsApp number we can reach";
-    if (get("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email"))) errs.email = "Enter a valid email or leave it empty";
+    if (strict && get("business").length < 2) errs.business = "Enter the name of your organisation";
+    if (strict && !get("email")) errs.email = "Enter your email so we can send the audit";
+    else if (get("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email"))) errs.email = "Enter a valid email or leave it empty";
     if (!fd.get("consent")) errs.consent = "Tick the box so we can contact you";
     setFields(errs);
     if (Object.keys(errs).length) {
@@ -153,6 +161,8 @@ export function LeadForm({
       industry: get("industry"),
       sources: fd.getAll("sources").map(String),
       website: get("website"),
+      automation: automation || undefined,
+      size: get("size") || undefined,
       message: get("message"),
       consent: true,
       company_url: get("company_url"),
@@ -229,16 +239,17 @@ export function LeadForm({
       </div>
       <div>
         <label htmlFor="lf-business" className={label}>
-          Business name <span className="font-normal text-text-3">(optional)</span>
+          {preset?.org ?? "Business name"} {strict ? null : <span className="font-normal text-text-3">(optional)</span>}
         </label>
-        <input id="lf-business" name="business" autoComplete="organization" className={control} />
+        <input id="lf-business" name="business" autoComplete="organization" placeholder={preset?.orgPlaceholder} required={strict} className={cn(control, fields.business && controlErr)} {...a11y("business")} />
+        {err("business")}
       </div>
       <div>
         <label htmlFor="lf-phone" className={label}>
           WhatsApp number
         </label>
         <div className="grid grid-cols-[96px_1fr] gap-2">
-          <select name="countryCode" aria-label="Country code" defaultValue="+971" className={control}>
+          <select name="countryCode" aria-label="Country code" defaultValue={preset?.country ?? "+971"} className={control}>
             {COUNTRY_CODES.map((c) => (
               <option key={c}>{c}</option>
             ))}
@@ -257,36 +268,55 @@ export function LeadForm({
       </div>
       <div>
         <label htmlFor="lf-email" className={label}>
-          Email <span className="font-normal text-text-3">(optional)</span>
+          Email {strict ? null : <span className="font-normal text-text-3">(optional)</span>}
         </label>
-        <input id="lf-email" name="email" type="email" autoComplete="email" className={cn(control, fields.email && controlErr)} {...a11y("email")} />
+        <input id="lf-email" name="email" type="email" autoComplete="email" required={strict} className={cn(control, fields.email && controlErr)} {...a11y("email")} />
         {err("email")}
       </div>
-      <div>
-        <label htmlFor="lf-industry" className={label}>
-          Industry
-        </label>
-        <select id="lf-industry" name="industry" defaultValue="real-estate" className={control}>
-          {INDUSTRIES.map((i) => (
-            <option key={i.value} value={i.value}>
-              {i.label}
-            </option>
-          ))}
-        </select>
-      </div>
-      <fieldset>
-        <legend className={label}>Where do your enquiries come from?</legend>
-        <div className="flex flex-wrap gap-2">
-          {SOURCES.map((s) => (
-            <label key={s.value} className="cursor-pointer">
-              <input type="checkbox" name="sources" value={s.value} className="peer sr-only" />
-              <span className="inline-flex h-9 items-center rounded-full bg-surface px-3.5 text-small text-text-2 shadow-[inset_0_0_0_1px_var(--color-line-strong)] transition-colors peer-checked:bg-accent-soft peer-checked:text-accent-text peer-checked:shadow-[inset_0_0_0_1px_var(--color-accent)] peer-focus-visible:ring-2 peer-focus-visible:ring-a-300">
-                {s.label}
-              </span>
+      {preset ? (
+        <>
+          <input type="hidden" name="industry" value={preset.industry} />
+          <div>
+            <label htmlFor="lf-size" className={label}>
+              {preset.size.label} <span className="font-normal text-text-3">(optional)</span>
             </label>
-          ))}
+            <select id="lf-size" name="size" defaultValue="" className={control}>
+              <option value="">Choose one</option>
+              {preset.size.options.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>
+          </div>
+        </>
+      ) : (
+        <>
+      <div>
+          <label htmlFor="lf-industry" className={label}>
+            Industry
+          </label>
+          <select id="lf-industry" name="industry" defaultValue="real-estate" className={control}>
+            {INDUSTRIES.map((i) => (
+              <option key={i.value} value={i.value}>
+                {i.label}
+              </option>
+            ))}
+          </select>
         </div>
-      </fieldset>
+        <fieldset>
+          <legend className={label}>Where do your enquiries come from?</legend>
+          <div className="flex flex-wrap gap-2">
+            {SOURCES.map((s) => (
+              <label key={s.value} className="cursor-pointer">
+                <input type="checkbox" name="sources" value={s.value} className="peer sr-only" />
+                <span className="inline-flex h-9 items-center rounded-full bg-surface px-3.5 text-small text-text-2 shadow-[inset_0_0_0_1px_var(--color-line-strong)] transition-colors peer-checked:bg-accent-soft peer-checked:text-accent-text peer-checked:shadow-[inset_0_0_0_1px_var(--color-accent)] peer-focus-visible:ring-2 peer-focus-visible:ring-a-300">
+                  {s.label}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        </>
+      )}
       <div>
         <label htmlFor="lf-website" className={label}>
           Website or Instagram <span className="font-normal text-text-3">(optional)</span>
@@ -294,12 +324,12 @@ export function LeadForm({
         <input id="lf-website" name="website" inputMode="url" className={cn(control, fields.website && controlErr)} {...a11y("website")} />
         {err("website")}
       </div>
-      {form === "contact" ? (
+      {form === "contact" || strict ? (
         <div>
           <label htmlFor="lf-message" className={label}>
-            Message <span className="font-normal text-text-3">(optional)</span>
+            {strict ? "How do you handle this today?" : "Message"} <span className="font-normal text-text-3">(optional)</span>
           </label>
-          <textarea id="lf-message" name="message" rows={4} className={cn(control, "h-24 py-2.5")} />
+          <textarea id="lf-message" name="message" rows={strict ? 3 : 4} placeholder={strict ? "A line or two helps us prepare the audit." : undefined} className={cn(control, strict ? "h-20 py-2.5" : "h-24 py-2.5")} />
         </div>
       ) : null}
       <div className="absolute -left-[9999px]" aria-hidden="true">

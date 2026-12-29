@@ -31,6 +31,8 @@ function alertEmail(lead: LeadDoc) {
     ["Industry", label(INDUSTRIES, lead.industry)],
     ["Enquiries come from", lead.sources.map((s) => label(SOURCES, s)).join(", ")],
     ["Website / Instagram", lead.website ?? ""],
+    ["Automation", lead.automation ?? ""],
+    ["Size", lead.size ?? ""],
     ["Message", lead.message ?? ""],
     ["Form", lead.form],
     ["Page", lead.context.page],

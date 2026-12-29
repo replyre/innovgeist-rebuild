@@ -57,6 +57,8 @@ export default async function LeadDetail({ params }: { params: Promise<{ ref: st
               <Row k="Industry" v={industryLabel(lead.industry)} />
               <Row k="Enquiries from" v={lead.sources.map(sourceLabel).join(", ")} />
               <Row k="Website" v={lead.website} />
+              <Row k="Automation" v={lead.automation} />
+              <Row k="Size" v={lead.size} />
               <Row k="Message" v={lead.message ? <span className="whitespace-pre-wrap">{lead.message}</span> : undefined} />
               <Row k="Form" v={lead.form} />
               <Row k="Consent" v={`${lead.consent.text} (v${lead.consent.version})`} />

@@ -38,7 +38,7 @@ const optionalText = (max: number) =>
 
 export const leadInput = z
   .object({
-    form: z.enum(["audit", "contact"]).default("audit"),
+    form: z.enum(["audit", "contact", "automation"]).default("audit"),
     name: z.string().trim().min(2, "Enter your name").max(80, "Keep your name under 80 characters"),
     business: optionalText(120),
     countryCode: z.enum(COUNTRY_CODES),
@@ -56,6 +56,8 @@ export const leadInput = z
     industry: enumOf(INDUSTRIES),
     sources: z.array(enumOf(SOURCES)).max(SOURCES.length).default([]),
     website: optionalText(200),
+    automation: optionalText(160),
+    size: optionalText(60),
     message: optionalText(1500),
     consent: z.literal(true, "Tick the box so we can contact you"),
     company_url: z.string().max(500).optional(),
@@ -65,7 +67,12 @@ export const leadInput = z
       .object({ page: z.string().max(300), referrer: z.string().max(500).optional(), utm: utm.optional(), firstTouch: touch.optional() })
       .strict(),
   })
-  .strict();
+  .strict()
+  .superRefine((d, ctx) => {
+    if (d.form !== "automation") return;
+    if (!d.business || d.business.length < 2) ctx.addIssue({ code: "custom", path: ["business"], message: "Enter the name of your organisation" });
+    if (!d.email) ctx.addIssue({ code: "custom", path: ["email"], message: "Enter your email so we can send the audit" });
+  });
 
 export type LeadInput = z.input<typeof leadInput>;
 export type Lead = z.output<typeof leadInput>;
