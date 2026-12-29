@@ -9,3 +9,4 @@ All from Unsplash, under the Unsplash License (free for commercial use, no attri
 | whatsapp-business-api-setup.webp | Brett Jordan | https://unsplash.com/photos/smartphone-screen-showing-icons-with-logo-guessing-game-dMUeHGE8Dio |
 | appointment-reminders.webp | Dimitri Karastelev | https://unsplash.com/photos/person-holding-black-android-smartphone-ynJaWgrwSlM |
 | google-sheets-automation.webp | Carlos Muza | https://unsplash.com/photos/laptop-computer-on-glass-top-table-hpjSkU2UYSU |
+| membership-and-community-automation.webp | Priscilla Du Preez | https://unsplash.com/photos/people-sitting-in-front-of-table-talking-and-eating-W3SEyZODn8U |
